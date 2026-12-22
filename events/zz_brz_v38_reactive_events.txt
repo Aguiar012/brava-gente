@@ -245,7 +245,7 @@ brz_v38.3 = {
 			OR = {
 				game_date >= 1888.1.1
 				has_war_with = c:GBR
-				relations:c:GBR <= -20
+				c:GBR ?= { relations:prev <= -20 }
 			}
 		}
 		NOT = { has_variable = brz_v38_3_fired }
@@ -944,11 +944,10 @@ brz_v38.13 = {
 		c:BRZ ?= this
 		any_scope_state = {
 			OR = {
-				region = sr:region_senegal
-				region = sr:region_niger
-				region = sr:region_congo
+				region = sr:region_west_africa
+				region = sr:region_equatorial_africa
 				region = sr:region_southern_africa
-				region = sr:region_zanj
+				region = sr:region_east_africa
 			}
 		}
 		NOT = { has_variable = brz_v38_13_fired }
@@ -959,11 +958,10 @@ brz_v38.13 = {
 		random_scope_state = {
 			limit = {
 				OR = {
-					region = sr:region_senegal
-					region = sr:region_niger
-					region = sr:region_congo
+					region = sr:region_west_africa
+					region = sr:region_equatorial_africa
 					region = sr:region_southern_africa
-					region = sr:region_zanj
+					region = sr:region_east_africa
 				}
 			}
 			save_scope_as = africa_scope

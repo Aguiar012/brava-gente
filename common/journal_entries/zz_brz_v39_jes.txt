@@ -5,6 +5,10 @@ je_brz_v39_ciencia_expedicoes = {
 
 	group = je_group_brz_ciencia_cultura
 
+	activation_description = {
+		always = yes
+	}
+
 	is_shown_when_inactive = {
 		c:BRZ ?= THIS
 		NOT = { has_variable = brz_v39_ciencia_je_done }
@@ -51,6 +55,10 @@ je_brz_v39_pos_abolicao = {
 	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
 
 	group = je_group_brz_ciencia_cultura
+
+	activation_description = {
+		always = yes
+	}
 
 	is_shown_when_inactive = {
 		c:BRZ ?= THIS
