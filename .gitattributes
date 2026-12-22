@@ -1,0 +1,6 @@
+* text=auto
+*.dds binary
+*.bk2 binary
+*.png binary
+*.gz binary
+*.cmd text eol=crlf
