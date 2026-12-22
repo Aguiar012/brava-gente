@@ -1,0 +1,1790 @@
+﻿namespace = brz_v31_larp
+
+# ==============================================================================
+# PILAR 1: URSAL — UNIAO DAS REPUBLICAS SOCIALISTAS DA AMERICA LATINA
+# ==============================================================================
+
+# 1. Proclamacao da URSAL & O Congresso Operario do Cone Sul
+brz_v31_larp.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.1.t
+	desc = brz_v31_larp.1.d
+	flavor = brz_v31_larp.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_ursal_operarios"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		NOT = { has_variable = brz_v31_larp_1_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_1_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.1.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_ursal_congresso_operario
+			days = very_long_modifier_time
+		}
+		every_subject_or_below = {
+			limit = {
+				is_direct_subject_of = root
+				capital ?= {
+					OR = {
+						region = sr:region_brazil
+						region = sr:region_andes
+						region = sr:region_la_plata
+						region = sr:region_gran_colombia
+					}
+				}
+			}
+			add_liberty_desire = -20
+			root = {
+				change_relations = {
+					country = prev
+					value = 25
+				}
+			}
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v31_larp.1.b
+		add_modifier = {
+			name = brz_mod_v31_ursal_fronte_interna
+			days = very_long_modifier_time
+		}
+		capital ?= {
+			add_loyalists_in_state = { value = 0.12 }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 2. O Dirigivel Vermelho sobre o Corcovado
+brz_v31_larp.2 = {
+	type = country_event
+	placement = scope:rj_corcovado_scope
+
+	title = brz_v31_larp.2.t
+	desc = brz_v31_larp.2.d
+	flavor = brz_v31_larp.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_vanilla_cristo_corcovado"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/airplane"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_variable = brz_v31_ursal_proclaimed
+		has_law_or_variant = law_type:law_council_republic
+		OR = {
+			has_technology_researched = zeppelins
+			has_technology_researched = military_aviation
+		}
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			has_building = building_cristo_redentor
+		}
+		NOT = { has_variable = brz_v31_larp_2_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_2_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			save_scope_as = rj_corcovado_scope
+		}
+	}
+
+	option = {
+		name = brz_v31_larp.2.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_dirigivel_corcovado
+			days = very_long_modifier_time
+		}
+		scope:rj_corcovado_scope ?= {
+			add_loyalists_in_state = { value = 0.12 }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v31_larp.2.b
+		add_modifier = {
+			name = brz_mod_v31_dirigivel_educacao
+			days = long_modifier_time
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 3. O Automovel Popular Nacional (O Sonho de Gurgel)
+brz_v31_larp.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.3.t
+	desc = brz_v31_larp.3.d
+	flavor = brz_v31_larp.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_automoveis_fnm"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_variable = brz_v31_ursal_proclaimed
+		has_law_or_variant = law_type:law_council_republic
+		has_technology_researched = combustion_engine
+		NOT = { has_variable = brz_v31_larp_3_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_3_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.3.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_automovel_popular_ursal
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_cooperative_ownership }
+			random_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_SAO_PAULO
+						state_region = s:STATE_RIO_DE_JANEIRO
+					}
+					is_incorporated = yes
+				}
+				add_loyalists_in_state = { value = 0.10 }
+			}
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v31_larp.3.b
+		add_modifier = {
+			name = brz_mod_v31_frotas_sindicais
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 4. O INSS dos Trabalhadores
+brz_v31_larp.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.4.t
+	desc = brz_v31_larp.4.d
+	flavor = brz_v31_larp.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_lei_bolsa_industriais"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_potencia_economica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_variable = brz_v31_ursal_proclaimed
+		has_law_or_variant = law_type:law_council_republic
+		has_law_or_variant = law_type:law_old_age_pension
+		NOT = { has_variable = brz_v31_larp_4_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_4_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.4.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_inss_trabalhadores
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.08
+			pop_type = laborers
+		}
+		add_loyalists = {
+			value = 0.08
+			pop_type = machinists
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v31_larp.4.b
+		add_modifier = {
+			name = brz_mod_v31_caixas_sindicais
+			days = long_modifier_time
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 5. A Reacao dos Camisas Verdes
+brz_v31_larp.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.5.t
+	desc = brz_v31_larp.5.d
+	flavor = brz_v31_larp.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_revoltas_regionais"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/war_civilians"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_variable = brz_v31_ursal_proclaimed
+		has_law_or_variant = law_type:law_council_republic
+		OR = {
+			game_date >= 1920.1.1
+			has_technology_researched = corporatism
+		}
+		NOT = { has_variable = brz_v31_larp_5_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_5_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.5.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_comites_antifascistas
+			days = long_modifier_time
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = {
+				name = brz_ig_desgosto
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v31_larp.5.b
+		add_modifier = {
+			name = brz_mod_v31_frente_ampla_civil
+			days = long_modifier_time
+		}
+		capital ?= {
+			add_radicals_in_state = { value = -0.10 }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ==============================================================================
+# PILAR 2: A COROA DO ATLANTICO (REINO UNIDO DE PORTUGAL, BRASIL E ALGARVES)
+# ==============================================================================
+
+# 6. O Retorno da Corte: O Reino Unido de Portugal, Brasil e Algarves
+brz_v31_larp.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.6.t
+	desc = brz_v31_larp.6.d
+	flavor = brz_v31_larp.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_coroa_atlantico"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		country_has_monarchy_law = yes
+		NOT = { has_variable = brz_v31_coroa_atlantico }
+		NOT = { has_variable = brz_v31_larp_6_fired }
+		OR = {
+			AND = {
+				exists = c:POR
+				c:POR = { is_subject_of = root }
+			}
+			owns_entire_state_region = STATE_ESTREMADURA
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_6_fired value = yes }
+		set_variable = { name = brz_v31_coroa_atlantico value = yes }
+		hidden_effect = {
+			remove_variable = brz_larp_path_colosso
+			remove_variable = brz_larp_path_supremo
+			remove_variable = brz_v31_ursal_proclaimed
+			if = {
+				limit = { has_modifier = brz_larp_colosso_sul_mod }
+				remove_modifier = brz_larp_colosso_sul_mod
+			}
+			if = {
+				limit = { has_modifier = brz_larp_estado_supremo_mod }
+				remove_modifier = brz_larp_estado_supremo_mod
+			}
+		}
+		if = {
+			limit = {
+				exists = cu:portuguese
+				NOT = { country_has_primary_culture = cu:portuguese }
+			}
+			add_primary_culture = cu:portuguese
+		}
+		if = {
+			limit = {
+				exists = c:POR
+				c:POR = { is_subject_of = root }
+			}
+			c:POR = {
+				if = {
+					limit = {
+						exists = cu:brazilian
+						NOT = { country_has_primary_culture = cu:brazilian }
+					}
+					add_primary_culture = cu:brazilian
+				}
+			}
+		}
+	}
+
+	option = {
+		name = brz_v31_larp.6.a
+		default_option = yes
+		if = {
+			limit = { owns_entire_state_region = STATE_RIO_DE_JANEIRO }
+			set_capital = STATE_RIO_DE_JANEIRO
+			random_scope_state = {
+				limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+				add_modifier = {
+					name = brz_mod_v31_capital_rio_reino_unido
+					days = very_long_modifier_time
+				}
+				add_loyalists_in_state = { value = 0.15 }
+			}
+		}
+		add_modifier = {
+			name = brz_mod_v31_coroa_atlantico_pais
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v31_larp.6.b
+		add_modifier = {
+			name = brz_mod_v31_corte_bicefalica
+		}
+		if = {
+			limit = {
+				exists = c:POR
+				c:POR = { is_subject_of = root }
+			}
+			c:POR = { add_liberty_desire = -35 }
+			change_relations = { country = c:POR value = 35 }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 7. O Pacto Afro-Lusofono do Atlantico
+brz_v31_larp.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.7.t
+	desc = brz_v31_larp.7.d
+	flavor = brz_v31_larp.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_africa_agudas"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_variable = brz_v31_coroa_atlantico
+		country_has_monarchy_law = yes
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_CAPE_VERDE
+				state_region = s:STATE_GUINEA
+				state_region = s:STATE_NORTH_ANGOLA
+				state_region = s:STATE_SOUTH_ANGOLA
+				state_region = s:STATE_EAST_ANGOLA
+				state_region = s:STATE_LOURENCO_MARQUES
+				state_region = s:STATE_MOCAMBIQUE
+				state_region = s:STATE_ZAMBEZIA
+			}
+		}
+		NOT = { has_variable = brz_v31_larp_7_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_7_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.7.a
+		default_option = yes
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_CAPE_VERDE
+					state_region = s:STATE_GUINEA
+					state_region = s:STATE_NORTH_ANGOLA
+					state_region = s:STATE_SOUTH_ANGOLA
+					state_region = s:STATE_EAST_ANGOLA
+					state_region = s:STATE_LOURENCO_MARQUES
+					state_region = s:STATE_MOCAMBIQUE
+					state_region = s:STATE_ZAMBEZIA
+				}
+			}
+			add_modifier = {
+				name = brz_mod_v31_integracao_lusofona_africa
+				days = very_long_modifier_time
+			}
+			if = {
+				limit = {
+					is_incorporated = yes
+					state_region = {
+						NOT = { is_homeland = cu:brazilian }
+					}
+				}
+				state_region = { add_homeland = cu:brazilian }
+			}
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v31_larp.7.b
+		add_modifier = {
+			name = brz_mod_v31_comercio_lusofono_atlantico
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 8. De Lisboa ao Rio: O Triunfo da Dupla Coroa
+brz_v31_larp.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.8.t
+	desc = brz_v31_larp.8.d
+	flavor = brz_v31_larp.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_gabinete_imperial"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_variable = brz_v31_coroa_atlantico
+		country_has_monarchy_law = yes
+		owns_entire_state_region = STATE_ESTREMADURA
+		owns_entire_state_region = STATE_BEIRA
+		owns_entire_state_region = STATE_ALENTEJO
+		owns_entire_state_region = STATE_ENTRE_DOURO_E_MINHO
+		NOT = { has_variable = brz_v31_larp_8_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_8_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.8.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_triunfo_dupla_coroa
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = {
+				s:STATE_ESTREMADURA = {
+					NOT = { is_homeland = cu:brazilian }
+				}
+			}
+			s:STATE_ESTREMADURA = { add_homeland = cu:brazilian }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v31_larp.8.b
+		add_modifier = {
+			name = brz_mod_v31_federacao_tres_reinos
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ==============================================================================
+# PILAR 3: RUMO AO PACIFICO & O CANAL DO PANAMA BRASILEIRO
+# ==============================================================================
+
+# 9. Rumo ao Pacifico: O Sonho do Brasil
+brz_v31_larp.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.9.t
+	desc = brz_v31_larp.9.d
+	flavor = brz_v31_larp.9.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_pacifico_panama"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/middleeast/jungle_expedition"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	trigger = {
+		NOT = { has_variable = brz_v31_larp_9_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_9_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.9.a
+		default_option = yes
+		s:STATE_LIMA = { add_claim = root }
+		s:STATE_AREQUIPA = { add_claim = root }
+		s:STATE_ANTOFAGASTA = { add_claim = root }
+		s:STATE_TARAPACA = { add_claim = root }
+		add_modifier = {
+			name = brz_mod_v31_ambicao_pacifico
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:PEU }
+			change_relations = { country = c:PEU value = -25 }
+		}
+		if = {
+			limit = { exists = c:BOL }
+			change_relations = { country = c:BOL value = -20 }
+		}
+		if = {
+			limit = { exists = c:CHL }
+			change_relations = { country = c:CHL value = -20 }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v31_larp.9.b
+		add_modifier = {
+			name = brz_mod_v31_protetorado_andino
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:PEU }
+			change_relations = { country = c:PEU value = 25 }
+		}
+		if = {
+			limit = { exists = c:BOL }
+			change_relations = { country = c:BOL value = 25 }
+		}
+		if = {
+			limit = { exists = c:CHL }
+			change_relations = { country = c:CHL value = 20 }
+		}
+		if = {
+			limit = { exists = c:ECU }
+			change_relations = { country = c:ECU value = 25 }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 10. A Bandeira Verde-Amarela no Pacifico
+brz_v31_larp.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.10.t
+	desc = brz_v31_larp.10.d
+	flavor = brz_v31_larp.10.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_dreadnought_minas_geraes"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v31_larp_10_fired }
+		OR = {
+			any_scope_state = {
+				OR = {
+					state_region = s:STATE_LIMA
+					state_region = s:STATE_AREQUIPA
+					state_region = s:STATE_ANTOFAGASTA
+					state_region = s:STATE_TARAPACA
+					state_region = s:STATE_SANTIAGO
+					state_region = s:STATE_ECUADOR
+				}
+			}
+			any_subject_or_below = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_LIMA
+						state_region = s:STATE_AREQUIPA
+						state_region = s:STATE_ANTOFAGASTA
+						state_region = s:STATE_TARAPACA
+						state_region = s:STATE_SANTIAGO
+						state_region = s:STATE_ECUADOR
+					}
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_10_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.10.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_bandeira_pacifico
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v31_larp.10.b
+		add_modifier = {
+			name = brz_mod_v31_rotas_transpacificas
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 11. O Istmo sob o Cruzeiro (Canal do Panama Brasileiro)
+brz_v31_larp.11 = {
+	type = country_event
+	placement = scope:panama_scope
+
+	title = brz_v31_larp.11.t
+	desc = brz_v31_larp.11.d
+	flavor = brz_v31_larp.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_pacifico_panama"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v31_larp_11_fired }
+		OR = {
+			any_scope_state = {
+				state_region = s:STATE_PANAMA
+			}
+			any_subject_or_below = {
+				any_scope_state = {
+					state_region = s:STATE_PANAMA
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_11_fired value = yes }
+		s:STATE_PANAMA = {
+			random_scope_state = {
+				limit = {
+					OR = {
+						owner = root
+						owner = { is_subject_of = root }
+					}
+				}
+				save_scope_as = panama_scope
+			}
+		}
+	}
+
+	option = {
+		name = brz_v31_larp.11.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_istmo_cruzeiro
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -25 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -20 }
+		}
+		je:je_brz_doutrina_do_sul ?= {
+			add_progress = { value = 15 name = brz_v31_doutrina_sul_bar }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v31_larp.11.b
+		add_modifier = {
+			name = brz_mod_v31_zona_franca_istmo
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ==============================================================================
+# PILAR 4: DOUTRINA DO SUL VS. DOUTRINA MONROE (BRASIL VS. EUA)
+# ==============================================================================
+
+# 12. A Sombra da Doutrina Monroe
+brz_v31_larp.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.12.t
+	desc = brz_v31_larp.12.d
+	flavor = brz_v31_larp.12.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_doutrina_sul_eua"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/brz_je_doutrina_sul.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		exists = c:USA
+		has_journal_entry = je_brz_doutrina_do_sul
+		NOT = { has_variable = brz_v31_larp_12_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_12_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.12.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_desafio_monroe
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -25 }
+		}
+		je:je_brz_doutrina_do_sul ?= {
+			add_progress = { value = 12 name = brz_v31_doutrina_sul_bar }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v31_larp.12.b
+		add_modifier = {
+			name = brz_mod_v31_diplomacia_continental
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:CLM }
+			change_relations = { country = c:CLM value = 15 }
+		}
+		if = {
+			limit = { exists = c:MEX }
+			change_relations = { country = c:MEX value = 15 }
+		}
+		je:je_brz_doutrina_do_sul ?= {
+			add_progress = { value = 8 name = brz_v31_doutrina_sul_bar }
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 13. O Ocaso da Doutrina Monroe — A Doutrina do Sul
+brz_v31_larp.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.13.t
+	desc = brz_v31_larp.13.d
+	flavor = brz_v31_larp.13.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_palacio_monroe_haia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/brz_je_doutrina_sul.dds"
+
+	trigger = {
+		NOT = { has_variable = brz_v31_larp_13_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_13_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.13.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_ocaso_monroe_prestigio
+			days = very_long_modifier_time
+		}
+		add_modifier = {
+			name = brz_mod_v31_doutrina_do_sul
+		}
+		if = {
+			limit = { exists = c:MEX }
+			change_relations = { country = c:MEX value = 35 }
+		}
+		if = {
+			limit = { exists = c:CLM }
+			change_relations = { country = c:CLM value = 25 }
+		}
+		if = {
+			limit = { exists = c:PEU }
+			change_relations = { country = c:PEU value = 25 }
+		}
+		if = {
+			limit = { exists = c:ARG }
+			change_relations = { country = c:ARG value = 25 }
+		}
+		if = {
+			limit = { exists = c:CHL }
+			change_relations = { country = c:CHL value = 25 }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v31_larp.13.b
+		add_modifier = {
+			name = brz_mod_v31_concerto_americano
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 14. Reparacao Historica ao Mexico
+brz_v31_larp.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.14.t
+	desc = brz_v31_larp.14.d
+	flavor = brz_v31_larp.14.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_doutrina_sul_eua"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_doutrina_sul.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		exists = c:MEX
+		exists = c:USA
+		NOT = { has_variable = brz_v31_larp_14_fired }
+		c:USA = {
+			any_scope_state = {
+				OR = {
+					state_region = s:STATE_TEXAS
+					state_region = s:STATE_CALIFORNIA
+					state_region = s:STATE_NEW_MEXICO
+				}
+			}
+		}
+		OR = {
+			root.prestige > c:USA.prestige
+			has_diplomatic_pact = { who = c:USA type = rivalry }
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_14_fired value = yes }
+		c:MEX ?= { save_scope_as = mexico_scope }
+	}
+
+	option = {
+		name = brz_v31_larp.14.a
+		default_option = yes
+		s:STATE_TEXAS = { add_claim = c:MEX }
+		s:STATE_NEW_MEXICO = { add_claim = c:MEX }
+		s:STATE_ARIZONA = { add_claim = c:MEX }
+		change_relations = { country = c:MEX value = 45 }
+		change_relations = { country = c:USA value = -25 }
+		add_modifier = {
+			name = brz_mod_v31_pacto_rio_mexico
+			days = long_modifier_time
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v31_larp.14.b
+		change_relations = { country = c:MEX value = 30 }
+		add_modifier = {
+			name = brz_mod_v31_comercio_mexico
+			days = long_modifier_time
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 15. O Farol Abolicionista das Americas
+brz_v31_larp.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.15.t
+	desc = brz_v31_larp.15.d
+	flavor = brz_v31_larp.15.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_farol_abolicionista"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_doutrina_sul.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_law_or_variant = law_type:law_slavery_banned
+		exists = c:USA
+		c:USA = {
+			NOT = { has_law_or_variant = law_type:law_slavery_banned }
+		}
+		NOT = { has_variable = brz_v31_larp_15_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_15_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.15.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_farol_abolicionista
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -25 }
+		}
+		je:je_brz_doutrina_do_sul ?= {
+			add_progress = { value = 15 name = brz_v31_doutrina_sul_bar }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v31_larp.15.b
+		add_modifier = {
+			name = brz_mod_v31_santuario_liberdade
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ==============================================================================
+# PILAR 5: AFRICA BRASILEIRA & IMPERATRIZ ISABEL REDENTORA
+# ==============================================================================
+
+# 16. O Retorno dos Agudas (Benim, Daome & Costa da Mina)
+brz_v31_larp.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.16.t
+	desc = brz_v31_larp.16.d
+	flavor = brz_v31_larp.16.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_africa_agudas"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_law_or_variant = law_type:law_slavery_banned
+		NOT = { has_variable = brz_v31_larp_16_fired }
+		OR = {
+			any_scope_state = {
+				OR = {
+					state_region = s:STATE_DAHOMEY
+					state_region = s:STATE_BENIN
+					state_region = s:STATE_YORUBA_STATES
+					state_region = s:STATE_TOGO
+					state_region = s:STATE_CONGO
+					state_region = s:STATE_BAS_CONGO
+				}
+			}
+			any_subject_or_below = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_DAHOMEY
+						state_region = s:STATE_BENIN
+						state_region = s:STATE_YORUBA_STATES
+						state_region = s:STATE_TOGO
+						state_region = s:STATE_CONGO
+						state_region = s:STATE_BAS_CONGO
+					}
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_16_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.16.a
+		default_option = yes
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_DAHOMEY
+					state_region = s:STATE_BENIN
+					state_region = s:STATE_YORUBA_STATES
+					state_region = s:STATE_TOGO
+					state_region = s:STATE_CONGO
+					state_region = s:STATE_BAS_CONGO
+				}
+			}
+			add_radicals_in_state = { value = -0.35 }
+			add_loyalists_in_state = { value = 0.15 }
+			add_modifier = {
+				name = brz_mod_v31_agudas_costa_mina
+				days = very_long_modifier_time
+			}
+		}
+		every_subject_or_below = {
+			limit = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_DAHOMEY
+						state_region = s:STATE_BENIN
+						state_region = s:STATE_YORUBA_STATES
+						state_region = s:STATE_TOGO
+						state_region = s:STATE_CONGO
+						state_region = s:STATE_BAS_CONGO
+					}
+				}
+			}
+			add_liberty_desire = -25
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_DAHOMEY
+						state_region = s:STATE_BENIN
+						state_region = s:STATE_YORUBA_STATES
+						state_region = s:STATE_TOGO
+						state_region = s:STATE_CONGO
+						state_region = s:STATE_BAS_CONGO
+					}
+				}
+				add_radicals_in_state = { value = -0.30 }
+				add_loyalists_in_state = { value = 0.15 }
+			}
+		}
+		add_modifier = {
+			name = brz_mod_v31_ponte_afro_atlantica
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v31_larp.16.b
+		add_modifier = {
+			name = brz_mod_v31_comercio_agudas
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 17. A Perola das Antilhas sob o Cruzeiro (Cuba)
+brz_v31_larp.17 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.17.t
+	desc = brz_v31_larp.17.d
+	flavor = brz_v31_larp.17.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_portos_comercio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v31_larp_17_fired }
+		OR = {
+			any_scope_state = {
+				OR = {
+					state_region = s:STATE_WESTERN_CUBA
+					state_region = s:STATE_CENTRAL_CUBA
+					state_region = s:STATE_EASTERN_CUBA
+				}
+			}
+			any_subject_or_below = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_WESTERN_CUBA
+						state_region = s:STATE_CENTRAL_CUBA
+						state_region = s:STATE_EASTERN_CUBA
+					}
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_17_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.17.a
+		default_option = yes
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_WESTERN_CUBA
+					state_region = s:STATE_CENTRAL_CUBA
+					state_region = s:STATE_EASTERN_CUBA
+				}
+			}
+			add_modifier = {
+				name = brz_mod_v31_cuba_cruzeiro
+				days = very_long_modifier_time
+			}
+		}
+		add_modifier = {
+			name = brz_mod_v31_perola_antilhas
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v31_larp.17.b
+		every_subject_or_below = {
+			limit = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_WESTERN_CUBA
+						state_region = s:STATE_CENTRAL_CUBA
+						state_region = s:STATE_EASTERN_CUBA
+					}
+				}
+			}
+			add_liberty_desire = -30
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_WESTERN_CUBA
+					state_region = s:STATE_CENTRAL_CUBA
+					state_region = s:STATE_EASTERN_CUBA
+				}
+			}
+			add_radicals_in_state = { value = -0.25 }
+			add_loyalists_in_state = { value = 0.12 }
+		}
+		add_modifier = {
+			name = brz_mod_v31_autonomia_caribenha
+			days = long_modifier_time
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 18. A Redentora e o Pacto Multicultural
+brz_v31_larp.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.18.t
+	desc = brz_v31_larp.18.d
+	flavor = brz_v31_larp.18.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_lei_aurea_paco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		country_has_monarchy_law = yes
+		has_variable = brz_terceiro_reinado_parlamentar
+		has_law_or_variant = law_type:law_slavery_banned
+		has_technology_researched = human_rights
+		NOT = { has_law_or_variant = law_type:law_multicultural }
+		NOT = { has_variable = brz_v31_larp_18_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_18_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.18.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_isabel_multicultural
+			days = long_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_ig_desgosto
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v31_larp.18.b
+		add_modifier = {
+			name = brz_mod_v31_isabel_gradualismo
+			days = long_modifier_time
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ==============================================================================
+# PILAR 6: TRATADO DE RETIFICACAO DE FRONTEIRAS (ANTI-BORDER-GORE)
+# ==============================================================================
+
+# 19. Tratado de Retificacao de Fronteiras do Prata & Andes
+brz_v31_larp.19 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.19.t
+	desc = brz_v31_larp.19.d
+	flavor = brz_v31_larp.19.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_barao_rio_branco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	option = {
+		name = brz_v31_larp.19.a
+		default_option = yes
+		every_subject_or_below = {
+			limit = {
+				is_direct_subject_of = root
+				capital ?= {
+					OR = {
+						region = sr:region_brazil
+						region = sr:region_andes
+						region = sr:region_la_plata
+						region = sr:region_gran_colombia
+					}
+				}
+			}
+			save_scope_as = target_subject
+			if = {
+				limit = {
+					root = {
+						any_scope_state = {
+							is_incorporated = no
+							OR = {
+								region = sr:region_andes
+								region = sr:region_la_plata
+								region = sr:region_gran_colombia
+							}
+							OR = {
+								is_homeland_of_country_cultures = scope:target_subject
+								any_neighbouring_state = { owner = scope:target_subject }
+							}
+						}
+					}
+				}
+				root = {
+					every_scope_state = {
+						limit = {
+							is_incorporated = no
+							OR = {
+								region = sr:region_andes
+								region = sr:region_la_plata
+								region = sr:region_gran_colombia
+							}
+							OR = {
+								is_homeland_of_country_cultures = scope:target_subject
+								any_neighbouring_state = { owner = scope:target_subject }
+							}
+						}
+						set_state_owner = scope:target_subject
+					}
+				}
+				add_liberty_desire = -50
+				root = {
+					change_relations = {
+						country = scope:target_subject
+						value = 15
+					}
+				}
+			}
+		}
+		add_modifier = {
+			name = brz_mod_v31_fronteiras_retificadas
+			days = long_modifier_time
+		}
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = brz_v31_larp.19.b
+		every_subject_or_below = {
+			limit = {
+				is_direct_subject_of = root
+				capital ?= {
+					OR = {
+						region = sr:region_brazil
+						region = sr:region_andes
+						region = sr:region_la_plata
+						region = sr:region_gran_colombia
+					}
+				}
+			}
+			save_scope_as = target_subject
+			if = {
+				limit = {
+					root = {
+						any_scope_state = {
+							is_incorporated = no
+							OR = {
+								region = sr:region_andes
+								region = sr:region_la_plata
+								region = sr:region_gran_colombia
+							}
+							is_homeland_of_country_cultures = scope:target_subject
+						}
+					}
+				}
+				root = {
+					every_scope_state = {
+						limit = {
+							is_incorporated = no
+							OR = {
+								region = sr:region_andes
+								region = sr:region_la_plata
+								region = sr:region_gran_colombia
+							}
+							is_homeland_of_country_cultures = scope:target_subject
+						}
+						set_state_owner = scope:target_subject
+					}
+				}
+				add_liberty_desire = -30
+				root = {
+					change_relations = {
+						country = scope:target_subject
+						value = 15
+					}
+				}
+			}
+		}
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = brz_v31_larp.19.c
+		ai_chance = { base = 5 }
+	}
+}
+
+# ==============================================================================
+# PILAR 7: PAZ DE PONCHE VERDE (FARROUPILHA/PIRATINI) & DESFORRA DE CHRISTIE
+# ==============================================================================
+
+# 20. A Paz de Ponche Verde
+brz_v31_larp.20 = {
+	type = country_event
+	placement = scope:rs_ponche_scope
+
+	title = brz_v31_larp.20.t
+	desc = brz_v31_larp.20.d
+	flavor = brz_v31_larp.20.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_pampas_farroupilha"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { exists = c:PNI }
+		owns_entire_state_region = STATE_RIO_GRANDE_DO_SUL
+		OR = {
+			has_variable = ragamuffin_war_completed
+			game_date >= 1845.1.1
+		}
+		NOT = { has_variable = brz_v31_larp_20_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_20_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_GRANDE_DO_SUL }
+			save_scope_as = rs_ponche_scope
+		}
+	}
+
+	option = {
+		name = brz_v31_larp.20.a
+		default_option = yes
+		if = {
+			limit = {
+				game_date < 1855.1.1
+				NOR = {
+					any_scope_character = { has_template = PNI_bento_goncalves_da_silva }
+					any_scope_character = { has_template = BRZ_v31_bento_goncalves }
+				}
+			}
+			create_character = {
+				template = BRZ_v31_bento_goncalves
+			}
+		}
+		if = {
+			limit = {
+				game_date < 1865.1.1
+				NOR = {
+					has_global_variable = garibaldi_is_alive_global_var
+					any_scope_character = { has_template = garibaldi_character_template }
+					any_scope_character = { has_template = BRZ_v31_giuseppe_garibaldi }
+				}
+			}
+			create_character = {
+				template = BRZ_v31_giuseppe_garibaldi
+			}
+		}
+		scope:rs_ponche_scope ?= {
+			add_radicals_in_state = { value = -0.35 }
+			add_loyalists_in_state = { value = 0.20 }
+			add_modifier = {
+				name = brz_mod_v31_ponche_verde_pampas
+				days = very_long_modifier_time
+			}
+		}
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = brz_v31_larp.20.b
+		add_modifier = {
+			name = brz_mod_v31_centralizacao_sul
+			days = long_modifier_time
+		}
+		capital ?= {
+			add_loyalists_in_state = { value = 0.10 }
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# 21. Chimarrao, Churrasco & Os Piquetes do Sul (Easter Egg Piratini PNI)
+brz_v31_larp.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.21.t
+	desc = brz_v31_larp.21.d
+	flavor = brz_v31_larp.21.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_colonias_sul"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		c:PNI ?= this
+		NOT = { has_variable = brz_v31_larp_21_fired }
+		OR = {
+			owns_entire_state_region = STATE_SANTA_CATARINA
+			owns_entire_state_region = STATE_URUGUAY
+			AND = {
+				exists = c:BRZ
+				has_treaty_alliance_with = { TARGET = c:BRZ }
+			}
+			AND = {
+				exists = c:BRZ
+				NOT = { has_war_with = c:BRZ }
+				is_subject = no
+				game_date >= 1842.1.1
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_21_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_larp.21.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_piquetes_piratini
+			days = very_long_modifier_time
+		}
+		capital ?= {
+			add_loyalists_in_state = { value = 0.15 }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v31_larp.21.b
+		add_modifier = {
+			name = brz_mod_v31_diplomacia_chimarrao
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:BRZ }
+			change_relations = { country = c:BRZ value = 25 }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 22. A Desforra de Christie
+brz_v31_larp.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_larp.22.t
+	desc = brz_v31_larp.22.d
+	flavor = brz_v31_larp.22.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_marinha_armada"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_variable = brz_v20_92_fired
+		has_modifier = brz_mod_soberania_christie
+		NOT = { has_variable = brz_v31_larp_22_fired }
+		OR = {
+			country_rank >= rank_value:great_power
+			AND = {
+				exists = c:GBR
+				root.prestige > c:GBR.prestige
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_larp_22_fired value = yes }
+		c:GBR ?= { save_scope_as = gbr_christie_scope }
+	}
+
+	option = {
+		name = brz_v31_larp.22.a
+		default_option = yes
+		s:STATE_GUAYANA = { add_claim = root }
+		add_modifier = {
+			name = brz_mod_v31_desforra_christie
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -30 }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v31_larp.22.b
+		add_modifier = {
+			name = brz_mod_v31_tratado_londres_christie
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+		ai_chance = { base = 35 }
+	}
+}

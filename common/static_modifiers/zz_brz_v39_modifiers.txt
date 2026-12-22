@@ -1,0 +1,106 @@
+﻿# V39: Modificadores de Ciencia, Expedicoes, Pos-Abolicao e Reatividade Total
+
+brz_v39_mod_museu_paleontologia = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_add = 5
+	country_prestige_add = 5
+}
+
+brz_v39_mod_etnografia_xingu = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_tech_spread_mult = 0.10
+	state_education_access_add = 0.05
+}
+
+brz_v39_mod_estacao_antartica = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_prestige_from_navy_power_projection_mult = 0.15
+	country_prestige_add = 8
+}
+
+brz_v39_mod_legado_expedicoes = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_max_add = 10
+	country_tech_spread_mult = 0.10
+	country_prestige_add = 10
+}
+
+brz_v39_mod_premio_nobel = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_weekly_innovation_add = 8
+	country_prestige_add = 12
+	country_tech_spread_mult = 0.10
+}
+
+brz_v39_mod_ouro_olimpico = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 8
+	state_loyalists_from_political_movements_mult = 0.10
+}
+
+brz_v39_mod_copa_1930 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 10
+	state_migration_pull_mult = 0.10
+}
+
+brz_v39_mod_escolas_libertos = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_education_access_add = 0.08
+	state_pop_qualifications_mult = 0.15
+}
+
+brz_v39_mod_frente_negra = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_loyalists_from_political_movements_mult = 0.12
+	state_assimilation_mult = 0.10
+	country_legitimacy_base_add = 5
+}
+
+brz_v39_mod_reconstrucao_livre = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_pop_qualifications_mult = 0.15
+	state_education_access_add = 0.05
+	country_prestige_add = 8
+}
+
+brz_v39_mod_estado_india_cruzeiro = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.25
+	state_trade_advantage_mult = 0.15
+	country_prestige_add = 8
+}
+
+brz_v39_mod_monroe_invertida = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_influence_mult = 0.15
+	country_prestige_add = 12
+}
+
+brz_v39_mod_imperatriz_sufragio = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+	state_pop_qualifications_mult = 0.10
+	country_prestige_add = 10
+}
+
+brz_v39_mod_oficina_hemisferio_sul = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.08
+	state_trade_advantage_mult = 0.10
+	country_prestige_add = 10
+}
+
+brz_v39_mod_vice_reino_prata = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.20
+	state_infrastructure_mult = 0.10
+	country_prestige_add = 10
+}
+
+brz_v39_mod_federacao_atlantica = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.15
+	country_influence_mult = 0.15
+	country_prestige_add = 10
+}

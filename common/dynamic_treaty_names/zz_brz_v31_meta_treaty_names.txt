@@ -1,0 +1,9 @@
+﻿# V31: Nome dinamico de tratado diplomatico andino
+treaty_name_brz_salitre_andino = {
+	trigger = {
+		always = no
+	}
+	weight = {
+		value = 10
+	}
+}

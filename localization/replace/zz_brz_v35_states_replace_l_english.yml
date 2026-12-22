@@ -1,0 +1,4 @@
+﻿l_english:
+ # V35: Clean override for PAU (avoids Duplicate localization key with countries_l_english.yml)
+ PAU:0 "São Paulo"
+ PAU_ADJ:0 "Paulista"

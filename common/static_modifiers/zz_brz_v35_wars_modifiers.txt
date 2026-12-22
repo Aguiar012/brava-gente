@@ -1,0 +1,138 @@
+﻿# Modificadores V35 — Crise Platina, Guerra da Triplice Alianca & Revoltas Regionais
+
+brz_v35_mod_custo_campanha = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+brz_v35_ig_aprovacao = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_approval_add = 3
+}
+
+brz_v35_ig_desgosto = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -3
+}
+
+# 1. Questao Oriental / Intervencao no Uruguai
+brz_v35_mod_intervencao_prata = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 3
+	country_influence_mult = 0.10
+	country_prestige_from_army_power_projection_mult = 0.10
+}
+
+brz_v35_mod_navegacao_prata = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.10
+	building_port_throughput_add = 0.10
+	country_prestige_add = 2
+}
+
+# 2. Aprisionamento do Marques de Olinda — Triplice Alianca vs Mediacao
+brz_v35_mod_voluntarios_patria = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.10
+	state_conscription_rate_mult = 0.25
+	country_prestige_add = 4
+	country_fervor_target_brazilian_add = 5
+}
+
+brz_v35_mod_mediacao_prata = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_infamy_decay_mult = 0.20
+	state_trade_advantage_mult = 0.15
+	country_influence_mult = 0.10
+}
+
+brz_v35_ig_descontentamento_prata = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -3
+}
+
+# 3. Batalha Naval do Riachuelo & Duque de Caxias
+brz_v35_mod_triunfo_riachuelo = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 5
+	country_prestige_from_navy_power_projection_mult = 0.15
+	country_prestige_from_army_power_projection_mult = 0.15
+	military_formation_organization_gain_mult = 0.15
+}
+
+brz_v35_mod_reforma_caxias = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_add = 4
+	unit_army_defense_mult = 0.10
+	unit_recovery_rate_add = 0.15
+	military_formation_organization_gain_mult = 0.10
+}
+
+# 4. Pos-Guerra do Paraguai — Exercito e Abolicao
+brz_v35_mod_pos_guerra_abolicao = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_landowners_pol_str_mult = -0.20
+	interest_group_ig_armed_forces_pol_str_mult = 0.20
+	country_law_enactment_success_add = 0.12
+	country_law_enactment_speed_mult = 0.10
+}
+
+brz_v35_mod_pos_guerra_conciliacao = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_landowners_pol_str_mult = -0.10
+	interest_group_ig_armed_forces_pol_str_mult = 0.15
+	country_law_enactment_success_add = 0.06
+	country_legitimacy_base_add = 5
+}
+
+brz_v35_mod_hegemonia_cone_sul = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 4
+	country_influence_mult = 0.10
+	state_trade_advantage_mult = 0.08
+}
+
+# 5-9. Revoltas Regionais Historicas
+brz_v35_mod_repressao_provincial = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_authority_add = 50
+	state_radicals_from_political_movements_mult = 0.15
+}
+
+brz_v35_mod_anistia_provincial = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_loyalists_from_political_movements_mult = 0.15
+	country_legitimacy_base_add = 5
+}
+
+brz_v35_mod_state_convulsao_revolta = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_turmoil_effects_mult = 0.20
+	state_tax_capacity_mult = -0.10
+}
+
+brz_v35_mod_state_reconstrucao_provincial = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_devastation_decay_mult = 0.50
+	state_loyalists_from_political_movements_mult = 0.10
+}
+
+brz_v35_mod_expedicao_canudos = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_add = 75
+	state_radicals_from_political_movements_mult = 0.15
+	interest_group_ig_armed_forces_pol_str_mult = 0.10
+}
+
+brz_v35_mod_reforma_sertaneja = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.08
+	state_loyalists_from_political_movements_mult = 0.15
+	country_fervor_target_brazilian_add = 4
+}
+
+brz_v35_mod_rebeliao_armada = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_morale_loss_mult = -0.15
+	state_conscription_rate_mult = 0.30
+}

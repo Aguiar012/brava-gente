@@ -1,0 +1,450 @@
+﻿# Brazil Historical Buff - 2.5D Animated Event Media Aliases (89 events: 41 existing + 48 V37)
+
+# --- Existing 41 Event Aliases ---
+
+brz_evt_lei_senado_congresso = {
+	video = "gfx/event_pictures/evt_brz_lei_senado_congresso.bk2"
+	audio = "event:/SFX/Events/southamerica/election"
+}
+
+brz_evt_lei_imprensa_ouvidor = {
+	video = "gfx/event_pictures/evt_brz_lei_imprensa_ouvidor.bk2"
+	audio = "event:/SFX/Events/unspecific/printing_press"
+}
+
+brz_evt_lei_bancada_cafe = {
+	video = "gfx/event_pictures/evt_brz_lei_bancada_cafe.bk2"
+	audio = "event:/SFX/Events/southamerica/aristocrats"
+}
+
+brz_evt_lei_comicio_praca = {
+	video = "gfx/event_pictures/evt_brz_lei_comicio_praca.bk2"
+	audio = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+}
+
+brz_evt_lei_bolsa_industriais = {
+	video = "gfx/event_pictures/evt_brz_lei_bolsa_industriais.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+}
+
+brz_evt_lei_clero_catedral = {
+	video = "gfx/event_pictures/evt_brz_lei_clero_catedral.bk2"
+	audio = "event:/SFX/Events/southamerica/christianity"
+}
+
+brz_evt_lei_clube_militar = {
+	video = "gfx/event_pictures/evt_brz_lei_clube_militar.bk2"
+	audio = "event:/SFX/Events/unspecific/military_parade"
+}
+
+brz_evt_lei_piquete_fabrica = {
+	video = "gfx/event_pictures/evt_brz_lei_piquete_fabrica.bk2"
+	audio = "event:/SFX/Events/unspecific/vandalized_storefront"
+}
+
+brz_evt_abolicao_povo = {
+	video = "gfx/event_pictures/evt_brz_abolicao_povo.bk2"
+	audio = "event:/SFX/Events/southamerica/slaves_breaking_their_chains"
+}
+
+brz_evt_africa_agudas = {
+	video = "gfx/event_pictures/evt_brz_africa_agudas.bk2"
+	audio = "event:/SFX/Events/unspecific/steam_ship"
+}
+
+brz_evt_amazonia_rios = {
+	video = "gfx/event_pictures/evt_brz_amazonia_rios.bk2"
+	audio = "event:/SFX/Events/southamerica/amazon_exploitation"
+}
+
+brz_evt_automoveis_fnm = {
+	video = "gfx/event_pictures/evt_brz_automoveis_fnm.bk2"
+	audio = "event:/SFX/Events/unspecific/automobile"
+}
+
+brz_evt_cafe_lavoura = {
+	video = "gfx/event_pictures/evt_brz_cafe_lavoura.bk2"
+	audio = "event:/SFX/Events/southamerica/aristocrats"
+}
+
+brz_evt_ciencia_manguinhos = {
+	video = "gfx/event_pictures/evt_brz_ciencia_manguinhos.bk2"
+	audio = "event:/SFX/Events/unspecific/sick_people_in_a_field_hospital"
+}
+
+brz_evt_coroa_atlantico = {
+	video = "gfx/event_pictures/evt_brz_coroa_atlantico.bk2"
+	audio = "event:/SFX/Events/southamerica/aristocrats"
+}
+
+brz_evt_corte_parlamento = {
+	video = "gfx/event_pictures/evt_brz_corte_parlamento.bk2"
+	audio = "event:/SFX/Events/southamerica/election"
+}
+
+brz_evt_cultura_belle_epoque = {
+	video = "gfx/event_pictures/evt_brz_cultura_belle_epoque.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/theater"
+}
+
+brz_evt_doutrina_sul_eua = {
+	video = "gfx/event_pictures/evt_brz_doutrina_sul_eua.bk2"
+	audio = "event:/SFX/Events/unspecific/signed_contract"
+}
+
+brz_evt_educacao_academias = {
+	video = "gfx/event_pictures/evt_brz_educacao_academias.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/university_lecture"
+}
+
+brz_evt_exercito_republica = {
+	video = "gfx/event_pictures/evt_brz_exercito_republica.bk2"
+	audio = "event:/SFX/Events/unspecific/military_parade"
+}
+
+brz_evt_ferrovias_engenharia = {
+	video = "gfx/event_pictures/evt_brz_ferrovias_engenharia.bk2"
+	audio = "event:/SFX/Events/unspecific/trains"
+}
+
+brz_evt_financas_comercio = {
+	video = "gfx/event_pictures/evt_brz_financas_comercio.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+}
+
+brz_evt_imigracao_colonias = {
+	video = "gfx/event_pictures/evt_brz_imigracao_colonias.bk2"
+	audio = "event:/SFX/Events/southamerica/brazilian_city"
+}
+
+brz_evt_industria_siderurgia = {
+	video = "gfx/event_pictures/evt_brz_industria_siderurgia.bk2"
+	audio = "event:/SFX/Events/southamerica/factory_opening"
+}
+
+brz_evt_marinha_armada = {
+	video = "gfx/event_pictures/evt_brz_marinha_armada.bk2"
+	audio = "event:/SFX/Events/unspecific/naval_battle"
+}
+
+brz_evt_metropole_urbanizacao = {
+	video = "gfx/event_pictures/evt_brz_metropole_urbanizacao.bk2"
+	audio = "event:/SFX/Events/southamerica/brazilian_city"
+}
+
+brz_evt_pacifico_panama = {
+	video = "gfx/event_pictures/evt_brz_pacifico_panama.bk2"
+	audio = "event:/SFX/Events/unspecific/steam_ship"
+}
+
+brz_evt_pampas_farroupilha = {
+	video = "gfx/event_pictures/evt_brz_pampas_farroupilha.bk2"
+	audio = "event:/SFX/Events/southamerica/war_civilians"
+}
+
+brz_evt_portos_comercio = {
+	video = "gfx/event_pictures/evt_brz_portos_comercio.bk2"
+	audio = "event:/SFX/Events/unspecific/steam_ship"
+}
+
+brz_evt_salitre_mineracao = {
+	video = "gfx/event_pictures/evt_brz_salitre_mineracao.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/mining_scene"
+}
+
+brz_evt_sertao_conflitos = {
+	video = "gfx/event_pictures/evt_brz_sertao_conflitos.bk2"
+	audio = "event:/SFX/Events/unspecific/social_banditry"
+}
+
+brz_evt_ursal_operarios = {
+	video = "gfx/event_pictures/evt_brz_ursal_operarios.bk2"
+	audio = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+}
+
+brz_evt_vanilla_cristo_corcovado = {
+	video = "gfx/event_pictures/evt_brz_vanilla_cristo_corcovado.bk2"
+	audio = "event:/SFX/Events/southamerica/christianity"
+}
+
+brz_evt_vanilla_positivismo_igreja = {
+	video = "gfx/event_pictures/evt_brz_vanilla_positivismo_igreja.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/university_lecture"
+}
+
+brz_evt_vanilla_vargas_catete = {
+	video = "gfx/event_pictures/evt_brz_vanilla_vargas_catete.bk2"
+	audio = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+}
+
+brz_evt_v35_futebol_charles_miller = {
+	video = "gfx/event_pictures/evt_brz_v35_futebol_charles_miller.bk2"
+	audio = "event:/SFX/Events/unspecific/world_fair"
+}
+
+brz_evt_v35_triplice_alianca = {
+	video = "gfx/event_pictures/evt_brz_v35_triplice_alianca.bk2"
+	audio = "event:/SFX/Events/southamerica/war_civilians"
+}
+
+brz_evt_v35_ouro_preto_barroco = {
+	video = "gfx/event_pictures/evt_brz_v35_ouro_preto_barroco.bk2"
+	audio = "event:/SFX/Events/southamerica/christianity"
+}
+
+brz_evt_v35_bondinho_rio = {
+	video = "gfx/event_pictures/evt_brz_v35_bondinho_rio.bk2"
+	audio = "event:/SFX/Events/southamerica/brazilian_city"
+}
+
+brz_evt_v35_santos_dumont_14bis = {
+	video = "gfx/event_pictures/evt_brz_v35_santos_dumont_14bis.bk2"
+	audio = "event:/SFX/Events/unspecific/airplane"
+}
+
+brz_evt_v35_revoltas_regionais = {
+	video = "gfx/event_pictures/evt_brz_v35_revoltas_regionais.bk2"
+	audio = "event:/SFX/Events/unspecific/vandalized_storefront"
+}
+
+# --- V37 48 New Event Aliases ---
+
+brz_evt_v37_arsenal_ilha_cobras = {
+	video = "gfx/event_pictures/evt_brz_v37_arsenal_ilha_cobras.bk2"
+	audio = "event:/SFX/Events/unspecific/gears_pistons"
+}
+
+brz_evt_v37_aviacao_naval = {
+	video = "gfx/event_pictures/evt_brz_v37_aviacao_naval.bk2"
+	audio = "event:/SFX/Events/unspecific/airplane"
+}
+
+brz_evt_v37_banco_maua = {
+	video = "gfx/event_pictures/evt_brz_v37_banco_maua.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+}
+
+brz_evt_v37_barao_rio_branco = {
+	video = "gfx/event_pictures/evt_brz_v37_barao_rio_branco.bk2"
+	audio = "event:/SFX/Events/unspecific/signed_contract"
+}
+
+brz_evt_v37_belo_horizonte = {
+	video = "gfx/event_pictures/evt_brz_v37_belo_horizonte.bk2"
+	audio = "event:/SFX/Events/southamerica/brazilian_city"
+}
+
+brz_evt_v37_bertha_lutz = {
+	video = "gfx/event_pictures/evt_brz_v37_bertha_lutz.bk2"
+	audio = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+}
+
+brz_evt_v37_biblioteca_gabinete = {
+	video = "gfx/event_pictures/evt_brz_v37_biblioteca_gabinete.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/university_lecture"
+}
+
+brz_evt_v37_bondes_eletricos = {
+	video = "gfx/event_pictures/evt_brz_v37_bondes_eletricos.bk2"
+	audio = "event:/SFX/Events/southamerica/brazilian_city"
+}
+
+brz_evt_v37_cabo_submarino = {
+	video = "gfx/event_pictures/evt_brz_v37_cabo_submarino.bk2"
+	audio = "event:/SFX/Events/unspecific/gears_pistons"
+}
+
+brz_evt_v37_canudos_contestado = {
+	video = "gfx/event_pictures/evt_brz_v37_canudos_contestado.bk2"
+	audio = "event:/SFX/Events/unspecific/social_banditry"
+}
+
+brz_evt_v37_censo_imperio = {
+	video = "gfx/event_pictures/evt_brz_v37_censo_imperio.bk2"
+	audio = "event:/SFX/Events/unspecific/printing_press"
+}
+
+brz_evt_v37_ciclo_cacau_bahia = {
+	video = "gfx/event_pictures/evt_brz_v37_ciclo_cacau_bahia.bk2"
+	audio = "event:/SFX/Events/southamerica/amazon_exploitation"
+}
+
+brz_evt_v37_cinema_cinedia = {
+	video = "gfx/event_pictures/evt_brz_v37_cinema_cinedia.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/theater"
+}
+
+brz_evt_v37_colonias_sul = {
+	video = "gfx/event_pictures/evt_brz_v37_colonias_sul.bk2"
+	audio = "event:/SFX/Events/southamerica/brazilian_city"
+}
+
+brz_evt_v37_comissao_rondon = {
+	video = "gfx/event_pictures/evt_brz_v37_comissao_rondon.bk2"
+	audio = "event:/SFX/Events/southamerica/amazon_exploitation"
+}
+
+brz_evt_v37_corticos_saude = {
+	video = "gfx/event_pictures/evt_brz_v37_corticos_saude.bk2"
+	audio = "event:/SFX/Events/unspecific/sick_people_in_a_field_hospital"
+}
+
+brz_evt_v37_crise_novembro_1889 = {
+	video = "gfx/event_pictures/evt_brz_v37_crise_novembro_1889.bk2"
+	audio = "event:/SFX/Events/unspecific/military_parade"
+}
+
+brz_evt_v37_dreadnought_minas_geraes = {
+	video = "gfx/event_pictures/evt_brz_v37_dreadnought_minas_geraes.bk2"
+	audio = "event:/SFX/Events/unspecific/naval_battle"
+}
+
+brz_evt_v37_encilhamento_bolsa = {
+	video = "gfx/event_pictures/evt_brz_v37_encilhamento_bolsa.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+}
+
+brz_evt_v37_engenho_fazenda = {
+	video = "gfx/event_pictures/evt_brz_v37_engenho_fazenda.bk2"
+	audio = "event:/SFX/Events/southamerica/slaves_night"
+}
+
+brz_evt_v37_escola_militar_praia_vermelha = {
+	video = "gfx/event_pictures/evt_brz_v37_escola_militar_praia_vermelha.bk2"
+	audio = "event:/SFX/Events/unspecific/military_parade"
+}
+
+brz_evt_v37_farol_abolicionista = {
+	video = "gfx/event_pictures/evt_brz_v37_farol_abolicionista.bk2"
+	audio = "event:/SFX/Events/southamerica/slaves_breaking_their_chains"
+}
+
+brz_evt_v37_forte_copacabana = {
+	video = "gfx/event_pictures/evt_brz_v37_forte_copacabana.bk2"
+	audio = "event:/SFX/Events/unspecific/military_parade"
+}
+
+brz_evt_v37_funicular_serra = {
+	video = "gfx/event_pictures/evt_brz_v37_funicular_serra.bk2"
+	audio = "event:/SFX/Events/unspecific/trains"
+}
+
+brz_evt_v37_gabinete_imperial = {
+	video = "gfx/event_pictures/evt_brz_v37_gabinete_imperial.bk2"
+	audio = "event:/SFX/Events/southamerica/aristocrats"
+}
+
+brz_evt_v37_hospedaria_imigrantes = {
+	video = "gfx/event_pictures/evt_brz_v37_hospedaria_imigrantes.bk2"
+	audio = "event:/SFX/Events/unspecific/trains"
+}
+
+brz_evt_v37_instituto_butantan = {
+	video = "gfx/event_pictures/evt_brz_v37_instituto_butantan.bk2"
+	audio = "event:/SFX/Events/unspecific/sick_people_in_a_field_hospital"
+}
+
+brz_evt_v37_jardim_botanico = {
+	video = "gfx/event_pictures/evt_brz_v37_jardim_botanico.bk2"
+	audio = "event:/SFX/Events/southamerica/amazon_exploitation"
+}
+
+brz_evt_v37_kasato_maru = {
+	video = "gfx/event_pictures/evt_brz_v37_kasato_maru.bk2"
+	audio = "event:/SFX/Events/unspecific/steam_ship"
+}
+
+brz_evt_v37_lei_aurea_paco = {
+	video = "gfx/event_pictures/evt_brz_v37_lei_aurea_paco.bk2"
+	audio = "event:/SFX/Events/southamerica/slaves_breaking_their_chains"
+}
+
+brz_evt_v37_madeira_mamore = {
+	video = "gfx/event_pictures/evt_brz_v37_madeira_mamore.bk2"
+	audio = "event:/SFX/Events/unspecific/trains"
+}
+
+brz_evt_v37_matarazzo_fabrica = {
+	video = "gfx/event_pictures/evt_brz_v37_matarazzo_fabrica.bk2"
+	audio = "event:/SFX/Events/southamerica/factory_opening"
+}
+
+brz_evt_v37_museu_nacional = {
+	video = "gfx/event_pictures/evt_brz_v37_museu_nacional.bk2"
+	audio = "event:/SFX/Events/unspecific/world_fair"
+}
+
+brz_evt_v37_navio_patrulha = {
+	video = "gfx/event_pictures/evt_brz_v37_navio_patrulha.bk2"
+	audio = "event:/SFX/Events/unspecific/naval_battle"
+}
+
+brz_evt_v37_padre_cicero_cariri = {
+	video = "gfx/event_pictures/evt_brz_v37_padre_cicero_cariri.bk2"
+	audio = "event:/SFX/Events/southamerica/christianity"
+}
+
+brz_evt_v37_palacio_monroe_haia = {
+	video = "gfx/event_pictures/evt_brz_v37_palacio_monroe_haia.bk2"
+	audio = "event:/SFX/Events/southamerica/election"
+}
+
+brz_evt_v37_petroleo_lobato = {
+	video = "gfx/event_pictures/evt_brz_v37_petroleo_lobato.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/mining_scene"
+}
+
+brz_evt_v37_politica_governadores = {
+	video = "gfx/event_pictures/evt_brz_v37_politica_governadores.bk2"
+	audio = "event:/SFX/Events/southamerica/election"
+}
+
+brz_evt_v37_porto_flutuante_manaus = {
+	video = "gfx/event_pictures/evt_brz_v37_porto_flutuante_manaus.bk2"
+	audio = "event:/SFX/Events/unspecific/steam_ship"
+}
+
+brz_evt_v37_queima_cafe_1929 = {
+	video = "gfx/event_pictures/evt_brz_v37_queima_cafe_1929.bk2"
+	audio = "event:/SFX/Events/unspecific/devastation"
+}
+
+brz_evt_v37_reforma_reboucas = {
+	video = "gfx/event_pictures/evt_brz_v37_reforma_reboucas.bk2"
+	audio = "event:/SFX/Events/unspecific/signed_contract"
+}
+
+brz_evt_v37_retirantes_seca = {
+	video = "gfx/event_pictures/evt_brz_v37_retirantes_seca.bk2"
+	audio = "event:/SFX/Events/unspecific/devastation"
+}
+
+brz_evt_v37_revolta_vacina = {
+	video = "gfx/event_pictures/evt_brz_v37_revolta_vacina.bk2"
+	audio = "event:/SFX/Events/unspecific/vandalized_storefront"
+}
+
+brz_evt_v37_revolucao_1932 = {
+	video = "gfx/event_pictures/evt_brz_v37_revolucao_1932.bk2"
+	audio = "event:/SFX/Events/southamerica/war_civilians"
+}
+
+brz_evt_v37_samba_radio = {
+	video = "gfx/event_pictures/evt_brz_v37_samba_radio.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/theater"
+}
+
+brz_evt_v37_semana_arte_moderna = {
+	video = "gfx/event_pictures/evt_brz_v37_semana_arte_moderna.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/theater"
+}
+
+brz_evt_v37_teatro_amazonas = {
+	video = "gfx/event_pictures/evt_brz_v37_teatro_amazonas.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/theater"
+}
+
+brz_evt_v37_universidade_usp = {
+	video = "gfx/event_pictures/evt_brz_v37_universidade_usp.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/university_lecture"
+}

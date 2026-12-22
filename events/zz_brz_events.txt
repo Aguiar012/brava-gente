@@ -1,0 +1,8342 @@
+﻿namespace = brz_hist
+
+# 1. Tarifa Alves Branco (1844)
+brz_hist.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.1.t
+	desc = brz_hist.1.d
+	flavor = brz_hist.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_financas_comercio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	immediate = {
+		c:GBR ?= { save_scope_as = gbr_scope }
+		ig:ig_industrialists ?= { save_scope_as = industrialists_ig }
+		ig:ig_landowners ?= { save_scope_as = landowners_ig }
+		if = {
+			limit = {
+				NOR = {
+					any_scope_character = { has_template = BRZ_irineu_evangelista_de_sousa }
+					any_scope_character = { has_template = BRZ_mod_visconde_maua }
+				}
+			}
+			create_character = {
+				template = BRZ_mod_visconde_maua
+			}
+		}
+	}
+
+	option = {
+		name = brz_hist.1.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_tarifa_alves_branco
+			days = long_modifier_time
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = brz_ig_impulso_modernizador
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_ig_desgosto
+				days = short_modifier_time
+			}
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = {
+				country = c:GBR
+				value = -25
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = {
+				value = 12
+				name = brz_industrializacao_progress_bar
+			}
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_hist.1.b
+		add_modifier = {
+			name = brz_modifier_alves_branco_moderada
+			days = long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = normal_modifier_time
+			}
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = {
+				country = c:GBR
+				value = 20
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = {
+				value = 5
+				name = brz_industrializacao_progress_bar
+			}
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 2. Ponta d'Areia e Estrada de Ferro Maua (1846-1854)
+brz_hist.2 = {
+	type = country_event
+	placement = scope:rj_state_scope
+
+	title = brz_hist.2.t
+	desc = brz_hist.2.d
+	flavor = brz_hist.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_banco_maua"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			save_scope_as = rj_state_scope
+		}
+	}
+
+	option = {
+		name = brz_hist.2.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		scope:rj_state_scope ?= {
+			add_modifier = {
+				name = brz_modifier_ponta_da_areia
+				days = very_long_modifier_time
+			}
+			if = {
+				limit = { NOT = { has_building = building_railway } }
+				create_building = {
+					building = "building_railway"
+					level = 1
+					reserves = 1
+				}
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = {
+				value = 18
+				name = brz_industrializacao_progress_bar
+			}
+		}
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = brz_hist.2.b
+		scope:rj_state_scope ?= {
+			add_modifier = {
+				name = brz_modifier_ponta_da_areia
+				days = normal_modifier_time
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = {
+				value = 10
+				name = brz_industrializacao_progress_bar
+			}
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# 3. Comissao Geologica e Escola de Minas de Ouro Preto (1876)
+brz_hist.3 = {
+	type = country_event
+	placement = scope:mg_state_scope
+
+	title = brz_hist.3.t
+	desc = brz_hist.3.d
+	flavor = brz_hist.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_ouro_preto_barroco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_MINAS_GERAIS }
+			save_scope_as = mg_state_scope
+		}
+	}
+
+	option = {
+		name = brz_hist.3.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		scope:mg_state_scope ?= {
+			add_modifier = {
+				name = brz_modifier_escola_de_minas_state
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = {
+				value = 15
+				name = brz_industrializacao_progress_bar
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 4. O Codigo Comercial de 1850 e as Sociedades Anonimas (desduplicado da Lei de Terras FUVEST brz_hist.42)
+brz_hist.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.4.t
+	desc = brz_hist.4.d
+	flavor = brz_hist.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_lei_bolsa_industriais"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		NOT = { has_variable = brz_codigo_comercial_fired }
+		game_date >= 1850.6.1
+		has_technology_researched = banking
+	}
+
+	immediate = {
+		set_variable = {
+			name = brz_codigo_comercial_fired
+			value = yes
+		}
+		ig:ig_industrialists ?= { save_scope_as = industrialists_ig }
+		ig:ig_landowners ?= { save_scope_as = landowners_ig }
+	}
+
+	option = {
+		name = brz_hist.4.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_lei_de_terras_latifundio
+			days = very_long_modifier_time
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = normal_modifier_time
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = {
+				value = 10
+				name = brz_industrializacao_progress_bar
+			}
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.4.b
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_modifier_reforma_agraria_colonos
+			days = very_long_modifier_time
+		}
+		ig:ig_rural_folk ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_ig_desgosto
+				days = normal_modifier_time
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = {
+				value = 10
+				name = brz_industrializacao_progress_bar
+			}
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 5. A Crise Bancaria do Banco Maua (1875)
+brz_hist.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.5.t
+	desc = brz_hist.5.d
+	flavor = brz_hist.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_banco_maua"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		NOT = { has_variable = brz_banco_maua_crise_fired }
+		has_variable = brz_ponta_da_areia_done
+		game_date >= 1873.1.1
+		OR = {
+			taking_loans = yes
+			scaled_debt > 0.25
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = brz_banco_maua_crise_fired
+			value = yes
+		}
+	}
+
+	option = {
+		name = brz_hist.5.a
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_modifier_resgate_banco_maua
+			days = normal_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = {
+				value = 8
+				name = brz_industrializacao_progress_bar
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.5.b
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_crise_banco_maua
+			days = normal_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = {
+				value = -8
+				name = brz_industrializacao_progress_bar
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 6. Comissao Rondon e Linhas Telegraficas (Mato Grosso & Rondonia)
+brz_hist.6 = {
+	type = country_event
+	placement = scope:mt_state_scope
+
+	title = brz_hist.6.t
+	desc = brz_hist.6.d
+	flavor = brz_hist.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_comissao_rondon"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/middleeast/jungle_expedition"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_MATO_GROSSO }
+			save_scope_as = mt_state_scope
+		}
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_candido_rondon } }
+			}
+			create_character = {
+				template = BRZ_candido_rondon
+			}
+		}
+	}
+
+	option = {
+		name = brz_hist.6.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_MATO_GROSSO
+					state_region = s:STATE_GOIAS
+					state_region = s:STATE_AMAZONAS
+				}
+			}
+			add_modifier = {
+				name = brz_modifier_comissao_rondon_state
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 7. Delmiro Gouveia, Usina de Angiquinho e a Fabrica da Pedra (1913)
+brz_hist.7 = {
+	type = country_event
+	placement = scope:pe_state_scope
+
+	title = brz_hist.7.t
+	desc = brz_hist.7.d
+	flavor = brz_hist.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_industria_siderurgia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/gears_pistons"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	immediate = {
+		c:GBR ?= { save_scope_as = gbr_scope }
+		random_scope_state = {
+			limit = { state_region = s:STATE_PERNAMBUCO }
+			save_scope_as = pe_state_scope
+		}
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_delmiro_gouveia } }
+			}
+			create_character = {
+				template = BRZ_delmiro_gouveia
+			}
+		}
+	}
+
+	option = {
+		name = brz_hist.7.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		scope:pe_state_scope ?= {
+			add_modifier = {
+				name = brz_modifier_angiquinho_sertao
+			}
+			if = {
+				limit = { NOT = { has_building = building_power_plant } }
+				create_building = {
+					building = "building_power_plant"
+					level = 1
+					reserves = 1
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = {
+				country = c:GBR
+				value = -15
+			}
+		}
+		ai_chance = { base = 85 }
+	}
+
+	option = {
+		name = brz_hist.7.b
+		scope:pe_state_scope ?= {
+			add_modifier = {
+				name = brz_modifier_angiquinho_sertao
+				days = normal_modifier_time
+			}
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = {
+				country = c:GBR
+				value = 15
+			}
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# 8. A Ferrovia Noroeste do Brasil (Bauru-Corumba, 1905-1914) — desduplicado do Kasato Maru brz_hist.61
+brz_hist.8 = {
+	type = country_event
+	placement = scope:mt_state_scope
+
+	title = brz_hist.8.t
+	desc = brz_hist.8.d
+	flavor = brz_hist.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_ferrovias_engenharia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/trains"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		NOT = { has_variable = brz_noroeste_brasil_fired }
+		game_date >= 1905.1.1
+		has_technology_researched = railways
+		any_scope_state = {
+			state_region = s:STATE_MATO_GROSSO
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = brz_noroeste_brasil_fired
+			value = yes
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MATO_GROSSO }
+			save_scope_as = mt_state_scope
+		}
+	}
+
+	option = {
+		name = brz_hist.8.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_MATO_GROSSO
+				}
+			}
+			add_modifier = {
+				name = brz_modifier_integracao_centro_oeste
+				days = very_long_modifier_time
+			}
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 10 name = brz_integracao_progress_bar }
+		}
+		ai_chance = { base = 85 }
+	}
+
+	option = {
+		name = brz_hist.8.b
+		scope:mt_state_scope ?= {
+			add_modifier = {
+				name = brz_modifier_integracao_centro_oeste
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# 9. O Voo do 14-Bis — Alberto Santos-Dumont (1906)
+brz_hist.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.9.t
+	desc = brz_hist.9.d
+	flavor = brz_hist.9.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_santos_dumont_14bis"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/airplane"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		NOT = { has_variable = brz_santos_dumont_fired }
+		game_date >= 1905.1.1
+		OR = {
+			has_technology_researched = military_aviation
+			has_technology_researched = electrical_capacitors
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = brz_santos_dumont_fired
+			value = yes
+		}
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_santos_dumont } }
+			}
+			create_character = {
+				template = BRZ_santos_dumont
+			}
+		}
+	}
+
+	option = {
+		name = brz_hist.9.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_legado_santos_dumont
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 10. O Gigante Industrial dos Tropicos (Conclusao da Era Maua)
+brz_hist.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.10.t
+	desc = brz_hist.10.d
+	flavor = brz_hist.10.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_industria_siderurgia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	option = {
+		name = brz_hist.10.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_gigante_industrial
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 11. Marcha para o Oeste & Barão do Rio Branco
+brz_hist.11 = {
+	type = country_event
+	placement = scope:go_state_scope
+
+	title = brz_hist.11.t
+	desc = brz_hist.11.d
+	flavor = brz_hist.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_barao_rio_branco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/trains"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_GOIAS }
+			save_scope_as = go_state_scope
+		}
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_barao_rio_branco } }
+			}
+			create_character = {
+				template = BRZ_barao_rio_branco
+			}
+		}
+	}
+
+	option = {
+		name = brz_hist.11.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		s:STATE_GOIAS = {
+			add_arable_land = 15
+		}
+		s:STATE_MATO_GROSSO = {
+			add_arable_land = 15
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_GOIAS
+					state_region = s:STATE_MATO_GROSSO
+				}
+			}
+			add_modifier = {
+				name = brz_modifier_integracao_centro_oeste
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 12. Do Oiapoque ao Chui (Conclusao de Integracao Nacional)
+brz_hist.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.12.t
+	desc = brz_hist.12.d
+	flavor = brz_hist.12.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_censo_imperio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	option = {
+		name = brz_hist.12.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_oiapoque_chui
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 13. Companhia de Navegacao e Comercio do Amazonas & Sao Francisco
+brz_hist.13 = {
+	type = country_event
+	placement = scope:am_state_scope
+
+	title = brz_hist.13.t
+	desc = brz_hist.13.d
+	flavor = brz_hist.13.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_porto_flutuante_manaus"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_AMAZONAS }
+			save_scope_as = am_state_scope
+		}
+	}
+
+	option = {
+		name = brz_hist.13.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PARA
+					state_region = s:STATE_AMAZONAS
+					state_region = s:STATE_BAHIA
+					state_region = s:STATE_MINAS_GERAIS
+					state_region = s:STATE_PERNAMBUCO
+				}
+			}
+			add_modifier = {
+				name = brz_modifier_navegacao_fluvial_state
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 14. As Academias do Imperio: Bacharelismo ou Engenharia
+brz_hist.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.14.t
+	desc = brz_hist.14.d
+	flavor = brz_hist.14.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_educacao_academias"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	immediate = {
+		ig:ig_intelligentsia ?= { save_scope_as = intelligentsia_ig }
+		ig:ig_petty_bourgeoisie ?= { save_scope_as = pb_ig }
+		ig:ig_landowners ?= { save_scope_as = landowners_ig }
+	}
+
+	option = {
+		name = brz_hist.14.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_politecnica_engenharia
+			days = long_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = brz_ig_impulso_modernizador
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_ig_desgosto
+				days = short_modifier_time
+			}
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 12 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_hist.14.b
+		add_modifier = {
+			name = brz_modifier_bacharelismo_juridico
+			days = long_modifier_time
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = normal_modifier_time
+			}
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 5 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 15. Manguinhos & Instituto Butantan — Oswaldo Cruz e Vital Brazil
+brz_hist.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.15.t
+	desc = brz_hist.15.d
+	flavor = brz_hist.15.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_instituto_butantan"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/sick_people_in_a_field_hospital"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			save_scope_as = rj_state_scope
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_SAO_PAULO }
+			save_scope_as = sp_state_scope
+		}
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_oswaldo_cruz } }
+			}
+			create_character = {
+				template = BRZ_oswaldo_cruz
+			}
+		}
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_vital_brazil } }
+			}
+			create_character = {
+				template = BRZ_vital_brazil
+			}
+		}
+	}
+
+	option = {
+		name = brz_hist.15.a
+		default_option = yes
+		set_variable = {
+			name = brz_manguinhos_unlocked
+			value = yes
+		}
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_SAO_PAULO
+				}
+			}
+			add_modifier = {
+				name = brz_modifier_manguinhos_butantan
+			}
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 18 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 16. Medalha de Ouro em Berlim: A Erradicacao da Febre Amarela (1907) — desduplicado de brz_hist.48
+brz_hist.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.16.t
+	desc = brz_hist.16.d
+	flavor = brz_hist.16.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_ciencia_manguinhos"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		NOT = { has_variable = brz_medalha_berlim_fired }
+		has_variable = brz_manguinhos_done
+		game_date >= 1906.1.1
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = brz_medalha_berlim_fired
+			value = yes
+		}
+		set_variable = {
+			name = brz_manguinhos_unlocked
+			value = yes
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			save_scope_as = rj_state_scope
+		}
+	}
+
+	option = {
+		name = brz_hist.16.a
+		default_option = yes
+		scope:rj_state_scope ?= {
+			add_modifier = {
+				name = brz_modifier_vacinacao_obrigatoria_rj
+				days = very_long_modifier_time
+			}
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 12 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_hist.16.b
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		scope:rj_state_scope ?= {
+			add_modifier = {
+				name = brz_modifier_campanha_sanitaria_suave
+				days = long_modifier_time
+			}
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 8 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 17. Universidade do Rio de Janeiro (UFRJ — 1920)
+brz_hist.17 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.17.t
+	desc = brz_hist.17.d
+	flavor = brz_hist.17.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_educacao_academias"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			save_scope_as = rj_state_scope
+		}
+	}
+
+	option = {
+		name = brz_hist.17.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		scope:rj_state_scope ?= {
+			add_modifier = {
+				name = brz_modifier_ufrj_rio
+			}
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 15 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 18. A Fundacao da USP e a Missao Francesa (1934)
+brz_hist.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.18.t
+	desc = brz_hist.18.d
+	flavor = brz_hist.18.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_universidade_usp"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_SAO_PAULO }
+			save_scope_as = sp_state_scope
+		}
+		set_variable = {
+			name = brz_usp_chartered
+			value = yes
+		}
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_fernando_de_azevedo } }
+			}
+			create_character = {
+				template = BRZ_fernando_de_azevedo
+			}
+		}
+	}
+
+	option = {
+		name = brz_hist.18.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		scope:sp_state_scope ?= {
+			add_modifier = {
+				name = brz_modifier_missao_francesa_usp
+			}
+			if = {
+				limit = {
+					NOT = { has_building = building_usp }
+				}
+				start_building_construction = building_usp
+			}
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 20 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 85 }
+	}
+
+	option = {
+		name = brz_hist.18.b
+		scope:sp_state_scope ?= {
+			add_modifier = {
+				name = brz_modifier_missao_francesa_usp
+				days = normal_modifier_time
+			}
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 10 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# 19. Conclusao do Ensino Superior: Casa da Ciencia no Hemisferio Sul
+brz_hist.19 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.19.t
+	desc = brz_hist.19.d
+	flavor = brz_hist.19.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_museu_nacional"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	option = {
+		name = brz_hist.19.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_potencia_cientifica
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 20. Nova Capital no Planalto Central (Escolha direta)
+brz_hist.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.20.t
+	desc = brz_hist.20.d
+	flavor = brz_hist.20.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_belo_horizonte"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	immediate = {
+		s:STATE_GOIAS = {
+			add_arable_land = 15
+		}
+		set_capital = STATE_GOIAS
+		random_scope_state = {
+			limit = { state_region = s:STATE_GOIAS }
+			save_scope_as = go_state_scope
+			add_modifier = {
+				name = brz_larp_nova_capital
+			}
+			if = {
+				limit = { NOT = { has_building = building_railway } }
+				create_building = {
+					building = "building_railway"
+					level = 1
+					reserves = 1
+				}
+			}
+		}
+	}
+
+	option = {
+		name = brz_hist.20.a
+		default_option = yes
+		set_variable = { name = brz_v38_planalto_renamed value = yes }
+		scope:go_state_scope ?= {
+			set_state_name = STATE_GOIAS_distrito_federal
+			set_hub_name = { type = city name = HUB_NAME_STATE_GOIAS_city_brasilia }
+			set_hub_name = { type = wood name = HUB_NAME_STATE_GOIAS_wood_anapolis }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = brz_ig_impulso_modernizador days = normal_modifier_time }
+		}
+		scope:go_state_scope ?= {
+			add_loyalists_in_state = { value = 0.10 }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_hist.20.b
+		set_variable = { name = brz_v38_planalto_renamed value = yes }
+		scope:go_state_scope ?= {
+			set_state_name = STATE_GOIAS_distrito_federal
+			set_hub_name = { type = city name = HUB_NAME_STATE_GOIAS_city_vera_cruz }
+			set_hub_name = { type = wood name = HUB_NAME_STATE_GOIAS_wood_anapolis }
+		}
+		ig:ig_devout ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = brz_hist.20.c
+		set_variable = { name = brz_v38_planalto_renamed value = yes }
+		scope:go_state_scope ?= {
+			set_state_name = STATE_GOIAS_planalto_imperial
+			set_hub_name = { type = city name = HUB_NAME_STATE_GOIAS_city_dom_pedro }
+			set_hub_name = { type = wood name = HUB_NAME_STATE_GOIAS_wood_anapolis }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_impulso_modernizador days = normal_modifier_time }
+		}
+		if = {
+			limit = { exists = c:ARG }
+			change_relations = { country = c:ARG value = -10 }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# 21. Proclamacao do Novo Brasil: Bandeira, Cor, Nome e Claims
+brz_hist.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.21.t
+	desc = brz_hist.21.d
+	flavor = brz_hist.21.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_exercito_republica"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	option = {
+		name = brz_hist.21.a
+		default_option = yes
+		hidden_effect = {
+			remove_variable = brz_larp_path_colosso
+			remove_variable = brz_larp_path_supremo
+			if = {
+				limit = { has_modifier = brz_larp_colosso_sul_mod }
+				remove_modifier = brz_larp_colosso_sul_mod
+			}
+			if = {
+				limit = { has_modifier = brz_larp_estado_supremo_mod }
+				remove_modifier = brz_larp_estado_supremo_mod
+			}
+		}
+		set_variable = { name = brz_larp_path_cruzeiro value = yes }
+		add_modifier = {
+			name = brz_larp_imperio_cruzeiro_mod
+		}
+		if = {
+			limit = { exists = cu:portuguese NOT = { country_has_primary_culture = cu:portuguese } }
+			add_primary_culture = cu:portuguese
+		}
+		if = {
+			limit = { exists = cu:uruguayan NOT = { country_has_primary_culture = cu:uruguayan } }
+			add_primary_culture = cu:uruguayan
+		}
+		if = {
+			limit = { exists = cu:paraguayan NOT = { country_has_primary_culture = cu:paraguayan } }
+			add_primary_culture = cu:paraguayan
+		}
+		s:STATE_NORTH_ANGOLA = { add_claim = root }
+		s:STATE_SOUTH_ANGOLA = { add_claim = root }
+		s:STATE_EAST_ANGOLA = { add_claim = root }
+		s:STATE_LOURENCO_MARQUES = { add_claim = root }
+		s:STATE_MOCAMBIQUE = { add_claim = root }
+		s:STATE_ZAMBEZIA = { add_claim = root }
+		s:STATE_GUINEA = { add_claim = root }
+		s:STATE_CAPE_VERDE = { add_claim = root }
+		s:STATE_ESTREMADURA = { add_claim = root }
+		s:STATE_BEIRA = { add_claim = root }
+		s:STATE_ALENTEJO = { add_claim = root }
+		ai_chance = { base = 45 }
+	}
+
+	option = {
+		name = brz_hist.21.b
+		hidden_effect = {
+			remove_variable = brz_larp_path_cruzeiro
+			remove_variable = brz_larp_path_supremo
+			if = {
+				limit = { has_modifier = brz_larp_imperio_cruzeiro_mod }
+				remove_modifier = brz_larp_imperio_cruzeiro_mod
+			}
+			if = {
+				limit = { has_modifier = brz_larp_estado_supremo_mod }
+				remove_modifier = brz_larp_estado_supremo_mod
+			}
+		}
+		set_variable = { name = brz_larp_path_colosso value = yes }
+		add_modifier = {
+			name = brz_larp_colosso_sul_mod
+		}
+		if = {
+			limit = { exists = cu:platinean NOT = { country_has_primary_culture = cu:platinean } }
+			add_primary_culture = cu:platinean
+		}
+		if = {
+			limit = { exists = cu:argentine NOT = { country_has_primary_culture = cu:argentine } }
+			add_primary_culture = cu:argentine
+		}
+		if = {
+			limit = { exists = cu:uruguayan NOT = { country_has_primary_culture = cu:uruguayan } }
+			add_primary_culture = cu:uruguayan
+		}
+		if = {
+			limit = { exists = cu:paraguayan NOT = { country_has_primary_culture = cu:paraguayan } }
+			add_primary_culture = cu:paraguayan
+		}
+		if = {
+			limit = { exists = cu:south_andean NOT = { country_has_primary_culture = cu:south_andean } }
+			add_primary_culture = cu:south_andean
+		}
+		if = {
+			limit = { exists = cu:north_andean NOT = { country_has_primary_culture = cu:north_andean } }
+			add_primary_culture = cu:north_andean
+		}
+		s:STATE_BUENOS_AIRES = { add_claim = root }
+		s:STATE_LA_PAZ = { add_claim = root }
+		s:STATE_BOLIVAR = { add_claim = root }
+		ai_chance = { base = 35 }
+	}
+
+	option = {
+		name = brz_hist.21.c
+		hidden_effect = {
+			remove_variable = brz_larp_path_cruzeiro
+			remove_variable = brz_larp_path_colosso
+			if = {
+				limit = { has_modifier = brz_larp_imperio_cruzeiro_mod }
+				remove_modifier = brz_larp_imperio_cruzeiro_mod
+			}
+			if = {
+				limit = { has_modifier = brz_larp_colosso_sul_mod }
+				remove_modifier = brz_larp_colosso_sul_mod
+			}
+		}
+		set_variable = { name = brz_larp_path_supremo value = yes }
+		add_modifier = {
+			name = brz_larp_estado_supremo_mod
+		}
+		if = {
+			limit = { exists = cu:afro_brazilian NOT = { country_has_primary_culture = cu:afro_brazilian } }
+			add_primary_culture = cu:afro_brazilian
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# 22. Exercicio do Poder Moderador do Principe / Imperador
+brz_hist.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.22.t
+	desc = brz_hist.22.d
+	flavor = brz_hist.22.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_gabinete_imperial"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	immediate = {
+		ig:ig_intelligentsia ?= { save_scope_as = intelligentsia_ig }
+		ig:ig_landowners ?= { save_scope_as = landowners_ig }
+	}
+
+	option = {
+		name = brz_hist.22.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_poder_moderador_decisao
+			days = normal_modifier_time
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.22.b
+		add_modifier = {
+			name = brz_mod_impulso_cotas
+			days = normal_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_impulso_modernizador days = short_modifier_time }
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = short_modifier_time }
+		}
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = brz_hist.22.c
+		add_modifier = {
+			name = brz_mod_pacificacao_trono
+			days = normal_modifier_time
+		}
+		capital ?= {
+			add_loyalists_in_state = { value = 0.12 }
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# 26. Reforma do Banco do Brasil & Politica Monetaria
+brz_hist.26 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.26.t
+	desc = brz_hist.26.d
+	flavor = brz_hist.26.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_banco_maua"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+	icon = "gfx/interface/icons/event_icons/brz_je_potencia_economica.dds"
+
+	option = {
+		name = brz_hist.26.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_banco_fomento
+			days = long_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = brz_hist.26.b
+		add_modifier = {
+			name = brz_mod_padrao_ouro
+			days = long_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = brz_hist.26.c
+		add_modifier = {
+			name = brz_mod_encilhamento
+			days = normal_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 12 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 27. Convenio de Taubate — Valorizacao do Cafe ou Industrializacao
+brz_hist.27 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.27.t
+	desc = brz_hist.27.d
+	flavor = brz_hist.27.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_queima_cafe_1929"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_potencia_economica.dds"
+
+	option = {
+		name = brz_hist.27.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_cafe_para_industria
+			days = long_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.27.b
+		add_modifier = {
+			name = brz_mod_cartel_taubate
+			days = long_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 28. V7: Oficina Economica do Atlantico Sul (Conclusao)
+brz_hist.28 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.28.t
+	desc = brz_hist.28.d
+	flavor = brz_hist.28.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_industria_siderurgia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_potencia_economica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_hist_28_fired }
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			any_scope_building = {
+				is_building_type = building_csn_volta_redonda
+				level >= 1
+			}
+		}
+		any_scope_state = {
+			state_region = s:STATE_PARANA
+			any_scope_building = {
+				is_building_type = building_itaipu
+				level >= 1
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_hist_28_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.28.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_oficina_atlantico_sul
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 29. A Questao Religiosa (1872-1875)
+brz_hist.29 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.29.t
+	desc = brz_hist.29.d
+	flavor = brz_hist.29.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_lei_clero_catedral"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		NOT = { has_variable = brz_questao_religiosa_fired }
+		has_technology_researched = egalitarianism
+		active_law:lawgroup_church_and_state ?= {
+			has_amendment = amendment_type:amendment_brz_padroado_imperial
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = brz_questao_religiosa_fired
+			value = yes
+		}
+		ig:ig_devout ?= { save_scope_as = devout_ig }
+		ig:ig_intelligentsia ?= { save_scope_as = intelligentsia_ig }
+	}
+
+	option = {
+		name = brz_hist.29.a
+		default_option = yes
+		ig:ig_devout ?= {
+			add_modifier = {
+				name = brz_ig_desgosto
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = brz_ig_impulso_modernizador
+				days = normal_modifier_time
+			}
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = {
+				value = 10
+				name = brz_ensino_superior_progress_bar
+			}
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.29.b
+		active_law:lawgroup_church_and_state ?= {
+			every_scope_amendment = {
+				limit = {
+					type = amendment_type:amendment_brz_padroado_imperial
+				}
+				remove_amendment = yes
+			}
+		}
+		add_modifier = {
+			name = brz_mod_questao_religiosa_secular
+			days = normal_modifier_time
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = {
+				value = 12
+				name = brz_ensino_superior_progress_bar
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 30. A Crise do Encilhamento & Funding Loan (1891-1898)
+brz_hist.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.30.t
+	desc = brz_hist.30.d
+	flavor = brz_hist.30.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_encilhamento_bolsa"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		NOT = { has_variable = brz_crise_encilhamento_fired }
+		OR = {
+			has_modifier = brz_mod_encilhamento
+			AND = {
+				has_variable = brz_banco_do_brasil_done
+				has_technology_researched = stock_exchange
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = brz_crise_encilhamento_fired
+			value = yes
+		}
+		ig:ig_industrialists ?= { save_scope_as = industrialists_ig }
+		if = {
+			limit = {
+				game_date >= 1882.1.1
+				NOT = { any_scope_character = { has_template = BRZ_rui_barbosa } }
+			}
+			create_character = {
+				template = BRZ_rui_barbosa
+			}
+		}
+	}
+
+	option = {
+		name = brz_hist.30.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = brz_mod_encilhamento }
+			remove_modifier = brz_mod_encilhamento
+		}
+		add_modifier = {
+			name = brz_mod_funding_loan
+			days = long_modifier_time
+		}
+		capital ?= {
+			add_radicals_in_state = {
+				value = 0.06
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.30.b
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = normal_modifier_time
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = {
+				value = 8
+				name = brz_industrializacao_progress_bar
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ==============================================================================
+# V13: CRONICAS HISTORICAS & LEITURAS OBRIGATORIAS FUVEST 2027 (1850-1936)
+# ==============================================================================
+
+# 41. O Porao e a Lei Eusebio de Queiros (1850) — dialogo com A Visao das Plantas
+brz_hist.41 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.41.t
+	desc = brz_hist.41.d
+	flavor = brz_hist.41.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_navio_patrulha"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1850.1.1
+		NOT = { has_variable = brz_fuvest_41_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_fuvest_41_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.41.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_lei_eusebio_queiros
+			days = long_modifier_time
+		}
+		if = {
+			limit = { has_law = law_type:law_slave_trade }
+			activate_law = law_type:law_legacy_slavery
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = normal_modifier_time }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_hist.41.b
+		add_modifier = {
+			name = brz_mod_trafico_clandestino
+			days = long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		capital ?= {
+			add_radicals_in_state = { value = 0.06 }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 42. A Lei de Terras e o Cerco Fundiario (1850)
+brz_hist.42 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.42.t
+	desc = brz_hist.42.d
+	flavor = brz_hist.42.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_engenho_fazenda"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1851.1.1
+		NOT = { has_variable = brz_fuvest_42_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_fuvest_42_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.42.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_cerco_fundiario
+			days = very_long_modifier_time
+		}
+		active_law:lawgroup_land_reform ?= {
+			if = {
+				limit = {
+					OR = {
+						type = law_type:law_tenant_farmers
+						type = law_type:law_commercialized_agriculture
+						type = law_type:law_homesteading
+					}
+					NOT = { has_amendment = amendment_type:amendment_brz_lei_de_terras }
+				}
+				add_amendment = {
+					type = amendment_brz_lei_de_terras
+					sponsor = prev.ig:ig_landowners
+				}
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		capital ?= {
+			add_radicals_in_state = { value = 0.05 strata = lower }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.42.b
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_mod_democracia_rural
+			days = very_long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = long_modifier_time }
+		}
+		ig:ig_rural_folk ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 43. Opusculo Humanitario (1853) — Nisia Floresta (Leitura Obrigatoria FUVEST 2027)
+brz_hist.43 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.43.t
+	desc = brz_hist.43.d
+	flavor = brz_hist.43.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_bertha_lutz"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1853.1.1
+		NOT = { has_variable = brz_fuvest_43_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_fuvest_43_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_nisia_floresta } }
+			}
+			create_character = { template = BRZ_nisia_floresta }
+		}
+	}
+
+	option = {
+		name = brz_hist.43.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_mod_opusculo_humanitario
+			days = very_long_modifier_time
+		}
+		ig:ig_devout ?= {
+			add_modifier = { name = brz_ig_desgosto days = normal_modifier_time }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 10 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.43.b
+		add_modifier = {
+			name = brz_mod_educacao_domestica
+			days = long_modifier_time
+		}
+		ig:ig_devout ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_desgosto days = short_modifier_time }
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 44. Nebulosas e a Voz Abolicionista (1872) — Narcisa Amalia (Leitura Obrigatoria FUVEST 2027)
+brz_hist.44 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.44.t
+	desc = brz_hist.44.d
+	flavor = brz_hist.44.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_abolicao_povo"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1872.1.1
+		NOT = { has_variable = brz_fuvest_44_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_fuvest_44_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_narcisa_amalia } }
+			}
+			create_character = { template = BRZ_narcisa_amalia }
+		}
+	}
+
+	option = {
+		name = brz_hist.44.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_nebulosas_imprensa
+			days = long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = short_modifier_time }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.44.b
+		add_modifier = {
+			name = brz_mod_censura_corte
+			days = normal_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		capital ?= {
+			add_radicals_in_state = { value = 0.06 strata = middle }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 45. A Grande Seca e os Retirantes (1877-1932) — Refugiados Ambientais, Vulnerabilidade Social e O Quinze
+brz_hist.45 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.45.t
+	desc = brz_hist.45.d
+	flavor = brz_hist.45.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_retirantes_seca"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1877.1.1
+		NOT = { has_variable = brz_fuvest_45_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_fuvest_45_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.45.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_mod_amparo_sertanejo
+			days = very_long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_CEARA }
+			add_loyalists_in_state = { value = 0.10 strata = lower }
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = normal_modifier_time }
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 10 name = brz_integracao_progress_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		name = brz_hist.45.b
+		add_modifier = {
+			name = brz_mod_exodo_seringais
+			days = long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_CEARA }
+			add_devastation = 15
+			add_radicals_in_state = { value = 0.14 strata = lower }
+		}
+		ai_chance = { base = 35 }
+	}
+
+	option = {
+		name = brz_hist.45.c
+		add_modifier = {
+			name = brz_mod_industria_da_seca
+			days = long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_CEARA }
+			add_devastation = 12
+			add_radicals_in_state = { value = 0.10 strata = lower }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 46. Guerra de Canudos e Os Sertoes (1896-1902) — Euclides da Cunha
+brz_hist.46 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.46.t
+	desc = brz_hist.46.d
+	flavor = brz_hist.46.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_canudos_contestado"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1896.1.1
+		NOT = { has_variable = brz_fuvest_46_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_fuvest_46_fired value = yes }
+		if = {
+			limit = {
+				NOR = {
+					any_scope_character = { has_template = BRZ_euclides_da_cunha }
+					any_scope_character = { has_template = BRZ_mod_euclides_da_cunha }
+				}
+			}
+			if = {
+				limit = { has_dlc_feature = rp1_content }
+				create_character = { template = BRZ_euclides_da_cunha }
+			}
+			else = {
+				create_character = { template = BRZ_mod_euclides_da_cunha }
+			}
+		}
+	}
+
+	option = {
+		name = brz_hist.46.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_cicatriz_canudos
+			days = long_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_BAHIA }
+			add_devastation = 15
+			add_radicals_in_state = { value = 0.12 strata = lower }
+		}
+		ai_chance = { base = 45 }
+	}
+
+	option = {
+		name = brz_hist.46.b
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_mod_integracao_sertao
+			days = very_long_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_desgosto days = short_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_BAHIA }
+			add_loyalists_in_state = { value = 0.10 strata = lower }
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 10 name = brz_integracao_progress_bar }
+		}
+		ai_chance = { base = 55 }
+	}
+}
+
+# 47. Memorias de Martha e os Corticos (1899) — Julia Lopes de Almeida (Leitura Obrigatoria FUVEST 2027)
+brz_hist.47 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.47.t
+	desc = brz_hist.47.d
+	flavor = brz_hist.47.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_corticos_saude"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1899.1.1
+		NOT = { has_variable = brz_fuvest_47_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_fuvest_47_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_julia_lopes_almeida } }
+			}
+			create_character = { template = BRZ_julia_lopes_almeida }
+		}
+	}
+
+	option = {
+		name = brz_hist.47.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_mod_memorias_de_martha
+			days = very_long_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 10 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.47.b
+		add_modifier = {
+			name = brz_mod_estigma_cortico
+			days = normal_modifier_time
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			add_radicals_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 48. O "Bota-Abaixo" e a Revolta da Vacina (1904) — Ciencia, Autoritarismo e Direito a Cidade
+brz_hist.48 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.48.t
+	desc = brz_hist.48.d
+	flavor = brz_hist.48.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_revolta_vacina"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/sick_people_in_a_field_hospital"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1904.1.1
+		NOT = { has_variable = brz_fuvest_48_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_fuvest_48_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.48.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_bota_abaixo
+			days = long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			add_radicals_in_state = { value = 0.14 strata = lower }
+		}
+		ai_chance = { base = 45 }
+	}
+
+	option = {
+		name = brz_hist.48.b
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_mod_saude_democratica
+			days = very_long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			add_loyalists_in_state = { value = 0.10 strata = lower }
+		}
+		ai_chance = { base = 55 }
+	}
+}
+
+# 49. A Revolta da Chibata (1910) — Joao Candido, Cidadania e Memoria
+brz_hist.49 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.49.t
+	desc = brz_hist.49.d
+	flavor = brz_hist.49.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_dreadnought_minas_geraes"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1910.1.1
+		NOT = { has_variable = brz_fuvest_49_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_fuvest_49_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_joao_candido } }
+			}
+			create_character = { template = BRZ_joao_candido }
+		}
+	}
+
+	option = {
+		name = brz_hist.49.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_marinha_cidada
+			days = very_long_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_desgosto days = normal_modifier_time }
+		}
+		capital ?= {
+			add_loyalists_in_state = { value = 0.10 strata = lower }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.49.b
+		add_modifier = {
+			name = brz_mod_traicao_chibata
+			days = long_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		capital ?= {
+			add_radicals_in_state = { value = 0.12 strata = lower }
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 50. A Semana de Arte Moderna e a Antropofagia (1922)
+brz_hist.50 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.50.t
+	desc = brz_hist.50.d
+	flavor = brz_hist.50.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_semana_arte_moderna"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1922.1.1
+		NOT = { has_variable = brz_fuvest_50_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_fuvest_50_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.50.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_semana_arte_moderna
+			days = very_long_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.50.b
+		add_modifier = {
+			name = brz_mod_academicismo_conservador
+			days = long_modifier_time
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 51. Caminho de Pedras e Raizes do Brasil (1932-1936) — Rachel de Queiroz (FUVEST 2027) & Sergio Buarque de Holanda
+brz_hist.51 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.51.t
+	desc = brz_hist.51.d
+	flavor = brz_hist.51.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_biblioteca_gabinete"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1935.1.1
+		NOT = { has_variable = brz_fuvest_51_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_fuvest_51_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_rachel_de_queiroz } }
+			}
+			create_character = { template = BRZ_rachel_de_queiroz }
+		}
+	}
+
+	option = {
+		name = brz_hist.51.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_raizes_antipatriarcal
+			days = very_long_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.51.b
+		add_modifier = {
+			name = brz_mod_homem_cordial
+			days = very_long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ==============================================================================
+# V14: EVENTOS DINAMICOS DE DESASTRES CLIMATICOS REAIS NO MAPA (harvest_condition)
+# ==============================================================================
+
+# 52. Retirantes da Estiagem (reage a seca real 'drought' em qualquer estado brasileiro)
+brz_hist.52 = {
+	type = country_event
+	placement = scope:brz_drought_state
+
+	title = brz_hist.52.t
+	desc = brz_hist.52.d
+	flavor = brz_hist.52.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_retirantes_seca"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	cooldown = { years = 10 }
+
+	trigger = {
+		c:BRZ ?= this
+		any_scope_state = {
+			is_incorporated = yes
+			state_region = {
+				has_harvest_condition = drought
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+				state_region = {
+					has_harvest_condition = drought
+				}
+			}
+			save_scope_as = brz_drought_state
+		}
+	}
+
+	option = {
+		name = brz_hist.52.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		scope:brz_drought_state ?= {
+			add_modifier = {
+				name = brz_mod_retirantes_amparo
+				days = long_modifier_time
+			}
+			add_loyalists_in_state = { value = 0.08 strata = lower }
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = short_modifier_time }
+		}
+		ai_chance = { base = 45 }
+	}
+
+	option = {
+		name = brz_hist.52.b
+		add_modifier = {
+			name = brz_mod_retirantes_seringais
+			days = normal_modifier_time
+		}
+		scope:brz_drought_state ?= {
+			add_devastation = 8
+			add_radicals_in_state = { value = 0.10 strata = lower }
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = brz_hist.52.c
+		add_modifier = {
+			name = brz_mod_retirantes_oligarquias
+			days = normal_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		scope:brz_drought_state ?= {
+			add_radicals_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 53. Encostas e Corticos sob a Tormenta (reage a 'flood' ou 'disease_outbreak' real no mapa)
+brz_hist.53 = {
+	type = country_event
+	placement = scope:brz_flood_state
+
+	title = brz_hist.53.t
+	desc = brz_hist.53.d
+	flavor = brz_hist.53.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_corticos_saude"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/sick_people_in_a_field_hospital"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	cooldown = { years = 10 }
+
+	trigger = {
+		c:BRZ ?= this
+		any_scope_state = {
+			is_incorporated = yes
+			state_region = {
+				OR = {
+					has_harvest_condition = flood
+					has_harvest_condition = disease_outbreak
+				}
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+				state_region = {
+					OR = {
+						has_harvest_condition = flood
+						has_harvest_condition = disease_outbreak
+					}
+				}
+			}
+			save_scope_as = brz_flood_state
+		}
+	}
+
+	option = {
+		name = brz_hist.53.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		scope:brz_flood_state ?= {
+			add_modifier = {
+				name = brz_mod_urbanizacao_encostas
+				days = long_modifier_time
+			}
+			add_loyalists_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.53.b
+		scope:brz_flood_state ?= {
+			add_modifier = {
+				name = brz_mod_despejo_higienista
+				days = normal_modifier_time
+			}
+			add_radicals_in_state = { value = 0.12 strata = lower }
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# ==============================================================================
+# V16: RAIZES REGIONAIS, ONDAS DE IMIGRACAO, CORONELISMO & INFRAESTRUTURA
+# ==============================================================================
+
+# 60. As Colonias Europeias e o Sonho do Branqueamento (1870-1895)
+brz_hist.60 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.60.t
+	desc = brz_hist.60.d
+	flavor = brz_hist.60.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_imigracao_colonias"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1870.1.1
+		NOT = { has_variable = brz_v16_60_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v16_60_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.60.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_colonias_imigrantes
+			days = very_long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = short_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_SANTA_CATARINA }
+			add_loyalists_in_state = { value = 0.08 strata = lower }
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 8 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		name = brz_hist.60.b
+		add_modifier = {
+			name = brz_mod_imigracao_qualificada
+			days = very_long_modifier_time
+		}
+		create_character = {
+			role = politician
+			culture = cu:north_italian
+			interest_group = ig_industrialists
+			ideology = ideology_market_liberal
+			traits = {
+				innovative
+				experienced_entrepreneur
+				meticulous
+			}
+			on_created = {
+				set_as_interest_group_leader = yes
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = brz_hist.60.c
+		add_modifier = {
+			name = brz_mod_colonato_cafe
+			days = long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_SAO_PAULO }
+			add_radicals_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 61. O Navio Kasato Maru e a Imigracao Japonesa (1908)
+brz_hist.61 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.61.t
+	desc = brz_hist.61.d
+	flavor = brz_hist.61.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_kasato_maru"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1908.1.1
+		NOT = { has_variable = brz_v16_61_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v16_61_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.61.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_kasato_maru
+			days = very_long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_PARANA
+				}
+			}
+			create_pop = {
+				culture = japanese
+				religion = mahayana
+				size = 25000
+			}
+			add_modifier = {
+				name = brz_modifier_imigracao_japonesa
+				days = very_long_modifier_time
+			}
+		}
+		create_character = {
+			is_agitator = yes
+			culture = cu:japanese
+			interest_group = ig_rural_folk
+			ideology = ideology_reformer
+			traits = {
+				innovative
+				meticulous
+				erudite
+			}
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = { name = brz_ig_desgosto days = short_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_SAO_PAULO }
+			add_loyalists_in_state = { value = 0.06 strata = lower }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.61.b
+		add_modifier = {
+			name = brz_mod_cotas_xenofobas
+			days = long_modifier_time
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 62. A Politica dos Governadores e o Voto de Cabresto (1894)
+brz_hist.62 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.62.t
+	desc = brz_hist.62.d
+	flavor = brz_hist.62.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_politica_governadores"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1894.1.1
+		NOT = { has_variable = brz_v16_62_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v16_62_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.62.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_voto_secreto
+			days = very_long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = normal_modifier_time }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 8 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.62.b
+		add_modifier = {
+			name = brz_mod_pacto_coroneis
+			days = very_long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		capital ?= {
+			add_radicals_in_state = { value = 0.08 strata = middle }
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 63. A Sabinada e a Balaiada nas Provincias do Norte (1838)
+brz_hist.63 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.63.t
+	desc = brz_hist.63.d
+	flavor = brz_hist.63.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_revoltas_regionais"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1838.1.1
+		NOT = { has_variable = brz_v16_63_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v16_63_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.63.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_pacificacao_regencial
+			days = normal_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_BAHIA }
+			add_devastation = 8
+			add_radicals_in_state = { value = 0.08 strata = lower }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MARANHAO }
+			add_devastation = 10
+			add_radicals_in_state = { value = 0.10 strata = lower }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.63.b
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_mod_pacto_provincial
+			days = long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = short_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_BAHIA }
+			add_loyalists_in_state = { value = 0.08 strata = lower }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MARANHAO }
+			add_loyalists_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 64. A Revolucao Praieira e o Manifesto ao Mundo (1848)
+brz_hist.64 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.64.t
+	desc = brz_hist.64.d
+	flavor = brz_hist.64.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_lei_comicio_praca"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1848.1.1
+		NOT = { has_variable = brz_v16_64_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v16_64_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.64.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_manifesto_ao_mundo
+			days = long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = normal_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_PERNAMBUCO }
+			add_loyalists_in_state = { value = 0.10 strata = middle }
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = brz_hist.64.b
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_PERNAMBUCO }
+			add_devastation = 8
+			add_radicals_in_state = { value = 0.10 strata = lower }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# 65. Dos Trilhos de Maua aos Bondes Eletricos (1854)
+brz_hist.65 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.65.t
+	desc = brz_hist.65.d
+	flavor = brz_hist.65.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_bondes_eletricos"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1854.1.1
+		has_technology_researched = railways
+		NOT = { has_variable = brz_v16_65_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v16_65_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.65.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_mod_trilhos_de_maua
+			days = very_long_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.65.b
+		add_modifier = {
+			name = brz_mod_concessoes_urbanas
+			days = long_modifier_time
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 8 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# ==============================================================================
+# V19: DIPLOMACIA DE RIO BRANCO, ALMA DO BRASIL MODERNO & CRONICAS (brz_hist.66-90)
+# ==============================================================================
+
+# 66. A Questao de Palmas / Missoes (1895)
+brz_hist.66 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.66.t
+	desc = brz_hist.66.d
+	flavor = brz_hist.66.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_barao_rio_branco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_barao_rio_branco } }
+			}
+			create_character = { template = BRZ_barao_rio_branco }
+		}
+	}
+
+	option = {
+		name = brz_hist.66.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_vitoria_palmas
+			days = very_long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PARANA
+					state_region = s:STATE_SANTA_CATARINA
+				}
+			}
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 15 }
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 15 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_hist.66.b
+		add_modifier = {
+			name = brz_mod_fronteira_armada
+			days = long_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		if = {
+			limit = { exists = c:ARG }
+			change_relations = { country = c:ARG value = -20 }
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 12 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 67. O Contestado do Amapa — Arbitragem de Berna (1900)
+brz_hist.67 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.67.t
+	desc = brz_hist.67.d
+	flavor = brz_hist.67.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_palacio_monroe_haia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	option = {
+		name = brz_hist.67.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_vitoria_amapa
+			days = very_long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_PARA }
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 10 }
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 15 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_hist.67.b
+		add_modifier = {
+			name = brz_mod_fronteira_armada
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -25 }
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 12 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 68. A Questao do Pirara e a Guiana Britanica (1904)
+brz_hist.68 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.68.t
+	desc = brz_hist.68.d
+	flavor = brz_hist.68.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_doutrina_sul_eua"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1898.1.1
+		NOT = { has_variable = brz_questao_pirara_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_questao_pirara_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.68.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_arbitragem_pirara
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 10 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_hist.68.b
+		add_modifier = {
+			name = brz_mod_orgulho_fronteira
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -20 }
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 8 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 69. O Tratado de Petropolis & A Ferrovia Madeira-Mamore (1903-1912)
+brz_hist.69 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.69.t
+	desc = brz_hist.69.d
+	flavor = brz_hist.69.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_madeira_mamore"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/trains"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_placido_de_castro } }
+			}
+			create_character = { template = BRZ_placido_de_castro }
+		}
+	}
+
+	option = {
+		name = brz_hist.69.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_mod_madeira_mamore
+			days = very_long_modifier_time
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 15 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.69.b
+		add_modifier = {
+			name = brz_mod_ferrovia_diabo
+			days = very_long_modifier_time
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 12 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 70. O Tratado do ABC — Cone Sul em Paz ou Corrida Naval (1915)
+brz_hist.70 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.70.t
+	desc = brz_hist.70.d
+	flavor = brz_hist.70.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_palacio_monroe_haia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	option = {
+		name = brz_hist.70.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_pacto_abc_paz
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:ARG }
+			change_relations = { country = c:ARG value = 30 }
+		}
+		if = {
+			limit = { exists = c:CHL }
+			change_relations = { country = c:CHL value = 30 }
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 20 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.70.b
+		add_modifier = {
+			name = brz_mod_supremacia_atlantico_sul
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:ARG }
+			change_relations = { country = c:ARG value = -20 }
+		}
+		if = {
+			limit = { exists = c:CHL }
+			change_relations = { country = c:CHL value = -20 }
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 15 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 71. O Arquiteto das Fronteiras Brasileiras (Conclusao de je_brz_diplomacia_fronteiras)
+brz_hist.71 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.71.t
+	desc = brz_hist.71.d
+	flavor = brz_hist.71.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_barao_rio_branco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	option = {
+		name = brz_hist.71.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_legado_itamaraty
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.71.b
+		add_modifier = {
+			name = brz_mod_colosso_diplomatico
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 72. A Fundacao da Academia Brasileira de Letras (1897) — Machado de Assis & Julia Lopes de Almeida
+brz_hist.72 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.72.t
+	desc = brz_hist.72.d
+	flavor = brz_hist.72.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_biblioteca_gabinete"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_machado_de_assis } }
+			}
+			create_character = { template = BRZ_machado_de_assis }
+		}
+	}
+
+	option = {
+		name = brz_hist.72.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_abl_inclusiva
+			days = very_long_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 18 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.72.b
+		add_modifier = {
+			name = brz_mod_abl_classica
+			days = very_long_modifier_time
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 15 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 73. Do Padre Landell a Radio Sociedade do Rio de Janeiro (1900-1923)
+brz_hist.73 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.73.t
+	desc = brz_hist.73.d
+	flavor = brz_hist.73.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_samba_radio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_landell_de_moura } }
+			}
+			create_character = { template = BRZ_landell_de_moura }
+		}
+	}
+
+	option = {
+		name = brz_hist.73.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_radio_educativo
+			days = very_long_modifier_time
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 18 name = brz_brasilidade_progress_bar }
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 8 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.73.b
+		add_modifier = {
+			name = brz_mod_radio_comercial
+			days = very_long_modifier_time
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 18 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 74. Chiquinha Gonzaga, Tia Ciata e o Nascimento do Samba (1899-1917)
+brz_hist.74 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.74.t
+	desc = brz_hist.74.d
+	flavor = brz_hist.74.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_cultura_belle_epoque"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_chiquinha_gonzaga } }
+			}
+			create_character = { template = BRZ_chiquinha_gonzaga }
+		}
+	}
+
+	option = {
+		name = brz_hist.74.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_patrimonio_samba
+			days = very_long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			add_loyalists_in_state = { value = 0.08 strata = lower }
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 18 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_hist.74.b
+		add_modifier = {
+			name = brz_mod_saloes_eruditos
+			days = long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			add_radicals_in_state = { value = 0.06 strata = lower }
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 10 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 75. Do Futebol de Elite a Resposta Historica (1894-1924)
+brz_hist.75 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.75.t
+	desc = brz_hist.75.d
+	flavor = brz_hist.75.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_futebol_charles_miller"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	option = {
+		name = brz_hist.75.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_resposta_historica
+			days = very_long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_SAO_PAULO
+				}
+			}
+			add_loyalists_in_state = { value = 0.08 strata = lower }
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 18 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_hist.75.b
+		add_modifier = {
+			name = brz_mod_amadorismo_elitista
+			days = long_modifier_time
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 10 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 76. Bertha Lutz e a Conquista do Voto Feminino (1932)
+brz_hist.76 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.76.t
+	desc = brz_hist.76.d
+	flavor = brz_hist.76.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_bertha_lutz"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_bertha_lutz } }
+			}
+			create_character = { template = BRZ_bertha_lutz }
+		}
+	}
+
+	option = {
+		name = brz_hist.76.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_codigo_eleitoral_1932
+			days = very_long_modifier_time
+		}
+		active_law:lawgroup_rights_of_women ?= {
+			if = {
+				limit = {
+					OR = {
+						type = law_type:law_women_own_property
+						type = law_type:law_women_in_the_workplace
+						type = law_type:law_womens_suffrage
+					}
+					NOT = { has_amendment = amendment_type:amendment_brz_voto_feminino }
+				}
+				add_amendment = {
+					type = amendment_brz_voto_feminino
+					sponsor = prev.ig:ig_intelligentsia
+				}
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 18 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_hist.76.b
+		add_modifier = {
+			name = brz_mod_voto_restrito
+			days = long_modifier_time
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 10 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 77. O Manifesto dos Pioneiros da Educacao Nova (1932) — Anisio Teixeira
+brz_hist.77 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.77.t
+	desc = brz_hist.77.d
+	flavor = brz_hist.77.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_educacao_academias"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_anisio_teixeira } }
+			}
+			create_character = { template = BRZ_anisio_teixeira }
+		}
+	}
+
+	option = {
+		name = brz_hist.77.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_pioneiros_educacao
+			days = very_long_modifier_time
+		}
+		active_law:lawgroup_education_system ?= {
+			if = {
+				limit = {
+					OR = {
+						type = law_type:law_public_schools
+						type = law_type:law_brz_cotas_educacionais
+						type = law_type:law_brz_ensino_tecnico_industrial
+					}
+					NOT = { has_amendment = amendment_type:amendment_brz_pioneiros_educacao }
+				}
+				add_amendment = {
+					type = amendment_brz_pioneiros_educacao
+					sponsor = prev.ig:ig_intelligentsia
+				}
+			}
+		}
+		ig:ig_devout ?= {
+			add_modifier = { name = brz_ig_desgosto days = short_modifier_time }
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 18 name = brz_brasilidade_progress_bar }
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 10 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.77.b
+		add_modifier = {
+			name = brz_mod_ensino_conciliado
+			days = long_modifier_time
+		}
+		ig:ig_devout ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 12 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 78. A Civilizacao Brasileira (Conclusao de je_brz_brasil_moderno)
+brz_hist.78 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.78.t
+	desc = brz_hist.78.d
+	flavor = brz_hist.78.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_semana_arte_moderna"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	option = {
+		name = brz_hist.78.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_alma_brasil_moderno
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 79. Voluntarios da Patria e a Batalha do Riachuelo (1865)
+brz_hist.79 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.79.t
+	desc = brz_hist.79.d
+	flavor = brz_hist.79.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_triplice_alianca"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1865.1.1
+		NOT = { has_variable = brz_v19_79_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v19_79_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.79.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_espirito_riachuelo
+			days = long_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.79.b
+		add_modifier = {
+			name = brz_mod_cautela_prata
+			days = long_modifier_time
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 80. O Terceiro Reinado da Princesa Isabel (1889+ se Monarquia sobreviver a Abolicao)
+brz_hist.80 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.80.t
+	desc = brz_hist.80.d
+	flavor = brz_hist.80.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_lei_aurea_paco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		country_has_monarchy_law = yes
+		has_law_or_variant = law_type:law_slavery_banned
+		game_date >= 1890.1.1
+		NOT = { has_variable = brz_v19_80_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v19_80_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.80.a
+		default_option = yes
+		set_variable = { name = brz_terceiro_reinado_parlamentar value = yes }
+		add_modifier = {
+			name = brz_mod_terceiro_reinado
+			days = very_long_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = normal_modifier_time }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.80.b
+		add_modifier = {
+			name = brz_mod_trono_conservador
+			days = long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 81. A Revolta da Armada e a Revolucao Federalista (1893)
+brz_hist.81 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.81.t
+	desc = brz_hist.81.d
+	flavor = brz_hist.81.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_forte_copacabana"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1893.1.1
+		NOT = { has_variable = brz_v19_81_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v19_81_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.81.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_consolidacao_floriano
+			days = long_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_GRANDE_DO_SUL }
+			add_devastation = 8
+			add_radicals_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.81.b
+		add_modifier = {
+			name = brz_mod_anistia_federalista
+			days = long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_GRANDE_DO_SUL }
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 82. Padre Cicero, o Cariri e os Sertoes de Juazeiro (1898)
+brz_hist.82 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.82.t
+	desc = brz_hist.82.d
+	flavor = brz_hist.82.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_padre_cicero_cariri"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1898.1.1
+		NOT = { has_variable = brz_v19_82_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v19_82_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_padre_cicero } }
+			}
+			create_character = { template = BRZ_padre_cicero }
+		}
+	}
+
+	option = {
+		name = brz_hist.82.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_juazeiro_pactuado
+			days = long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_CEARA }
+			add_loyalists_in_state = { value = 0.10 strata = lower }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.82.b
+		add_modifier = {
+			name = brz_mod_intervencao_cariri
+			days = long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_CEARA }
+			add_radicals_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 83. Carlos Chagas e o Castelo Mourisco de Manguinhos (1909)
+brz_hist.83 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.83.t
+	desc = brz_hist.83.d
+	flavor = brz_hist.83.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_ciencia_manguinhos"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/sick_people_in_a_field_hospital"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1909.1.1
+		NOT = { has_variable = brz_v19_83_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v19_83_fired value = yes }
+		set_variable = { name = brz_manguinhos_unlocked value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_carlos_chagas } }
+			}
+			create_character = { template = BRZ_carlos_chagas }
+		}
+	}
+
+	option = {
+		name = brz_hist.83.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_descoberta_chagas
+			days = very_long_modifier_time
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 10 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.83.b
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_mod_saneamento_rural
+			days = very_long_modifier_time
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 10 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 84. O Imperio Industrial de Francisco Matarazzo (1911)
+brz_hist.84 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.84.t
+	desc = brz_hist.84.d
+	flavor = brz_hist.84.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_matarazzo_fabrica"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1911.1.1
+		NOT = { has_variable = brz_v19_84_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v19_84_fired value = yes }
+		set_variable = { name = brz_estacao_luz_unlocked value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_francisco_matarazzo } }
+			}
+			create_character = { template = BRZ_francisco_matarazzo }
+		}
+	}
+
+	option = {
+		name = brz_hist.84.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_imperio_matarazzo
+			days = very_long_modifier_time
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.84.b
+		add_modifier = {
+			name = brz_mod_pequena_industria
+			days = long_modifier_time
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 85. A Guerra do Contestado no Sul do Brasil (1912)
+brz_hist.85 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.85.t
+	desc = brz_hist.85.d
+	flavor = brz_hist.85.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_canudos_contestado"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1912.1.1
+		NOT = { has_variable = brz_v19_85_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v19_85_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.85.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_repressao_contestado
+			days = long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PARANA
+					state_region = s:STATE_SANTA_CATARINA
+				}
+			}
+			add_devastation = 8
+			add_radicals_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 45 }
+	}
+
+	option = {
+		name = brz_hist.85.b
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_mod_reforma_contestado
+			days = long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PARANA
+					state_region = s:STATE_SANTA_CATARINA
+				}
+			}
+			add_loyalists_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 55 }
+	}
+}
+
+# 86. Lima Barreto e a Greve Geral de 1917 em Sao Paulo (1917)
+brz_hist.86 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.86.t
+	desc = brz_hist.86.d
+	flavor = brz_hist.86.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_lei_piquete_fabrica"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1917.1.1
+		NOT = { has_variable = brz_v19_86_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v19_86_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_lima_barreto } }
+			}
+			create_character = { template = BRZ_lima_barreto }
+		}
+	}
+
+	option = {
+		name = brz_hist.86.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_conquistas_1917
+			days = long_modifier_time
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_SAO_PAULO }
+			add_loyalists_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.86.b
+		add_modifier = {
+			name = brz_mod_repressao_operaria
+			days = long_modifier_time
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_SAO_PAULO }
+			add_radicals_in_state = { value = 0.10 strata = lower }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 87. Os 18 do Forte e a Marcha da Coluna Prestes (1922-1925) — Tenentismo
+brz_hist.87 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.87.t
+	desc = brz_hist.87.d
+	flavor = brz_hist.87.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_forte_copacabana"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1924.7.1
+		NOT = { has_variable = brz_v19_87_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v19_87_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.87.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_vanguarda_tenentista
+			days = very_long_modifier_time
+		}
+		create_character = {
+			is_general = yes
+			culture = cu:brazilian
+			interest_group = ig_armed_forces
+			ideology = ideology_brz_tenentista
+			traits = {
+				brave
+				persistent
+				surveyor
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = normal_modifier_time }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.87.b
+		add_modifier = {
+			name = brz_mod_defesa_primeira_republica
+			days = long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		capital ?= {
+			add_radicals_in_state = { value = 0.08 strata = middle }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 88. A Queima do Cafe e a Virada Industrial de 1929 (1929)
+brz_hist.88 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.88.t
+	desc = brz_hist.88.d
+	flavor = brz_hist.88.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_queima_cafe_1929"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_potencia_economica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1929.10.1
+		NOT = { has_variable = brz_v19_88_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v19_88_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.88.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_virada_industrial_1930
+			days = very_long_modifier_time
+		}
+		create_character = {
+			role = politician
+			culture = cu:sulista
+			interest_group = ig_trade_unions
+			ideology = ideology_brz_trabalhista
+			traits = {
+				charismatic
+				ambitious
+				meticulous
+			}
+			on_created = {
+				set_as_interest_group_leader = yes
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = normal_modifier_time }
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 12 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_hist.88.b
+		add_modifier = {
+			name = brz_mod_queima_cafe_1929
+			days = long_modifier_time
+		}
+		active_law:lawgroup_economic_system ?= {
+			if = {
+				limit = {
+					OR = {
+						type = law_type:law_interventionism
+						type = law_type:law_agrarianism
+						type = law_type:law_brz_desenvolvimentismo
+					}
+					NOT = { has_amendment = amendment_type:amendment_brz_valorizacao_cafe }
+				}
+				add_amendment = {
+					type = amendment_brz_valorizacao_cafe
+					sponsor = prev.ig:ig_landowners
+				}
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 89. A Fabrica do Galeao e o Correio Aereo Nacional (1931)
+brz_hist.89 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.89.t
+	desc = brz_hist.89.d
+	flavor = brz_hist.89.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_aviacao_naval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/airplane"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1930.1.1
+		NOT = { has_variable = brz_v19_89_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v19_89_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.89.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_correio_aereo_nacional
+			days = very_long_modifier_time
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 12 name = brz_integracao_progress_bar }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.89.b
+		add_modifier = {
+			name = brz_mod_aviacao_comercial
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 90. A Revolucao Constitucionalista de 1932 (MMDC)
+brz_hist.90 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.90.t
+	desc = brz_hist.90.d
+	flavor = brz_hist.90.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_revolucao_1932"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1932.7.1
+		NOT = { has_variable = brz_v19_90_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v19_90_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.90.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_constituinte_1934
+			days = very_long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_SAO_PAULO }
+			add_loyalists_in_state = { value = 0.12 }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.90.b
+		add_modifier = {
+			name = brz_mod_centralizacao_1932
+			days = long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_SAO_PAULO }
+			add_devastation = 8
+			add_radicals_in_state = { value = 0.12 strata = middle }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ==============================================================================
+# V20: COMPLETANDO O SECULO BRASILEIRO — 100 EVENTOS UNICOS (brz_hist.91-100)
+# ==============================================================================
+
+# 91. A Lei dos Entraves e o Credito de Maua (1860)
+brz_hist.91 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.91.t
+	desc = brz_hist.91.d
+	flavor = brz_hist.91.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_banco_maua"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1860.1.1
+		NOT = { has_variable = brz_v20_91_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v20_91_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.91.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_credito_maua_livre
+			days = long_modifier_time
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 8 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.91.b
+		add_modifier = {
+			name = brz_mod_lei_entraves_rigor
+			days = long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 92. A Questao Christie e a Soberania na Guanabara (1863)
+brz_hist.92 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.92.t
+	desc = brz_hist.92.d
+	flavor = brz_hist.92.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_navio_patrulha"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1863.1.1
+		NOT = { has_variable = brz_v20_92_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v20_92_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.92.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_soberania_christie
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -25 }
+		}
+		capital ?= {
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_hist.92.b
+		add_modifier = {
+			name = brz_mod_concessao_christie
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 20 }
+		}
+		capital ?= {
+			add_radicals_in_state = { value = 0.08 }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 93. O Dia Seguinte a Abolicao: A Proposta de Andre Reboucas (1888)
+brz_hist.93 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.93.t
+	desc = brz_hist.93.d
+	flavor = brz_hist.93.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_reforma_reboucas"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_law_or_variant = law_type:law_slavery_banned
+		NOT = { has_variable = brz_v20_93_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v20_93_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_andre_reboucas } }
+			}
+			create_character = { template = BRZ_andre_reboucas }
+		}
+	}
+
+	option = {
+		name = brz_hist.93.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_mod_reparacao_reboucas
+			days = very_long_modifier_time
+		}
+		active_law:lawgroup_land_reform ?= {
+			random_scope_amendment = {
+				limit = { type = amendment_type:amendment_brz_lei_de_terras }
+				remove_amendment = yes
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_serfdom
+					has_law = law_type:law_tenant_farmers
+				}
+			}
+			activate_law = law_type:law_homesteading
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_no_schools
+				has_technology_researched = empiricism
+			}
+			activate_law = law_type:law_public_schools
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = long_modifier_time }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ig:ig_rural_folk ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.93.b
+		add_modifier = {
+			name = brz_mod_abandono_pos_abolicao
+			days = very_long_modifier_time
+		}
+		active_law:lawgroup_land_reform ?= {
+			if = {
+				limit = {
+					OR = {
+						type = law_type:law_tenant_farmers
+						type = law_type:law_commercialized_agriculture
+						type = law_type:law_homesteading
+					}
+					NOT = { has_amendment = amendment_type:amendment_brz_lei_de_terras }
+				}
+				add_amendment = {
+					type = amendment_brz_lei_de_terras
+					sponsor = prev.ig:ig_landowners
+				}
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		capital ?= {
+			add_radicals_in_state = { value = 0.10 strata = lower }
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 94. A Gripe Espanhola e a Mobilizacao de Manguinhos (1918)
+brz_hist.94 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.94.t
+	desc = brz_hist.94.d
+	flavor = brz_hist.94.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_ciencia_manguinhos"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/sick_people_in_a_field_hospital"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1918.6.1
+		NOT = { has_variable = brz_v20_94_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v20_94_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.94.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_mod_hospitais_chagas_1918
+			days = long_modifier_time
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_hist.94.b
+		add_modifier = {
+			name = brz_mod_quarentena_restrita_1918
+			days = normal_modifier_time
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 95. A Missao Militar Francesa e a Liga das Nacoes (1920)
+brz_hist.95 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.95.t
+	desc = brz_hist.95.d
+	flavor = brz_hist.95.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_exercito_republica"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1920.1.1
+		NOT = { has_variable = brz_v20_95_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v20_95_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.95.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_mod_missao_militar_francesa
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 20 }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.95.b
+		add_modifier = {
+			name = brz_mod_doutrina_militar_propria
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 96. O Imperial Observatorio e o Colegio Pedro II (1843)
+brz_hist.96 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.96.t
+	desc = brz_hist.96.d
+	flavor = brz_hist.96.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_educacao_academias"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1843.1.1
+		NOT = { has_variable = brz_v20_96_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v20_96_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.96.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_colegio_pedro_ii
+			days = very_long_modifier_time
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 8 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.96.b
+		add_modifier = {
+			name = brz_mod_ensino_classico_corte
+			days = long_modifier_time
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 97. O Guarani e o Indianismo Romantico — Jose de Alencar (1857)
+brz_hist.97 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.97.t
+	desc = brz_hist.97.d
+	flavor = brz_hist.97.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_cultura_belle_epoque"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1857.1.1
+		NOT = { has_variable = brz_v20_97_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v20_97_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_jose_de_alencar } }
+			}
+			create_character = { template = BRZ_jose_de_alencar }
+		}
+	}
+
+	option = {
+		name = brz_hist.97.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_indianismo_alencar
+			days = long_modifier_time
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.97.b
+		add_modifier = {
+			name = brz_mod_indigenismo_critico
+			days = long_modifier_time
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 98. O Ceara — A Terra da Luz e os Jangadeiros de Dragao do Mar (1884)
+brz_hist.98 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.98.t
+	desc = brz_hist.98.d
+	flavor = brz_hist.98.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_farol_abolicionista"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1884.1.1
+		NOT = { has_variable = brz_v20_98_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v20_98_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_dragao_do_mar } }
+			}
+			create_character = { template = BRZ_dragao_do_mar }
+		}
+	}
+
+	option = {
+		name = brz_hist.98.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_terra_da_luz
+			days = long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_CEARA }
+			add_loyalists_in_state = { value = 0.12 strata = lower }
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = short_modifier_time }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_hist.98.b
+		add_modifier = {
+			name = brz_mod_repressao_jangadeiros
+			days = long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_CEARA }
+			add_radicals_in_state = { value = 0.12 strata = lower }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 99. A Belle Epoque e o Aviamento na Amazonia (1902)
+brz_hist.99 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.99.t
+	desc = brz_hist.99.d
+	flavor = brz_hist.99.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_teatro_amazonas"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1902.1.1
+		NOT = { has_variable = brz_v20_99_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v20_99_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.99.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_borracha_sustentavel
+			days = very_long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_AMAZONAS
+					state_region = s:STATE_PARA
+				}
+			}
+			add_loyalists_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.99.b
+		add_modifier = {
+			name = brz_mod_aviamento_seringal
+			days = very_long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_AMAZONAS
+					state_region = s:STATE_PARA
+				}
+			}
+			add_radicals_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 100. O Centenario do Seculo Brasileiro (1836-1936)
+brz_hist.100 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.100.t
+	desc = brz_hist.100.d
+	flavor = brz_hist.100.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_bondinho_rio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1935.1.1
+		NOT = { has_variable = brz_v20_100_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v20_100_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.100.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_seculo_brasileiro
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# V22: 12 EVENTOS DINAMICOS REATIVOS AO ESTILO DO JOGADOR (brz_hist.101-112)
+# ==============================================================================
+
+# 101. A Era de Ouro do Cafe (reage a grande expansao cafeeira)
+brz_hist.101 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.101.t
+	desc = brz_hist.101.d
+	flavor = brz_hist.101.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_cafe_lavoura"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_dyn_101_fired }
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_coffee_plantation
+				level >= 15
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_dyn_101_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.101.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_ouro_verde_industria
+			days = very_long_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 8 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.101.b
+		add_modifier = {
+			name = brz_mod_ouro_verde_baroes
+			days = very_long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 102. O Brasil Torna-se Grande Potencia!
+brz_hist.102 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.102.t
+	desc = brz_hist.102.d
+	flavor = brz_hist.102.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_palacio_monroe_haia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_dyn_102_fired }
+		country_rank >= rank_value:great_power
+	}
+
+	immediate = {
+		set_variable = { name = brz_dyn_102_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.102.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_grande_potencia_diplomacia
+			days = very_long_modifier_time
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 12 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.102.b
+		add_modifier = {
+			name = brz_mod_grande_potencia_industria
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 103. A Reintegracao da Provincia Cisplatina (reage se conquistar o Uruguai)
+brz_hist.103 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.103.t
+	desc = brz_hist.103.d
+	flavor = brz_hist.103.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_pampas_farroupilha"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_dyn_103_fired }
+		owns_entire_state_region = STATE_URUGUAY
+	}
+
+	immediate = {
+		set_variable = { name = brz_dyn_103_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.103.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_cisplatina_integrada
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = {
+				exists = cu:uruguayan
+				NOT = { country_has_primary_culture = cu:uruguayan }
+			}
+			add_primary_culture = cu:uruguayan
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_URUGUAY }
+			add_loyalists_in_state = { value = 0.15 }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_hist.103.b
+		add_modifier = {
+			name = brz_mod_cisplatina_fortificada
+			days = very_long_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 104. A Grande Malha Ferroviaria Nacional (reage a ferrovias em 8+ estados)
+brz_hist.104 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.104.t
+	desc = brz_hist.104.d
+	flavor = brz_hist.104.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_ferrovias_engenharia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/trains"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_dyn_104_fired }
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			has_building = building_railway
+			count >= 8
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_dyn_104_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.104.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_rede_ferroviaria_nacional
+			days = very_long_modifier_time
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 12 name = brz_integracao_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 105. A Esquadra do Atlantico Sul (reage a marinha 40+ moderna)
+brz_hist.105 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.105.t
+	desc = brz_hist.105.d
+	flavor = brz_hist.105.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_dreadnought_minas_geraes"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_dyn_105_fired }
+		navy_size >= 40
+		OR = {
+			has_technology_researched = pre_dreadnought_tech
+			has_technology_researched = dreadnought_tech
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_dyn_105_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.105.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_esquadra_atlantico_sul
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 106. O Milagre da Alfabetizacao Brasileira (reage a literacy_rate >= 0.65)
+brz_hist.106 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.106.t
+	desc = brz_hist.106.d
+	flavor = brz_hist.106.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_censo_imperio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_dyn_106_fired }
+		literacy_rate >= 0.65
+	}
+
+	immediate = {
+		set_variable = { name = brz_dyn_106_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.106.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_milagre_alfabetizacao
+			days = very_long_modifier_time
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 12 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 107. A Forja Industrial do Hemisferio Sul (reage a siderurgia + motores avancados)
+brz_hist.107 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.107.t
+	desc = brz_hist.107.d
+	flavor = brz_hist.107.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_industria_siderurgia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_potencia_economica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_dyn_107_fired }
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_steel_mill
+				level >= 10
+			}
+		}
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_motor_industry
+				level >= 5
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_dyn_107_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.107.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_forja_industrial_sul
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 108. O Pais de Todos os Povos (reage a multiculturalismo / exclusao cultural + trabalho livre)
+brz_hist.108 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.108.t
+	desc = brz_hist.108.d
+	flavor = brz_hist.108.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_hospedaria_imigrantes"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_dyn_108_fired }
+		has_law_or_variant = law_type:law_slavery_banned
+		OR = {
+			has_law_or_variant = law_type:law_multicultural
+			has_law_or_variant = law_type:law_cultural_exclusion
+		}
+		game_date >= 1875.1.1
+	}
+
+	immediate = {
+		set_variable = { name = brz_dyn_108_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.108.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_nacao_de_imigrantes
+			days = very_long_modifier_time
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 12 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 109. Abolicao Precoce: O Farol das Americas (reage se abolir escravidao antes de 1870!)
+brz_hist.109 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.109.t
+	desc = brz_hist.109.d
+	flavor = brz_hist.109.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_farol_abolicionista"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_dyn_109_fired }
+		has_law_or_variant = law_type:law_slavery_banned
+		game_date < 1870.1.1
+	}
+
+	immediate = {
+		set_variable = { name = brz_dyn_109_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.109.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_farol_abolicao_precoce
+			days = very_long_modifier_time
+		}
+		capital ?= {
+			add_loyalists_in_state = { value = 0.12 }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 110. A Vergonha do Ultimo Pais Escravista (reage se mantiver escravidao apos 1882!)
+brz_hist.110 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.110.t
+	desc = brz_hist.110.d
+	flavor = brz_hist.110.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_navio_patrulha"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_dyn_110_fired }
+		game_date >= 1882.1.1
+		OR = {
+			has_law_or_variant = law_type:law_slave_trade
+			has_law_or_variant = law_type:law_legacy_slavery
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_dyn_110_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.110.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_isolamento_escravista
+			days = long_modifier_time
+		}
+		capital ?= {
+			add_radicals_in_state = { value = 0.12 strata = lower }
+			add_radicals_in_state = { value = 0.08 strata = middle }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 111. O Gigante Urbano: A Metropole dos Tropicos (reage a PIB >= 40M ou populacao >= 18M)
+brz_hist.111 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.111.t
+	desc = brz_hist.111.d
+	flavor = brz_hist.111.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_metropole_urbanizacao"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_potencia_economica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_dyn_111_fired }
+		OR = {
+			gdp >= 40000000
+			total_population >= 18000000
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_dyn_111_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.111.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_metropole_tropical
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 112. O Novo Brasil Reconhecido no Concerto das Nacoes (reage a identidade proclamada + Grande Potencia)
+brz_hist.112 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.112.t
+	desc = brz_hist.112.d
+	flavor = brz_hist.112.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_coroa_atlantico"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_dyn_112_fired }
+		has_variable = brz_identidade_proclamada
+		country_rank >= rank_value:great_power
+	}
+
+	immediate = {
+		set_variable = { name = brz_dyn_112_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.112.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_novo_brasil_reconhecido
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# V23: 8 EVENTOS HISTORICOS ICONICOS & COMUNIDADE LUSOFONA (brz_hist.113-120)
+# ==============================================================================
+
+# 113. A Expedicao Cientifica Roosevelt-Rondon (Rio da Duvida, 1914)
+brz_hist.113 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.113.t
+	desc = brz_hist.113.d
+	flavor = brz_hist.113.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_comissao_rondon"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/war_civilians"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1913.1.1
+		NOT = { has_variable = brz_v23_113_fired }
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_AMAZONAS
+				state_region = s:STATE_MATO_GROSSO
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v23_113_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.113.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_mod_expedicao_rondon_roosevelt
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 12 name = brz_integracao_progress_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.113.b
+		add_modifier = {
+			name = brz_mod_expedicao_botanica_amazonica
+			days = very_long_modifier_time
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 8 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 114. Vital Brazil e o Instituto Butantan (1901)
+brz_hist.114 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.114.t
+	desc = brz_hist.114.d
+	flavor = brz_hist.114.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_instituto_butantan"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/public_figure_assassination"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1900.1.1
+		has_technology_researched = pharmaceuticals
+		NOT = { has_variable = brz_v23_114_fired }
+		any_scope_state = {
+			state_region = s:STATE_SAO_PAULO
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v23_114_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_vital_brazil } }
+			}
+			create_character = { template = BRZ_vital_brazil }
+		}
+	}
+
+	option = {
+		name = brz_hist.114.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_mod_instituto_butantan
+			days = very_long_modifier_time
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 12 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.114.b
+		add_modifier = {
+			name = brz_mod_soros_exportacao
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 115. O Voo do 14-Bis em Bagatelle (Santos-Dumont, 1906)
+brz_hist.115 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.115.t
+	desc = brz_hist.115.d
+	flavor = brz_hist.115.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_santos_dumont_14bis"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1906.1.1
+		has_technology_researched = combustion_engine
+		NOT = { has_variable = brz_v23_115_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v23_115_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.115.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_voo_14_bis
+			days = very_long_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.115.b
+		add_modifier = {
+			name = brz_mod_patentes_humanidade
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 15 }
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 10 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 116. A Questao Religiosa: Bispos, Macons e o Padroado (1873)
+brz_hist.116 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.116.t
+	desc = brz_hist.116.d
+	flavor = brz_hist.116.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_lei_clero_catedral"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1873.1.1
+		country_has_monarchy_law = yes
+		NOT = { has_variable = brz_v23_116_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v23_116_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.116.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_supremacia_coroa
+			days = long_modifier_time
+		}
+		ig:ig_devout ?= {
+			add_modifier = { name = brz_ig_desgosto days = normal_modifier_time }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = brz_hist.116.b
+		ig:ig_devout ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_desgosto days = short_modifier_time }
+		}
+		capital ?= {
+			add_loyalists_in_state = { value = 0.06 strata = lower }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# 117. Heitor Villa-Lobos, o Canto Orfeonico e a Musica Brasileira (1922-1932)
+brz_hist.117 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.117.t
+	desc = brz_hist.117.d
+	flavor = brz_hist.117.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_semana_arte_moderna"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1923.1.1
+		NOT = { has_variable = brz_v23_117_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v23_117_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_heitor_villa_lobos } }
+			}
+			create_character = { template = BRZ_heitor_villa_lobos }
+		}
+	}
+
+	option = {
+		name = brz_hist.117.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_canto_orfeonico
+			days = very_long_modifier_time
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 12 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_hist.117.b
+		add_modifier = {
+			name = brz_mod_patronato_letras
+			days = long_modifier_time
+		}
+		capital ?= {
+			add_loyalists_in_state = { value = 0.08 strata = middle }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 118. Cinedia, Humberto Mauro e o Nascimento do Cinema Brasileiro (1930)
+brz_hist.118 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.118.t
+	desc = brz_hist.118.d
+	flavor = brz_hist.118.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_cinema_cinedia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1928.1.1
+		has_technology_researched = film
+		NOT = { has_variable = brz_v23_118_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v23_118_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.118.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_cinema_brasileiro
+			days = very_long_modifier_time
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 10 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 119. A Ponte do Atlantico: Comunidade Lusofona (acionado por decisao estrategica)
+brz_hist.119 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.119.t
+	desc = brz_hist.119.d
+	flavor = brz_hist.119.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_portos_comercio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	option = {
+		name = brz_hist.119.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_comunidade_lusofona
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = 35 }
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 12 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.119.b
+		add_modifier = {
+			name = brz_mod_academia_lusofona
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = 25 }
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 12 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 120. A Escola Carioca de Arquitetura Moderna (1935)
+brz_hist.120 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.120.t
+	desc = brz_hist.120.d
+	flavor = brz_hist.120.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_metropole_urbanizacao"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1933.1.1
+		has_technology_researched = steel_frame_buildings
+		NOT = { has_variable = brz_v23_120_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v23_120_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.120.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_escola_carioca_arquitetura
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 10 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# V25: DIARIO #6 (ARMADA & EXERCITO) + 4 EVENTOS REGIONAIS/AMBIENTAIS (121-130)
+# ==============================================================================
+
+# 121. O Arsenal de Marinha da Ilha das Cobras
+brz_hist.121 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.121.t
+	desc = brz_hist.121.d
+	flavor = brz_hist.121.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_arsenal_ilha_cobras"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	option = {
+		name = brz_hist.121.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_mod_arsenal_ilha_cobras
+			days = very_long_modifier_time
+		}
+		je:je_brz_armada_e_exercito ?= {
+			add_progress = { value = 18 name = brz_armada_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 122. A Escola Militar da Praia Vermelha e o Positivismo
+brz_hist.122 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.122.t
+	desc = brz_hist.122.d
+	flavor = brz_hist.122.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_escola_militar_praia_vermelha"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	option = {
+		name = brz_hist.122.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_praia_vermelha_positivista
+			days = very_long_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		je:je_brz_armada_e_exercito ?= {
+			add_progress = { value = 18 name = brz_armada_progress_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.122.b
+		add_modifier = {
+			name = brz_mod_praia_vermelha_positivista
+			days = long_modifier_time
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 10 name = brz_ensino_superior_progress_bar }
+		}
+		je:je_brz_armada_e_exercito ?= {
+			add_progress = { value = 14 name = brz_armada_progress_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 123. O Programa Naval de 1904: Minas Geraes e Sao Paulo
+brz_hist.123 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.123.t
+	desc = brz_hist.123.d
+	flavor = brz_hist.123.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_dreadnought_minas_geraes"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_alexandrino_alencar } }
+			}
+			create_character = { template = BRZ_alexandrino_alencar }
+		}
+	}
+
+	option = {
+		name = brz_hist.123.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_mod_programa_naval_1904
+			days = very_long_modifier_time
+		}
+		je:je_brz_armada_e_exercito ?= {
+			add_progress = { value = 22 name = brz_armada_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 124. A Lei do Sorteio Militar e o Exercito Cidadao (1908-1916)
+brz_hist.124 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.124.t
+	desc = brz_hist.124.d
+	flavor = brz_hist.124.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_exercito_republica"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	option = {
+		name = brz_hist.124.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_lei_sorteio_militar
+			days = very_long_modifier_time
+		}
+		je:je_brz_armada_e_exercito ?= {
+			add_progress = { value = 20 name = brz_armada_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 125. Asas sobre a Guanabara: A Escola de Aviacao Naval (1916)
+brz_hist.125 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.125.t
+	desc = brz_hist.125.d
+	flavor = brz_hist.125.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_aviacao_naval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	option = {
+		name = brz_hist.125.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_aviacao_naval_galeao
+			days = very_long_modifier_time
+		}
+		je:je_brz_armada_e_exercito ?= {
+			add_progress = { value = 18 name = brz_armada_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 126. Guardiao do Atlantico Sul (Conclusao do Diario #6)
+brz_hist.126 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.126.t
+	desc = brz_hist.126.d
+	flavor = brz_hist.126.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_arsenal_ilha_cobras"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	option = {
+		name = brz_hist.126.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_guardiao_atlantico_sul
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 127. Os Bondes Eletricos e a Luz nas Capitais (1899-1907)
+brz_hist.127 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.127.t
+	desc = brz_hist.127.d
+	flavor = brz_hist.127.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_bondes_eletricos"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1901.1.1
+		has_technology_researched = electrical_generation
+		NOT = { has_variable = brz_v25_127_fired }
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			has_building = building_power_plant
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v25_127_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.127.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_bondes_eletricos_light
+			days = very_long_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 128. O Congresso de Eugenia vs. a Antropologia de Roquette-Pinto (1929)
+brz_hist.128 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.128.t
+	desc = brz_hist.128.d
+	flavor = brz_hist.128.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_museu_nacional"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1926.1.1
+		has_technology_researched = empiricism
+		NOT = { has_variable = brz_v25_128_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v25_128_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_roquette_pinto } }
+			}
+			create_character = { template = BRZ_roquette_pinto }
+		}
+	}
+
+	option = {
+		name = brz_hist.128.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_antropologia_roquette
+			days = very_long_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 10 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.128.b
+		add_modifier = {
+			name = brz_mod_congresso_eugenia_duro
+			days = very_long_modifier_time
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 10 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 129. A Fronteira do Pantanal e as Colonias do Oeste
+brz_hist.129 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.129.t
+	desc = brz_hist.129.d
+	flavor = brz_hist.129.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_imigracao_colonias"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/war_civilians"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1905.1.1
+		NOT = { has_variable = brz_v25_129_fired }
+		any_scope_state = {
+			state_region = s:STATE_MATO_GROSSO
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v25_129_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.129.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_colonias_pantanal
+			days = very_long_modifier_time
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 10 name = brz_integracao_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 130. O Codigo Florestal e o Parque Nacional do Itatiaia (1934-1937)
+brz_hist.130 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.130.t
+	desc = brz_hist.130.d
+	flavor = brz_hist.130.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_jardim_botanico"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1934.1.1
+		NOT = { has_variable = brz_v25_130_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v25_130_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.130.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_parque_itatiaia
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.130.b
+		add_modifier = {
+			name = brz_mod_extracao_florestal_livre
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ==============================================================================
+# V26: 10 EVENTOS REGIONAIS, DIPLOMATICOS & CULTURAIS FINAIS (brz_hist.131-140)
+# ==============================================================================
+
+# 131. O Funding Loan e a Reforma Monetaria de Joaquim Murtinho (1898)
+brz_hist.131 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.131.t
+	desc = brz_hist.131.d
+	flavor = brz_hist.131.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_encilhamento_bolsa"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1898.6.1
+		has_technology_researched = central_banking
+		NOT = { has_variable = brz_v26_131_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v26_131_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.131.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_funding_loan_murtinho
+			days = long_modifier_time
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hist.131.b
+		add_modifier = {
+			name = brz_mod_credito_desenvolvimentista_1898
+			days = long_modifier_time
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 132. O Ciclo do Cacau no Sul da Bahia (Ilheus & Itabuna, 1890-1915)
+brz_hist.132 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.132.t
+	desc = brz_hist.132.d
+	flavor = brz_hist.132.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_ciclo_cacau_bahia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1892.1.1
+		NOT = { has_variable = brz_v26_132_fired }
+		any_scope_state = {
+			state_region = s:STATE_BAHIA
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v26_132_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.132.a
+		default_option = yes
+		random_scope_state = {
+			limit = { state_region = s:STATE_BAHIA }
+			add_modifier = {
+				name = brz_mod_ciclo_cacau_bahia
+				days = very_long_modifier_time
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 133. O Vale do Itajai e as Colonias do Sul (Blumenau & Joinville)
+brz_hist.133 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.133.t
+	desc = brz_hist.133.d
+	flavor = brz_hist.133.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_colonias_sul"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1852.1.1
+		NOT = { has_variable = brz_v26_133_fired }
+		any_scope_state = {
+			state_region = s:STATE_SANTA_CATARINA
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v26_133_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.133.a
+		default_option = yes
+		random_scope_state = {
+			limit = { state_region = s:STATE_SANTA_CATARINA }
+			add_modifier = {
+				name = brz_mod_colonias_vale_itajai
+				days = very_long_modifier_time
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 134. A Revolta do Quebra-Quilos no Nordeste (1874)
+brz_hist.134 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.134.t
+	desc = brz_hist.134.d
+	flavor = brz_hist.134.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_padre_cicero_cariri"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/war_civilians"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1874.1.1
+		NOT = { has_variable = brz_v26_134_fired }
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_PARAIBA
+				state_region = s:STATE_PERNAMBUCO
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v26_134_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.134.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_reforma_metrica_conciliada
+			days = long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PARAIBA
+					state_region = s:STATE_PERNAMBUCO
+					state_region = s:STATE_RIO_GRANDE_DO_NORTE
+				}
+			}
+			add_loyalists_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.134.b
+		add_modifier = {
+			name = brz_mod_reforma_metrica_conciliada
+			days = very_long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PARAIBA
+					state_region = s:STATE_PERNAMBUCO
+				}
+			}
+			add_radicals_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 135. O Telegrafo Submarino Transatlantico: Cabo Brasil-Europa (1874)
+brz_hist.135 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.135.t
+	desc = brz_hist.135.d
+	flavor = brz_hist.135.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_cabo_submarino"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1875.1.1
+		has_technology_researched = electric_telegraph
+		NOT = { has_variable = brz_v26_135_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v26_135_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.135.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_cabo_submarino_europa
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = 15 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 10 }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 136. A Fundacao de Belo Horizonte: A Capital Planejada de Minas (1897)
+brz_hist.136 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.136.t
+	desc = brz_hist.136.d
+	flavor = brz_hist.136.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_belo_horizonte"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1897.1.1
+		NOT = { has_variable = brz_v26_136_fired }
+		any_scope_state = {
+			state_region = s:STATE_MINAS_GERAIS
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v26_136_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.136.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_belo_horizonte_planejada
+			days = very_long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MINAS_GERAIS }
+			add_loyalists_in_state = { value = 0.08 strata = middle }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 137. O Brasil na Conferencia de Haia: A Aguia de Haia (1907)
+brz_hist.137 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.137.t
+	desc = brz_hist.137.d
+	flavor = brz_hist.137.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_palacio_monroe_haia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1907.1.1
+		has_technology_researched = multilateral_alliances
+		NOT = { has_variable = brz_v26_137_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v26_137_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.137.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_aguia_de_haia
+			days = very_long_modifier_time
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 14 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 138. A Divisao Naval em Operacoes de Guerra — DNOG (1918)
+brz_hist.138 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.138.t
+	desc = brz_hist.138.d
+	flavor = brz_hist.138.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_marinha_armada"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1918.1.1
+		navy_size >= 15
+		NOT = { has_variable = brz_v26_138_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v26_138_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.138.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_dnog_atlantico
+			days = very_long_modifier_time
+		}
+		je:je_brz_armada_e_exercito ?= {
+			add_progress = { value = 15 name = brz_armada_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 139. O Cristo Redentor no Corcovado (1931)
+brz_hist.139 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.139.t
+	desc = brz_hist.139.d
+	flavor = brz_hist.139.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_vanilla_cristo_corcovado"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1931.1.1
+		NOT = { has_variable = brz_v26_139_fired }
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v26_139_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.139.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_cristo_redentor_corcovado
+		}
+		ig:ig_devout ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 140. A Era de Ouro do Radio, do Carnaval e das Escolas de Samba (1932-1935)
+brz_hist.140 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.140.t
+	desc = brz_hist.140.d
+	flavor = brz_hist.140.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_samba_radio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1933.1.1
+		has_technology_researched = radio
+		NOT = { has_variable = brz_v26_140_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v26_140_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.140.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_era_ouro_carnaval_radio
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 12 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# V28: 4 CADEIAS NARRATIVAS MULTI-ETAPAS RAMIFICADAS (brz_hist.141-152)
+# ==============================================================================
+
+# ARCO I — A BATALHA DO PETROLEO (Monteiro Lobato & Reconcavo: 141 -> 142 -> 143)
+brz_hist.141 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.141.t
+	desc = brz_hist.141.d
+	flavor = brz_hist.141.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_petroleo_lobato"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1926.1.1
+		has_technology_researched = pumpjacks
+		NOT = { has_variable = brz_v28_141_fired }
+		any_scope_state = {
+			state_region = s:STATE_BAHIA
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v28_141_fired value = yes }
+		if = {
+			limit = {
+				NOT = { any_scope_character = { has_template = BRZ_monteiro_lobato } }
+			}
+			create_character = { template = BRZ_monteiro_lobato }
+		}
+	}
+
+	option = {
+		name = brz_hist.141.a
+		default_option = yes
+		set_variable = { name = brz_lobato_backed value = yes }
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_mod_perfuracoes_lobato
+			days = normal_modifier_time
+		}
+		trigger_event = { id = brz_hist.142 days = 90 }
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_hist.141.b
+		ig:ig_industrialists ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		trigger_event = { id = brz_hist.142 days = 90 }
+		ai_chance = { base = 30 }
+	}
+}
+
+brz_hist.142 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.142.t
+	desc = brz_hist.142.d
+	flavor = brz_hist.142.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_industria_siderurgia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	option = {
+		name = brz_hist.142.a
+		default_option = yes
+		if = {
+			limit = { has_variable = brz_lobato_backed }
+			je:je_brz_era_maua ?= {
+				add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+			}
+		}
+		trigger_event = { id = brz_hist.143 days = 90 }
+		ai_chance = { base = 100 }
+	}
+}
+
+brz_hist.143 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.143.t
+	desc = brz_hist.143.d
+	flavor = brz_hist.143.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_petroleo_lobato"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	option = {
+		name = brz_hist.143.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_ouro_negro_reconcavo
+			days = very_long_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_BAHIA }
+			add_loyalists_in_state = { value = 0.10 strata = middle }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# ARCO II — A MISSAO CIENTIFICA FRANCESA DA USP (1934: 144 -> 145 -> 146)
+brz_hist.144 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.144.t
+	desc = brz_hist.144.d
+	flavor = brz_hist.144.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_universidade_usp"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v28_144_fired }
+		OR = {
+			has_variable = brz_usp_founded_done
+			any_scope_state = {
+				state_region = s:STATE_SAO_PAULO
+				has_building = building_usp
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v28_144_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.144.a
+		default_option = yes
+		set_variable = { name = brz_usp_missao_humanidades value = yes }
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 20 }
+		}
+		trigger_event = { id = brz_hist.145 days = 90 }
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.144.b
+		add_modifier = {
+			name = brz_mod_catedras_fisica_usp
+			days = very_long_modifier_time
+		}
+		trigger_event = { id = brz_hist.145 days = 90 }
+		ai_chance = { base = 40 }
+	}
+}
+
+brz_hist.145 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.145.t
+	desc = brz_hist.145.d
+	flavor = brz_hist.145.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_museu_nacional"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	option = {
+		name = brz_hist.145.a
+		default_option = yes
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 12 name = brz_ensino_superior_progress_bar }
+		}
+		trigger_event = { id = brz_hist.146 days = 90 }
+		ai_chance = { base = 100 }
+	}
+}
+
+brz_hist.146 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.146.t
+	desc = brz_hist.146.d
+	flavor = brz_hist.146.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_ciencia_manguinhos"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	option = {
+		name = brz_hist.146.a
+		default_option = yes
+		if = {
+			limit = { has_variable = brz_usp_missao_humanidades }
+			add_modifier = {
+				name = brz_mod_missao_francesa_usp
+			}
+		}
+		else = {
+			add_modifier = {
+				name = brz_mod_missao_francesa_usp
+				days = very_long_modifier_time
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# ARCO III — NOVEMBRO DE 1889: O DILEMA DO TERCEIRO REINADO OU DA REPUBLICA (147 -> 148 / 149)
+brz_hist.147 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.147.t
+	desc = brz_hist.147.d
+	flavor = brz_hist.147.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_crise_novembro_1889"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1888.6.1
+		country_has_monarchy_law = yes
+		has_law_or_variant = law_type:law_slavery_banned
+		NOT = { has_variable = brz_v28_147_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v28_147_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.147.a
+		default_option = yes
+		trigger_event = { id = brz_hist.148 days = 60 }
+		ai_chance = { base = 45 }
+	}
+
+	option = {
+		name = brz_hist.147.b
+		trigger_event = { id = brz_hist.149 days = 60 }
+		ai_chance = { base = 55 }
+	}
+}
+
+brz_hist.148 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.148.t
+	desc = brz_hist.148.d
+	flavor = brz_hist.148.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_lei_aurea_paco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	option = {
+		name = brz_hist.148.a
+		default_option = yes
+		set_variable = { name = brz_terceiro_reinado_parlamentar value = yes }
+		add_modifier = {
+			name = brz_mod_pacto_redentora
+			days = very_long_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_desgosto days = normal_modifier_time }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+brz_hist.149 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.149.t
+	desc = brz_hist.149.d
+	flavor = brz_hist.149.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_exercito_republica"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	option = {
+		name = brz_hist.149.a
+		default_option = yes
+		if = {
+			limit = { country_has_monarchy_law = yes }
+			activate_law = law_type:law_presidential_republic
+		}
+		add_modifier = {
+			name = brz_mod_aurora_republicana
+			days = very_long_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.149.b
+		add_modifier = {
+			name = brz_mod_coroa_defendida
+			days = very_long_modifier_time
+		}
+		capital ?= {
+			add_radicals_in_state = { value = 0.08 strata = middle }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ARCO IV — O PORTO FLUTUANTE DE MANAUS & AS ARTERIAS DA AMAZONIA (150 -> 151 -> 152)
+brz_hist.150 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.150.t
+	desc = brz_hist.150.d
+	flavor = brz_hist.150.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_porto_flutuante_manaus"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1896.1.1
+		NOT = { has_variable = brz_v28_150_fired }
+		any_scope_state = {
+			state_region = s:STATE_AMAZONAS
+			is_incorporated = yes
+		}
+		any_scope_state = {
+			state_region = s:STATE_PARA
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v28_150_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.150.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_AMAZONAS }
+			add_modifier = {
+				name = brz_mod_porto_flutuante_manaus
+				days = very_long_modifier_time
+			}
+		}
+		trigger_event = { id = brz_hist.151 days = 90 }
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.150.b
+		random_scope_state = {
+			limit = { state_region = s:STATE_PARA }
+			add_modifier = {
+				name = brz_mod_porto_flutuante_manaus
+				days = long_modifier_time
+			}
+		}
+		trigger_event = { id = brz_hist.151 days = 90 }
+		ai_chance = { base = 35 }
+	}
+}
+
+brz_hist.151 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.151.t
+	desc = brz_hist.151.d
+	flavor = brz_hist.151.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_madeira_mamore"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/war_civilians"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	option = {
+		name = brz_hist.151.a
+		default_option = yes
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 12 name = brz_integracao_progress_bar }
+		}
+		trigger_event = { id = brz_hist.152 days = 90 }
+		ai_chance = { base = 100 }
+	}
+}
+
+brz_hist.152 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.152.t
+	desc = brz_hist.152.d
+	flavor = brz_hist.152.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_amazonia_rios"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	option = {
+		name = brz_hist.152.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_arterias_amazonia
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# V30: 8 EVENTOS HISTORICOS FINAIS — CIENCIA, ABOLICAO, DIPLOMACIA & SINTESE (153-160)
+# ==============================================================================
+
+# 153. A Revolta do Vintem no Rio de Janeiro (1880)
+brz_hist.153 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.153.t
+	desc = brz_hist.153.d
+	flavor = brz_hist.153.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_revolta_vacina"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/war_civilians"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1880.1.1
+		NOT = { has_variable = brz_v30_153_fired }
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v30_153_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.153.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_revolta_vintem_revogada
+			days = normal_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			add_loyalists_in_state = { value = 0.08 strata = lower }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_hist.153.b
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			add_radicals_in_state = { value = 0.10 strata = lower }
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 154. O Museu Nacional da Quinta da Boa Vista (1846)
+brz_hist.154 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.154.t
+	desc = brz_hist.154.d
+	flavor = brz_hist.154.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_museu_nacional"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1846.1.1
+		NOT = { has_variable = brz_v30_154_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v30_154_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.154.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_museu_nacional_quinta
+			days = very_long_modifier_time
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 8 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 155. Fritz Muller em Blumenau e as Cartas a Charles Darwin (1864)
+brz_hist.155 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.155.t
+	desc = brz_hist.155.d
+	flavor = brz_hist.155.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_jardim_botanico"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1864.1.1
+		has_technology_researched = empiricism
+		NOT = { has_variable = brz_v30_155_fired }
+		any_scope_state = {
+			state_region = s:STATE_SANTA_CATARINA
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v30_155_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.155.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_fritz_muller_darwin
+			days = very_long_modifier_time
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 10 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 156. A Estrada de Ferro Santos-Jundiai e o Funicular da Serra do Mar (1867)
+brz_hist.156 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.156.t
+	desc = brz_hist.156.d
+	flavor = brz_hist.156.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_funicular_serra"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1867.1.1
+		has_technology_researched = railways
+		NOT = { has_variable = brz_v30_156_fired }
+		any_scope_state = {
+			state_region = s:STATE_SAO_PAULO
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v30_156_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.156.a
+		default_option = yes
+		random_scope_state = {
+			limit = { state_region = s:STATE_SAO_PAULO }
+			add_modifier = {
+				name = brz_mod_funicular_serra_mar
+				days = very_long_modifier_time
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 157. O Jardim Botanico do Rio de Janeiro e a Agronomia Tropical (1841)
+brz_hist.157 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.157.t
+	desc = brz_hist.157.d
+	flavor = brz_hist.157.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_jardim_botanico"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1841.1.1
+		NOT = { has_variable = brz_v30_157_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v30_157_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.157.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_jardim_botanico_rio
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 158. O Amazonas Livre: A Segunda Provincia Abolicionista (1884)
+brz_hist.158 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.158.t
+	desc = brz_hist.158.d
+	flavor = brz_hist.158.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_abolicao_povo"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1885.1.1
+		NOT = { has_law_or_variant = law_type:law_slavery_banned }
+		NOT = { has_variable = brz_v30_158_fired }
+		any_scope_state = {
+			state_region = s:STATE_AMAZONAS
+			is_incorporated = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v30_158_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.158.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_amazonas_livre
+			days = normal_modifier_time
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_AMAZONAS }
+			add_loyalists_in_state = { value = 0.12 strata = lower }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 159. A III Conferencia Pan-Americana no Palacio Monroe (1906)
+brz_hist.159 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.159.t
+	desc = brz_hist.159.d
+	flavor = brz_hist.159.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_palacio_monroe_haia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1906.6.1
+		NOT = { has_variable = brz_v30_159_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v30_159_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.159.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_palacio_monroe_panamericano
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 15 }
+		}
+		if = {
+			limit = { exists = c:ARG }
+			change_relations = { country = c:ARG value = 15 }
+		}
+		je:je_brz_diplomacia_fronteiras ?= {
+			add_progress = { value = 12 name = brz_diplomacia_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 160. De Nisia Floresta as Cientistas do Seculo XX: A Alianca pelo Talento Feminino (1925)
+brz_hist.160 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_hist.160.t
+	desc = brz_hist.160.d
+	flavor = brz_hist.160.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_bertha_lutz"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1925.1.1
+		has_technology_researched = feminism
+		NOT = { has_variable = brz_v30_160_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v30_160_fired value = yes }
+	}
+
+	option = {
+		name = brz_hist.160.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_alianca_mulheres_ciencia
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 12 name = brz_brasilidade_progress_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hist.160.b
+		add_modifier = {
+			name = brz_mod_alianca_mulheres_ciencia
+			days = very_long_modifier_time
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 12 name = brz_ensino_superior_progress_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}

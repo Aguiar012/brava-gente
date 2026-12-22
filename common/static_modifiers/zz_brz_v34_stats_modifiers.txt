@@ -1,0 +1,7 @@
+﻿# V34: Modificador historico inicial de 1836 (Tratado de 1827)
+
+brz_v34_tratado_1827_inglaterra = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tariff_import_add = -0.10
+	country_leverage_resistance_mult = -0.10
+}

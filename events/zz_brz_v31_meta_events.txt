@@ -1,0 +1,1327 @@
+﻿namespace = brz_v31_meta
+
+# ==============================================================================
+# 1. Prospeccao do Sao Francisco & Pirita de Ouro Preto (Paredao do Enxofre — Via Interna)
+# ==============================================================================
+brz_v31_meta.1 = {
+	type = country_event
+	placement = scope:mg_state_scope
+
+	title = brz_v31_meta.1.t
+	desc = brz_v31_meta.1.d
+	flavor = brz_v31_meta.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_salitre_mineracao"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_MINAS_GERAIS
+					state_region = s:STATE_SANTA_CATARINA
+					state_region = s:STATE_BAHIA
+				}
+			}
+			save_scope_as = mg_state_scope
+		}
+	}
+
+	option = {
+		name = brz_v31_meta.1.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_MINAS_GERAIS
+					state_region = s:STATE_BAHIA
+					state_region = s:STATE_SANTA_CATARINA
+				}
+			}
+			add_modifier = {
+				name = brz_mod_v31_pirita_nacional_state
+			}
+		}
+		if = {
+			limit = {
+				any_scope_state = {
+					state_region = s:STATE_MINAS_GERAIS
+					NOT = { has_building = building_sulfur_mine }
+				}
+			}
+			random_scope_state = {
+				limit = { state_region = s:STATE_MINAS_GERAIS }
+				create_building = {
+					building = "building_sulfur_mine"
+					level = 1
+					reserves = 1
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_scope_state = {
+					state_region = s:STATE_SANTA_CATARINA
+					NOT = { has_building = building_sulfur_mine }
+				}
+			}
+			random_scope_state = {
+				limit = { state_region = s:STATE_SANTA_CATARINA }
+				create_building = {
+					building = "building_sulfur_mine"
+					level = 1
+					reserves = 1
+				}
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 8 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = brz_v31_meta.1.b
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_MINAS_GERAIS
+					state_region = s:STATE_BAHIA
+					state_region = s:STATE_SANTA_CATARINA
+				}
+			}
+			add_modifier = {
+				name = brz_mod_v31_pirita_nacional_state
+				days = very_long_modifier_time
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 5 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# ==============================================================================
+# 2. Acordo do Salitre & Guano Andino (Paredao do Enxofre — Via Diplomatica Pacifista)
+# ==============================================================================
+brz_v31_meta.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_meta.2.t
+	desc = brz_v31_meta.2.d
+	flavor = brz_v31_meta.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_pacifico_panama"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	immediate = {
+		random_country = {
+			limit = {
+				OR = {
+					c:PEU ?= this
+					c:NPU ?= this
+					c:SPU ?= this
+					c:BOL ?= this
+					c:CHL ?= this
+				}
+				NOT = { has_war_with = root }
+				OR = {
+					relations:root >= relations_threshold:cordial
+					is_subject_of = root
+					is_in_same_power_bloc = root
+				}
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_LIMA
+						state_region = s:STATE_AREQUIPA
+						state_region = s:STATE_TARAPACA
+						state_region = s:STATE_ANTOFAGASTA
+						state_region = s:STATE_LA_PAZ
+						state_region = s:STATE_POTOSI
+					}
+				}
+			}
+			save_scope_as = andean_country
+		}
+	}
+
+	option = {
+		name = brz_v31_meta.2.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_very_small
+		}
+		add_modifier = {
+			name = brz_mod_v31_salitre_andino
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = scope:andean_country }
+			change_relations = { country = scope:andean_country value = 15 }
+			if = {
+				limit = {
+					is_junior_in_customs_union = no
+					scope:andean_country = {
+						is_junior_in_customs_union = no
+						OR = {
+							any_scope_state = { has_port_state = yes }
+							market = { is_adjacent_to_market = root.market }
+						}
+					}
+					is_market_reachable_for_trade = scope:andean_country.market
+					NOT = {
+						any_scope_treaty = {
+							binds = scope:andean_country
+							any_scope_article = {
+								has_type = goods_transfer
+								input_goods = g:sulfur
+							}
+						}
+					}
+				}
+				create_treaty = {
+					name = treaty_name_brz_salitre_andino
+					first_country = scope:andean_country
+					second_country = root
+					is_draft = no
+					binding_period = { years = 10 }
+					articles_to_create = {
+						{
+							article = goods_transfer
+							source_country = scope:andean_country
+							target_country = root
+							inputs = {
+								{ goods = g:sulfur }
+								{ quantity = 15 }
+							}
+						}
+						{
+							article = trade_privilege
+							source_country = root
+							target_country = scope:andean_country
+						}
+					}
+				}
+			}
+		}
+		ai_chance = { base = 85 }
+	}
+
+	option = {
+		name = brz_v31_meta.2.b
+		add_modifier = {
+			name = brz_mod_v31_salitre_andino
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = scope:andean_country }
+			change_relations = { country = scope:andean_country value = 25 }
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# ==============================================================================
+# 3. A Era do Fertilizante & Polvora Nacional (Follow-up Quimico)
+# ==============================================================================
+brz_v31_meta.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_meta.3.t
+	desc = brz_v31_meta.3.d
+	flavor = brz_v31_meta.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_salitre_mineracao"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v31_quimica_followup_fired }
+		OR = {
+			has_variable = brz_v31_enxofre_interno_done
+			has_variable = brz_v31_salitre_andino_taken
+		}
+		OR = {
+			has_technology_researched = nitrogen_fixation
+			has_technology_researched = dynamite
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_quimica_followup_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_meta.3.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_agroquimica_nacional
+			days = very_long_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 8 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v31_meta.3.b
+		add_modifier = {
+			name = brz_mod_v31_polvora_nacional
+			days = very_long_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 8 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ==============================================================================
+# 4. Garantia Imperial de Juros Ferroviarios (Decreto de 1852)
+# ==============================================================================
+brz_v31_meta.4 = {
+	type = country_event
+	placement = scope:mg_state_scope
+
+	title = brz_v31_meta.4.t
+	desc = brz_v31_meta.4.d
+	flavor = brz_v31_meta.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_ferrovias_engenharia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/trains"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_MINAS_GERAIS
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_RIO_DE_JANEIRO
+				}
+			}
+			save_scope_as = mg_state_scope
+		}
+	}
+
+	option = {
+		name = brz_v31_meta.4.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = 3650
+			multiplier = money_amount_multiplier_small
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_MINAS_GERAIS
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_RIO_DE_JANEIRO
+				}
+			}
+			add_modifier = {
+				name = brz_mod_v31_garantia_ferroviaria_state
+				days = 3650
+			}
+		}
+		if = {
+			limit = {
+				any_scope_state = {
+					state_region = s:STATE_MINAS_GERAIS
+					NOT = { has_building = building_railway }
+				}
+			}
+			random_scope_state = {
+				limit = { state_region = s:STATE_MINAS_GERAIS }
+				create_building = {
+					building = "building_railway"
+					level = 1
+					reserves = 1
+				}
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = brz_v31_meta.4.b
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_very_small
+		}
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_MINAS_GERAIS
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_RIO_DE_JANEIRO
+				}
+			}
+			add_modifier = {
+				name = brz_mod_v31_garantia_ferroviaria_state
+				days = 3650
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 6 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# ==============================================================================
+# 5. Fundo de Reconstrucao das Provincias Pacificadas (1836-1845)
+# ==============================================================================
+brz_v31_meta.5 = {
+	type = country_event
+	placement = scope:para_state_scope
+
+	title = brz_v31_meta.5.t
+	desc = brz_v31_meta.5.d
+	flavor = brz_v31_meta.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_pampas_farroupilha"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_PARA }
+			save_scope_as = para_state_scope
+		}
+	}
+
+	option = {
+		name = brz_v31_meta.5.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PARA
+					state_region = s:STATE_AMAZONAS
+					state_region = s:STATE_RIO_GRANDE_DO_SUL
+				}
+			}
+			state_region = { add_devastation = -75 }
+			add_loyalists_in_state = { value = 0.15 }
+			add_modifier = {
+				name = brz_mod_v31_reconstrucao_provincias
+				days = long_modifier_time
+			}
+		}
+		ai_chance = { base = 85 }
+	}
+
+	option = {
+		name = brz_v31_meta.5.b
+		add_modifier = {
+			name = brz_mod_v31_mao_de_ferro_fiscal
+			days = normal_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PARA
+					state_region = s:STATE_RIO_GRANDE_DO_SUL
+				}
+			}
+			state_region = { add_devastation = -20 }
+			add_radicals_in_state = { value = 0.08 }
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# ==============================================================================
+# 6. Frentes Civis de Integracao Amazonica (Incorporacao Acelerada & Pacifista)
+# ==============================================================================
+brz_v31_meta.6 = {
+	type = country_event
+	placement = scope:am_state_scope
+
+	title = brz_v31_meta.6.t
+	desc = brz_v31_meta.6.d
+	flavor = brz_v31_meta.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_comissao_rondon"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/middleeast/jungle_expedition"
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_AMAZONAS
+					state_region = s:STATE_PARA
+					state_region = s:STATE_ACRE
+					state_region = s:STATE_MATO_GROSSO
+					state_region = s:STATE_GOIAS
+				}
+			}
+			save_scope_as = am_state_scope
+		}
+	}
+
+	option = {
+		name = brz_v31_meta.6.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_very_small
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_AMAZONAS
+					state_region = s:STATE_PARA
+					state_region = s:STATE_ACRE
+					state_region = s:STATE_MATO_GROSSO
+					state_region = s:STATE_GOIAS
+				}
+			}
+			add_modifier = {
+				name = brz_mod_v31_frentes_civis_amazonia
+				days = very_long_modifier_time
+			}
+		}
+		cu:brazilian ?= {
+			add_fervor = 12
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 10 name = brz_integracao_progress_bar }
+		}
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = brz_v31_meta.6.b
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_AMAZONAS
+					state_region = s:STATE_PARA
+					state_region = s:STATE_ACRE
+					state_region = s:STATE_MATO_GROSSO
+					state_region = s:STATE_GOIAS
+				}
+			}
+			add_modifier = {
+				name = brz_mod_v31_frentes_civis_amazonia
+				days = long_modifier_time
+			}
+			add_modifier = {
+				name = brz_mod_v31_comercio_florestal
+				days = normal_modifier_time
+			}
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 10 name = brz_integracao_progress_bar }
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# ==============================================================================
+# 7. Pacto da Coroa Redentora (Salvaguarda Pre-1870 contra colapso dinastico)
+# ==============================================================================
+brz_v31_meta.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_meta.7.t
+	desc = brz_v31_meta.7.d
+	flavor = brz_v31_meta.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_lei_aurea_paco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		country_has_monarchy_law = yes
+		has_law_or_variant = law_type:law_slavery_banned
+		game_date < 1870.1.1
+		NOT = { has_variable = brz_v31_coroa_redentora_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_coroa_redentora_fired value = yes }
+	}
+
+	option = {
+		name = brz_v31_meta.7.a
+		default_option = yes
+		add_modifier = {
+			name = brz_mod_v31_coroa_redentora_salvaguarda
+			days = very_long_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = brz_mod_v31_ig_coroa_redentora
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_mod_v31_ig_latifundio_amortecido
+				days = normal_modifier_time
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_pedro_brazil }
+			add_pedropoint_effect_2 = yes
+		}
+		ai_chance = { base = 85 }
+	}
+
+	option = {
+		name = brz_v31_meta.7.b
+		add_modifier = {
+			name = brz_mod_v31_coroa_redentora_salvaguarda
+			days = long_modifier_time
+		}
+		capital ?= {
+			add_loyalists_in_state = { value = 0.12 }
+		}
+		if = {
+			limit = { has_journal_entry = je_pedro_brazil }
+			add_pedropoint_effect_2 = yes
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# ==============================================================================
+# 8. Polo Automotivo Nacional — Da FNM ao ABC
+# ==============================================================================
+brz_v31_meta.8 = {
+	type = country_event
+	placement = scope:auto_state_scope
+
+	title = brz_v31_meta.8.t
+	desc = brz_v31_meta.8.d
+	flavor = brz_v31_meta.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_automoveis_fnm"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_technology_researched = combustion_engine
+		NOT = { has_variable = brz_v31_polo_automotivo_fired }
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+				state_region = s:STATE_SAO_PAULO
+			}
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_automotive_industry
+				level >= 1
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_polo_automotivo_fired value = yes }
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_SAO_PAULO
+				}
+				any_scope_building = {
+					is_building_type = building_automotive_industry
+					level >= 1
+				}
+			}
+			save_scope_as = auto_state_scope
+		}
+	}
+
+	option = {
+		name = brz_v31_meta.8.a
+		default_option = yes
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_SAO_PAULO
+				}
+			}
+			add_modifier = {
+				name = brz_mod_v31_polo_automotivo_state
+				days = very_long_modifier_time
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v31_meta.8.b
+		add_modifier = {
+			name = brz_mod_v31_estradas_automotivas
+			days = very_long_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 8 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# ==============================================================================
+# 9. As Pracas do Comercio & Casas Comissarias (1.15 Trade Center Synergy)
+# ==============================================================================
+brz_v31_meta.9 = {
+	type = country_event
+	placement = scope:trade_state_scope
+
+	title = brz_v31_meta.9.t
+	desc = brz_v31_meta.9.d
+	flavor = brz_v31_meta.9.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_financas_comercio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_BAHIA
+				}
+				any_scope_building = {
+					is_building_type = building_trade_center
+					level >= 5
+				}
+			}
+			save_scope_as = trade_state_scope
+		}
+	}
+
+	option = {
+		name = brz_v31_meta.9.a
+		default_option = yes
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_BAHIA
+				}
+			}
+			add_modifier = {
+				name = brz_mod_v31_pracas_comercio
+				days = very_long_modifier_time
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v31_meta.9.b
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_SAO_PAULO
+				}
+			}
+			add_modifier = {
+				name = brz_mod_v31_pracas_comercio
+				days = long_modifier_time
+			}
+		}
+		add_modifier = {
+			name = brz_mod_v31_credito_mercantil
+			days = normal_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 8 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ==============================================================================
+# 10. Missao Gorceix Deterministica — O Ouro e o Ferro de Minas Gerais
+# ==============================================================================
+brz_v31_meta.10 = {
+	type = country_event
+	placement = scope:mg_state_scope
+
+	title = brz_v31_meta.10.t
+	desc = brz_v31_meta.10.d
+	flavor = brz_v31_meta.10.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_salitre_mineracao"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_variable = brz_escola_de_minas_done
+		NOT = { has_variable = brz_v31_gorceix_gold_done }
+		any_scope_state = {
+			state_region = s:STATE_MINAS_GERAIS
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_iron_mine
+				level >= 5
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v31_gorceix_gold_done value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_MINAS_GERAIS }
+			save_scope_as = mg_state_scope
+		}
+	}
+
+	option = {
+		name = brz_v31_meta.10.a
+		default_option = yes
+		scope:mg_state_scope ?= {
+			if = {
+				limit = { has_potential_resource = building_gold_mine }
+				force_resource_discovery = building_gold_field
+			}
+			add_modifier = {
+				name = brz_mod_v31_gorceix_ouro_ferro
+				days = very_long_modifier_time
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 85 }
+	}
+
+	option = {
+		name = brz_v31_meta.10.b
+		scope:mg_state_scope ?= {
+			add_modifier = {
+				name = brz_mod_v31_gorceix_ouro_ferro
+				days = very_long_modifier_time
+			}
+			add_modifier = {
+				name = brz_mod_v31_ferro_quadrilatero
+				days = long_modifier_time
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 8 name = brz_industrializacao_progress_bar }
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# ==============================================================================
+# 11. Hospedaria dos Imigrantes & Tratados de Recrutamento Migratorio
+# ==============================================================================
+brz_v31_meta.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v31_meta.11.t
+	desc = brz_v31_meta.11.d
+	flavor = brz_v31_meta.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_hospedaria_imigrantes"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	option = {
+		name = brz_v31_meta.11.a
+		default_option = yes
+		trigger = { NOT = { has_variable = brz_v31_mig_italy_done } }
+		set_variable = { name = brz_v31_mig_italy_done value = yes }
+		trigger_event = { id = brz_v31_meta.12 popup = yes }
+		ai_chance = { base = 35 }
+	}
+
+	option = {
+		name = brz_v31_meta.11.b
+		trigger = { NOT = { has_variable = brz_v31_mig_germany_done } }
+		set_variable = { name = brz_v31_mig_germany_done value = yes }
+		trigger_event = { id = brz_v31_meta.13 popup = yes }
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = brz_v31_meta.11.c
+		trigger = { NOT = { has_variable = brz_v31_mig_japan_done } }
+		set_variable = { name = brz_v31_mig_japan_done value = yes }
+		trigger_event = { id = brz_v31_meta.14 popup = yes }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = brz_v31_meta.11.e
+		trigger = { NOT = { has_variable = brz_v31_mig_spain_done } }
+		set_variable = { name = brz_v31_mig_spain_done value = yes }
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_very_small
+		}
+		add_modifier = {
+			name = brz_mod_v31_recrutamento_migratorio
+			days = long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_BAHIA
+				}
+			}
+			create_pop = {
+				culture = spanish
+				religion = catholic
+				size = 15000
+			}
+			add_modifier = {
+				name = brz_mod_v31_colonia_migratoria_state
+				days = long_modifier_time
+			}
+		}
+		if = {
+			limit = {
+				exists = c:SPA
+				cu:spanish = {
+					culture_can_have_mass_migration_to_country = root
+				}
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_SAO_PAULO
+						state_region = s:STATE_RIO_DE_JANEIRO
+					}
+					state_is_eligible_as_mass_migration_target = yes
+				}
+			}
+			random_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_SAO_PAULO
+						state_region = s:STATE_RIO_DE_JANEIRO
+					}
+					state_is_eligible_as_mass_migration_target = yes
+				}
+				create_mass_migration = {
+					origin = c:SPA
+					culture = cu:spanish
+				}
+			}
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# ==============================================================================
+# 12. Imigracao Italiana — Colonias do Cafe e da Serra
+# ==============================================================================
+brz_v31_meta.12 = {
+	type = country_event
+	placement = scope:mig_target_state
+
+	title = brz_v31_meta.12.t
+	desc = brz_v31_meta.12.d
+	flavor = brz_v31_meta.12.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_imigracao_colonias"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	immediate = {
+		random_country = {
+			limit = {
+				OR = {
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this
+					c:PAP ?= this
+				}
+			}
+			save_scope_as = mig_origin_country
+		}
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_RIO_GRANDE_DO_SUL
+					state_region = s:STATE_MINAS_GERAIS
+				}
+			}
+			save_scope_as = mig_target_state
+		}
+	}
+
+	option = {
+		name = brz_v31_meta.12.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_very_small
+		}
+		add_modifier = {
+			name = brz_mod_v31_recrutamento_migratorio
+			days = long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_RIO_GRANDE_DO_SUL
+					state_region = s:STATE_SANTA_CATARINA
+				}
+			}
+			create_pop = {
+				culture = north_italian
+				religion = catholic
+				size = 20000
+			}
+			add_modifier = {
+				name = brz_mod_v31_colonia_migratoria_state
+				days = long_modifier_time
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:mig_origin_country
+				cu:north_italian = { culture_can_have_mass_migration_to_country = root }
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_SAO_PAULO
+						state_region = s:STATE_RIO_GRANDE_DO_SUL
+					}
+					state_is_eligible_as_mass_migration_target = yes
+				}
+			}
+			random_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_SAO_PAULO
+						state_region = s:STATE_RIO_GRANDE_DO_SUL
+					}
+					state_is_eligible_as_mass_migration_target = yes
+				}
+				create_mass_migration = {
+					origin = scope:mig_origin_country
+					culture = cu:north_italian
+				}
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# 13. Imigracao Alema — Colonias Meridionais e Serranas
+# ==============================================================================
+brz_v31_meta.13 = {
+	type = country_event
+	placement = scope:mig_target_state
+
+	title = brz_v31_meta.13.t
+	desc = brz_v31_meta.13.d
+	flavor = brz_v31_meta.13.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_colonias_sul"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	immediate = {
+		random_country = {
+			limit = {
+				OR = {
+					c:GER ?= this
+					c:PRU ?= this
+					c:NGF ?= this
+				}
+			}
+			save_scope_as = mig_origin_country
+		}
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SANTA_CATARINA
+					state_region = s:STATE_RIO_GRANDE_DO_SUL
+					state_region = s:STATE_PARANA
+				}
+			}
+			save_scope_as = mig_target_state
+		}
+	}
+
+	option = {
+		name = brz_v31_meta.13.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_very_small
+		}
+		add_modifier = {
+			name = brz_mod_v31_recrutamento_migratorio
+			days = long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SANTA_CATARINA
+					state_region = s:STATE_RIO_GRANDE_DO_SUL
+					state_region = s:STATE_PARANA
+				}
+			}
+			create_pop = {
+				culture = south_german
+				religion = protestant
+				size = 18000
+			}
+			add_modifier = {
+				name = brz_mod_v31_colonia_migratoria_state
+				days = long_modifier_time
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:mig_origin_country
+				cu:south_german = { culture_can_have_mass_migration_to_country = root }
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_SANTA_CATARINA
+						state_region = s:STATE_RIO_GRANDE_DO_SUL
+					}
+					state_is_eligible_as_mass_migration_target = yes
+				}
+			}
+			random_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_SANTA_CATARINA
+						state_region = s:STATE_RIO_GRANDE_DO_SUL
+					}
+					state_is_eligible_as_mass_migration_target = yes
+				}
+				create_mass_migration = {
+					origin = scope:mig_origin_country
+					culture = cu:south_german
+				}
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# 14. O Tratado da Imigracao Japonesa — Kasato Maru
+# ==============================================================================
+brz_v31_meta.14 = {
+	type = country_event
+	placement = scope:mig_target_state
+
+	title = brz_v31_meta.14.t
+	desc = brz_v31_meta.14.d
+	flavor = brz_v31_meta.14.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_kasato_maru"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	immediate = {
+		c:JAP ?= {
+			save_scope_as = mig_origin_country
+		}
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_PARANA
+				}
+			}
+			save_scope_as = mig_target_state
+		}
+	}
+
+	option = {
+		name = brz_v31_meta.14.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_very_small
+		}
+		add_modifier = {
+			name = brz_mod_v31_recrutamento_migratorio
+			days = long_modifier_time
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_PARANA
+				}
+			}
+			create_pop = {
+				culture = japanese
+				religion = mahayana
+				size = 25000
+			}
+			add_modifier = {
+				name = brz_mod_v31_colonia_migratoria_state
+				days = long_modifier_time
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:mig_origin_country
+				cu:japanese = { culture_can_have_mass_migration_to_country = root }
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_SAO_PAULO
+						state_region = s:STATE_PARANA
+					}
+					state_is_eligible_as_mass_migration_target = yes
+				}
+			}
+			random_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_SAO_PAULO
+						state_region = s:STATE_PARANA
+					}
+					state_is_eligible_as_mass_migration_target = yes
+				}
+				create_mass_migration = {
+					origin = scope:mig_origin_country
+					culture = cu:japanese
+				}
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}

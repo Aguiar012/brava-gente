@@ -1,0 +1,26 @@
+﻿brz_map_color_imperio_cruzeiro = {
+	color = "brz_imperial_gold"
+	possible = {
+		exists = c:BRZ
+		c:BRZ ?= THIS
+		has_variable = brz_larp_path_cruzeiro
+	}
+}
+
+brz_map_color_colosso_sul = {
+	color = "brz_colosso_azure"
+	possible = {
+		exists = c:BRZ
+		c:BRZ ?= THIS
+		has_variable = brz_larp_path_colosso
+	}
+}
+
+brz_map_color_estado_supremo = {
+	color = "brz_steel_cobalt"
+	possible = {
+		exists = c:BRZ
+		c:BRZ ?= THIS
+		has_variable = brz_larp_path_supremo
+	}
+}

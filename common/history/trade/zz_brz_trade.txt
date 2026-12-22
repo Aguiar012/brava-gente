@@ -1,0 +1,31 @@
+﻿# V34: Fluxos comerciais historicos iniciais do Imperio do Brasil (1836)
+TRADE = {
+	s:STATE_RIO_DE_JANEIRO = {
+		region_state:BRZ = {
+			sg:coffee = {
+				add_exports = 5
+			}
+		}
+	}
+	s:STATE_SAO_PAULO = {
+		region_state:BRZ = {
+			sg:coffee = {
+				add_exports = 15
+			}
+		}
+	}
+	s:STATE_BAHIA = {
+		region_state:BRZ = {
+			sg:sugar = {
+				add_exports = 10
+			}
+		}
+	}
+	s:STATE_PERNAMBUCO = {
+		region_state:BRZ = {
+			sg:sugar = {
+				add_exports = 10
+			}
+		}
+	}
+}

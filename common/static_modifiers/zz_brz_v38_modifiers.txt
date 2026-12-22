@@ -1,0 +1,125 @@
+﻿# V38: Modificadores Reativos, Ecos do Atlantico & Cidades Vivas
+
+brz_v38_mod_asilo_braganca = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 5
+	country_prestige_add = 5
+	country_weekly_innovation_add = 5
+}
+
+brz_v38_mod_uniao_economica_lusofona = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.10
+	state_trade_capacity_mult = 0.10
+	country_influence_mult = 0.10
+}
+
+brz_v38_mod_esquadra_atlantico_sul = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_prestige_from_navy_power_projection_mult = 0.15
+	building_port_throughput_add = 0.10
+	country_prestige_add = 8
+}
+
+brz_v38_mod_acordo_lingua_portuguesa = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_tech_spread_mult = 0.10
+	state_education_access_add = 0.05
+	country_prestige_add = 5
+}
+
+brz_v38_mod_republica_lusobrasileira = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.15
+	country_influence_mult = 0.15
+	country_prestige_add = 10
+}
+
+brz_v38_mod_abolicionismo_pioneiro = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_migration_pull_mult = 0.15
+	country_prestige_add = 8
+	country_influence_mult = 0.10
+}
+
+brz_v38_mod_ordem_senhorial_tardia = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_authority_add = 100
+	building_group_bg_plantations_throughput_add = 0.10
+}
+
+brz_v38_mod_mil_reis_ouro = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_minting_mult = 0.15
+	state_trade_advantage_mult = 0.15
+	country_prestige_add = 12
+}
+
+brz_v38_mod_entente_industrial = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_tech_spread_mult = 0.15
+	building_group_bg_manufacturing_throughput_add = 0.05
+}
+
+brz_v38_mod_terra_santa_cruz = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_add = 100
+	state_conversion_mult = 0.25
+	state_education_access_add = 0.05
+	country_prestige_add = 8
+}
+
+brz_v38_mod_internacional_tropicos = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_weekly_innovation_add = 8
+	building_group_bg_manufacturing_throughput_add = 0.08
+	country_prestige_add = 10
+}
+
+brz_v38_mod_cisplatina_porto_livre = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.25
+	state_migration_pull_mult = 0.15
+	state_infrastructure_mult = 0.10
+}
+
+brz_v38_mod_ponte_agudas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.20
+	state_trade_advantage_mult = 0.10
+	state_migration_pull_mult = 0.15
+}
+
+brz_v38_mod_botanica_caiena = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_plantations_throughput_add = 0.15
+	state_infrastructure_add = 10
+}
+
+brz_v38_mod_atenas_tropicos = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_max_add = 15
+	country_tech_spread_mult = 0.15
+	country_prestige_add = 10
+}
+
+brz_v38_mod_coroa_sufragio = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+	country_loyalists_from_legitimacy_mult = 0.15
+	country_prestige_add = 8
+}
+
+brz_v38_mod_cidades_planejadas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_urbanization_per_level_mult = 0.10
+	state_migration_pull_mult = 0.10
+	state_infrastructure_add = 10
+}
+
+brz_v38_mod_reconstrucao_paraguai = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.15
+	state_migration_pull_mult = 0.10
+	state_assimilation_mult = 0.15
+}

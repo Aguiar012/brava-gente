@@ -1,0 +1,602 @@
+﻿# Metodos de Producao dos monumentos e catedras brasileiras (equilibrados ao padrao vanilla)
+
+pm_usp_campus_paulista = {
+	texture = "gfx/interface/icons/production_method_icons/philosophy_dept.dds"
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_weekly_innovation_add = 8
+			country_weekly_innovation_max_add = 3
+			country_tech_spread_mult = 0.05
+			country_prestige_add = 6
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pop_qualifications_mult = 0.15
+			state_education_access_add = 0.10
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_paper_add = 20
+		}
+
+		level_scaled = {
+			building_employment_clerks_add = 300
+			building_employment_academics_add = 200
+			building_employment_laborers_add = 200
+		}
+	}
+}
+
+pm_usp_cidade_universitaria = {
+	texture = "gfx/interface/icons/production_method_icons/analytical_philosophy_department.dds"
+
+	unlocking_technologies = {
+		philosophical_pragmatism
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_weekly_innovation_add = 15
+			country_weekly_innovation_max_add = 5
+			country_tech_spread_mult = 0.10
+			country_prestige_add = 12
+			interest_group_ig_intelligentsia_pol_str_mult = 0.10
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pop_qualifications_mult = 0.20
+			state_education_access_add = 0.15
+			building_university_throughput_add = 0.15
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_paper_add = 35
+		}
+
+		level_scaled = {
+			building_employment_clerks_add = 400
+			building_employment_academics_add = 350
+			building_employment_engineers_add = 100
+			building_employment_laborers_add = 250
+		}
+	}
+}
+
+pm_teatro_amazonas_belle_epoque = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_prestige_add = 10
+			country_influence_mult = 0.05
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_migration_pull_mult = 0.20
+			building_art_academy_throughput_add = 0.15
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_paper_add = 10
+			goods_output_fine_art_add = 5
+		}
+
+		level_scaled = {
+			building_employment_academics_add = 250
+			building_employment_clerks_add = 150
+		}
+	}
+}
+
+pm_teatro_amazonas_festival_internacional = {
+	texture = "gfx/interface/icons/production_method_icons/electric_streetlights.dds"
+
+	unlocking_technologies = {
+		film
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_prestige_add = 18
+			country_influence_mult = 0.10
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_migration_pull_mult = 0.30
+			building_art_academy_throughput_add = 0.25
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_paper_add = 15
+			goods_input_electricity_add = 10
+			goods_output_fine_art_add = 10
+		}
+
+		level_scaled = {
+			building_employment_academics_add = 350
+			building_employment_clerks_add = 200
+			building_employment_engineers_add = 50
+		}
+	}
+}
+
+# Linhas cientificas e pedagogicas exclusivas do Brasil (USP & Universidades)
+pm_brz_ensino_classico_padrao = {
+	texture = "gfx/interface/icons/production_method_icons/scholastic_education.dds"
+	is_default = yes
+}
+
+pm_brz_pedagogia_antipoff = {
+	texture = "gfx/interface/icons/production_method_icons/field_hospitals.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_laws = {
+		law_brz_cotas_educacionais
+		law_brz_ensino_tecnico_industrial
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_weekly_innovation_add = 1.5
+			country_tech_spread_mult = 0.02
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_education_access_add = 0.05
+			state_literacy_growth_add = 0.00005
+			state_pop_qualifications_mult = 0.08
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_paper_add = 5
+		}
+
+		level_scaled = {
+			building_employment_academics_add = 50
+			building_employment_clerks_add = 100
+		}
+	}
+}
+
+# Metodos de Producao da CSN Volta Redonda e Usina de Itaipu
+pm_csn_alto_forno = {
+	texture = "gfx/interface/icons/production_method_icons/bessemer_process.dds"
+
+	country_modifiers = {
+		workforce_scaled = {
+			building_steel_mill_throughput_add = 0.05
+			country_prestige_add = 8
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			building_group_bg_manufacturing_throughput_add = 0.05
+			state_infrastructure_add = 10
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_iron_add = 30
+			goods_input_coal_add = 20
+			goods_output_steel_add = 45
+		}
+
+		level_scaled = {
+			building_employment_engineers_add = 300
+			building_employment_machinists_add = 800
+			building_employment_laborers_add = 900
+		}
+	}
+}
+
+pm_csn_complexo_integrado = {
+	texture = "gfx/interface/icons/production_method_icons/electric_arc_process.dds"
+
+	unlocking_technologies = {
+		open_hearth_process
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			building_steel_mill_throughput_add = 0.10
+			country_prestige_add = 14
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			building_group_bg_manufacturing_throughput_add = 0.10
+			state_infrastructure_add = 20
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_iron_add = 45
+			goods_input_coal_add = 25
+			goods_output_steel_add = 75
+		}
+
+		level_scaled = {
+			building_employment_engineers_add = 500
+			building_employment_machinists_add = 1000
+			building_employment_laborers_add = 700
+		}
+	}
+}
+
+pm_itaipu_turbinas_iniciais = {
+	texture = "gfx/interface/icons/production_method_icons/hydroelectric_plant.dds"
+
+	country_modifiers = {
+		workforce_scaled = {
+			building_power_plant_throughput_add = 0.10
+			country_prestige_add = 10
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			building_group_bg_manufacturing_throughput_add = 0.05
+			state_infrastructure_add = 15
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_output_electricity_add = 60
+		}
+
+		level_scaled = {
+			building_employment_engineers_add = 400
+			building_employment_machinists_add = 600
+			building_employment_laborers_add = 400
+		}
+	}
+}
+
+pm_itaipu_mega_hidreletrica = {
+	texture = "gfx/interface/icons/production_method_icons/power_plant.dds"
+
+	unlocking_technologies = {
+		electric_arc_process
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			building_power_plant_throughput_add = 0.15
+			country_prestige_add = 16
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			building_group_bg_manufacturing_throughput_add = 0.10
+			state_infrastructure_add = 25
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_output_electricity_add = 120
+		}
+
+		level_scaled = {
+			building_employment_engineers_add = 600
+			building_employment_machinists_add = 800
+			building_employment_laborers_add = 300
+		}
+	}
+}
+
+# V18: Metodos de Producao do Castelo Mourisco de Manguinhos (Fiocruz) & Estacao da Luz
+pm_manguinhos_soroterapia = {
+	texture = "gfx/interface/icons/production_method_icons/field_hospitals.dds"
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_weekly_innovation_add = 6
+			country_prestige_add = 8
+			state_mortality_mult = -0.02
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_mortality_mult = -0.08
+			state_pollution_reduction_health_mult = -0.15
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_paper_add = 15
+			goods_input_glass_add = 10
+		}
+
+		level_scaled = {
+			building_employment_academics_add = 250
+			building_employment_clerks_add = 200
+			building_employment_laborers_add = 150
+		}
+	}
+}
+
+pm_manguinhos_instituto_internacional = {
+	texture = "gfx/interface/icons/production_method_icons/analytical_philosophy_department.dds"
+
+	unlocking_technologies = {
+		pasteurization
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_weekly_innovation_add = 12
+			country_tech_spread_mult = 0.08
+			country_prestige_add = 14
+			state_mortality_mult = -0.04
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_mortality_mult = -0.12
+			state_pollution_reduction_health_mult = -0.25
+			building_chemical_plant_throughput_add = 0.10
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_paper_add = 25
+			goods_input_glass_add = 15
+		}
+
+		level_scaled = {
+			building_employment_academics_add = 400
+			building_employment_engineers_add = 100
+			building_employment_clerks_add = 250
+			building_employment_laborers_add = 150
+		}
+	}
+}
+
+pm_estacao_luz_cafe = {
+	texture = "gfx/interface/icons/production_method_icons/trains_steam.dds"
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_prestige_add = 6
+			building_railway_throughput_add = 0.05
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_infrastructure_add = 25
+			state_trade_capacity_mult = 0.15
+			building_railway_throughput_add = 0.15
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_coal_add = 10
+			goods_input_engines_add = 5
+			goods_output_transportation_add = 15
+		}
+
+		level_scaled = {
+			building_employment_engineers_add = 200
+			building_employment_machinists_add = 400
+			building_employment_clerks_add = 300
+			building_employment_laborers_add = 400
+		}
+	}
+}
+
+pm_estacao_luz_metropole = {
+	texture = "gfx/interface/icons/production_method_icons/trains_electric.dds"
+
+	unlocking_technologies = {
+		electric_railway
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_prestige_add = 12
+			building_railway_throughput_add = 0.10
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_infrastructure_add = 40
+			state_trade_capacity_mult = 0.25
+			state_migration_pull_mult = 0.15
+			building_railway_throughput_add = 0.20
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_electricity_add = 15
+			goods_input_engines_add = 8
+			goods_output_transportation_add = 30
+		}
+
+		level_scaled = {
+			building_employment_engineers_add = 350
+			building_employment_machinists_add = 500
+			building_employment_clerks_add = 400
+			building_employment_laborers_add = 350
+		}
+	}
+}
+
+# V21: Elevador Lacerda (Bahia) & Palacio do Planalto — Missao Cruls (Goias)
+pm_lacerda_vapor = {
+	texture = "gfx/interface/icons/production_method_icons/trains_steam.dds"
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_prestige_add = 6
+			state_trade_advantage_mult = 0.05
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_infrastructure_add = 20
+			building_port_throughput_add = 0.20
+			state_trade_capacity_mult = 0.20
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_coal_add = 8
+			goods_input_engines_add = 4
+			goods_output_services_add = 20
+		}
+
+		level_scaled = {
+			building_employment_engineers_add = 150
+			building_employment_machinists_add = 300
+			building_employment_clerks_add = 250
+		}
+	}
+}
+
+pm_lacerda_art_deco = {
+	texture = "gfx/interface/icons/production_method_icons/electric_streetlights.dds"
+
+	unlocking_technologies = {
+		elevator
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_prestige_add = 12
+			state_trade_advantage_mult = 0.08
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_infrastructure_add = 35
+			building_port_throughput_add = 0.25
+			state_trade_capacity_mult = 0.30
+			state_migration_pull_mult = 0.15
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_electricity_add = 10
+			goods_input_steel_add = 5
+			goods_output_services_add = 40
+		}
+
+		level_scaled = {
+			building_employment_engineers_add = 250
+			building_employment_machinists_add = 350
+			building_employment_clerks_add = 350
+		}
+	}
+}
+
+pm_planalto_palacio_governo = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_prestige_add = 10
+			country_bureaucracy_mult = 0.08
+			country_legitimacy_base_add = 6
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_migration_pull_mult = 0.30
+			state_construction_mult = 0.15
+			state_infrastructure_add = 25
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_paper_add = 20
+		}
+
+		level_scaled = {
+			building_employment_bureaucrats_add = 400
+			building_employment_clerks_add = 400
+			building_employment_academics_add = 150
+		}
+	}
+}
+
+pm_planalto_plano_piloto = {
+	texture = "gfx/interface/icons/production_method_icons/electric_streetlights.dds"
+
+	unlocking_technologies = {
+		steel_frame_buildings
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_prestige_add = 16
+			country_bureaucracy_mult = 0.15
+			country_legitimacy_base_add = 10
+			country_weekly_innovation_add = 5
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_migration_pull_mult = 0.50
+			state_construction_mult = 0.20
+			state_infrastructure_add = 45
+			state_pop_qualifications_mult = 0.20
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_paper_add = 30
+			goods_input_electricity_add = 15
+		}
+
+		level_scaled = {
+			building_employment_bureaucrats_add = 600
+			building_employment_clerks_add = 500
+			building_employment_engineers_add = 200
+			building_employment_academics_add = 200
+		}
+	}
+}

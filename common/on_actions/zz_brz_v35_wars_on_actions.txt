@@ -1,0 +1,37 @@
+﻿# On-Actions V35 — Crise Platina & 5 Revoltas Regionais Historicas
+
+on_yearly_pulse_country = {
+	on_actions = {
+		brz_v35_platine_crisis_yearly
+		brz_v35_regional_revolts_yearly
+	}
+}
+
+brz_v35_platine_crisis_yearly = {
+	trigger = {
+		c:BRZ ?= this
+	}
+	events = {
+		brz_v35_war.1
+		brz_v35_war.2
+		brz_v35_war.3
+		brz_v35_war.4
+	}
+}
+
+brz_v35_regional_revolts_yearly = {
+	trigger = {
+		c:BRZ ?= this
+		OR = {
+			has_game_rule = brz_v35_revolts_historic
+			has_game_rule = brz_v35_revolts_armed
+		}
+	}
+	events = {
+		brz_v35_war.5
+		brz_v35_war.6
+		brz_v35_war.7
+		brz_v35_war.8
+		brz_v35_war.9
+	}
+}

@@ -1,0 +1,62 @@
+﻿# On-Actions V34 — Limpeza de Modificadores Abolicionistas & Fervor Organico Brasileiro
+
+on_law_activated = {
+	on_actions = {
+		brz_v34_on_slavery_law_changed
+	}
+}
+
+on_yearly_pulse_country = {
+	on_actions = {
+		brz_v34_fervor_organico_yearly
+	}
+}
+
+# Root = Law, owner = Country
+brz_v34_on_slavery_law_changed = {
+	trigger = {
+		c:BRZ ?= owner
+		owner = {
+			has_law_or_variant = law_type:law_slavery_banned
+		}
+	}
+	effect = {
+		owner = {
+			if = {
+				limit = { has_modifier = brz_v34_mod_ventre_livre }
+				remove_modifier = brz_v34_mod_ventre_livre
+			}
+			if = {
+				limit = { has_modifier = brz_v34_mod_alforria_gradual }
+				remove_modifier = brz_v34_mod_alforria_gradual
+			}
+			if = {
+				limit = { has_modifier = brz_v34_mod_fundo_emancipacao }
+				remove_modifier = brz_v34_mod_fundo_emancipacao
+			}
+		}
+	}
+}
+
+# Root = Country
+brz_v34_fervor_organico_yearly = {
+	trigger = {
+		c:BRZ ?= this
+		is_at_war = no
+		cu:brazilian.culture_current_fervor < 72
+		institution_investment_level = {
+			institution = institution_schools
+			value >= 2
+		}
+		OR = {
+			has_law_or_variant = law_type:law_slavery_banned
+			has_variable = brz_v34_censo_1872_done
+			has_variable = brz_v34_reconstrucao_amazonia_done
+		}
+	}
+	effect = {
+		cu:brazilian ?= {
+			add_fervor = 2
+		}
+	}
+}

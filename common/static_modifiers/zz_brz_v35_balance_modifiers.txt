@@ -1,0 +1,10 @@
+﻿# V35-V36: Modificador opcional para a Game Rule brz_v35_balance_mode (somente Modo Buffado; Equilibrio Historico nao aplica debuffs artificiais)
+
+brz_v35_mod_colosso_buffado = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_construction_add = 10
+	country_bureaucracy_mult = 0.15
+	country_tech_spread_mult = 0.15
+	country_loan_interest_rate_mult = -0.15
+	country_prestige_mult = 0.03
+}

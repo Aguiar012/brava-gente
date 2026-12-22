@@ -1,0 +1,24 @@
+﻿# V35-V36: Game Rules opcionais de balanceamento e revoltas regionais do Brasil
+
+brz_v35_balance_mode = {
+	default = brz_v35_balance_historic
+
+	brz_v35_balance_historic = {
+	}
+
+	brz_v35_balance_colossus = {
+	}
+}
+
+brz_v35_regional_revolts = {
+	default = brz_v35_revolts_historic
+
+	brz_v35_revolts_historic = {
+	}
+
+	brz_v35_revolts_armed = {
+	}
+
+	brz_v35_revolts_off = {
+	}
+}

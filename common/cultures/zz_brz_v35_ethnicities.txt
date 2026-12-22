@@ -1,0 +1,364 @@
+﻿# V35: Refinamento realista das etnias brasileiras (preservando todos os campos vanilla)
+
+REPLACE:brazilian = {
+	color= hsv{ 0.50 0.53 0.40 }
+	religion = catholic
+	heritage = heritage_latin_american_settler
+	language = language_lusophone
+
+	obsessions = {
+		coffee
+	}
+
+	traditions = { }
+	male_common_first_names = {
+		Afonso Antonio_3 Artur Augusto Aurelio_2
+		Benjamin
+		Carlos Celso Custodio Candido
+		Delfim Deodoro
+		Eduardo Emilio_2 Epitacio Ernesto
+		Federico Fernando Filipe Floriano Francisco_Xavier Francisco_de_Paula Fabio_2
+		Gaspar Gastao Getulio
+		Henrique Hermes Humberto
+		Isaias
+		JesuI_no Joaquim JosE_ JoA_o Juscelino Julio_2
+		Luis_2
+		Manuel Marco_Antonio_2 Miguel Mario_2
+		Nereu Nilo
+		Paulo Pedro Prudente
+		Silviano
+		Tancredo
+		Urbano
+		Venceslau
+		Vital
+	}
+	female_common_first_names = {
+		Adelia Amalia_2
+		Beatriz
+		Carmen Cristina
+		Domitila
+		Emilia
+		Francisca
+		Isabel
+		Josefina
+		Julia
+		Maria Mariana
+		Narcisa
+		Teresa
+		Veridiana
+		Violanta
+	}
+	noble_last_names = {
+		Boaventura
+		de_Beaurepaire-Rohan
+		de_Braganca
+		de_Carvalho
+		de_Lima_e_Silva
+		da_Camara
+		da_Costa
+		da_Fonseca
+		de_Aguiar
+		de_Barros
+		de_Itapevi
+		de_Melo
+		de_Noronha
+		de_Oliveira
+		de_Orleans
+		de_Souza_Neto
+		de_Suruf
+		de_Castro
+		de_Alcantara
+		da_Silva_Prado
+	}
+	common_last_names = {
+		Barreto Bernardes Bittencourt Brandao Bras
+		Cabral_da_Silva Caldwell Constant Costa
+		Dutra
+		Fragoso Frontin
+		Galvao
+		Jordao_2
+		Labatut Lopes
+		Maciel Mallet Marques Marques_de_Sousa Maurity Moreira
+		Osorio_2
+		Peixoto Pena Pessoa Pinto
+		Rondon
+		Saldanha_da_Gama Santos Soares
+		Tavares
+		Vargas
+		Wandenkolk
+	}
+	ethnicities = {
+		45 = south_american
+		35 = caucasian
+		15 = african_diaspora
+		5 = native_american
+	}
+	graphics = brazilian
+}
+
+REPLACE:sulista = {
+	color= hsv{ 0.50 0.40 0.53 }
+	religion = catholic
+	heritage = heritage_latin_american_settler
+	language = language_lusophone
+
+	obsessions = {
+		meat
+	}
+
+	traditions = { }
+
+	male_common_first_names = {
+		ApolinA_rio AparI_cio Artur AntA_o Alceu Antonio_3 AdA_o
+		Claudio_2 Carlos Candido Cipriano
+		Deodoro DulcI_dio
+		Eduardo Evaristo Ernesto ElesbA_o Eusebio
+		FidE_ncio Francisco Firmino
+		GaudE_ncio Gumercindo Gaspar GervA_sio Gabriel GuataC_ara
+		HilA_rio Herculano Henrique Hipolito
+		Irineu Ildegonso Isidoro
+		JosE_ JoA_o Julio_2 JerO_nimo Joaquim
+		Lucas Libero
+		Manuel Matheus Marcos Martiniano
+		Ramiro RogE_rio
+		Serafim Severino Salvador
+		Tomas TelE_maco
+		Uladislau
+		Vicente
+		Weceslau
+	}
+	female_common_first_names = {
+		Amalia_2
+		Guilhermina
+		Honorina HermI_nia
+		Idalina
+		Joaquina
+		LuI_sa LI_sia LI_sia_Ricardina
+		Maria Mariana Maria_Joaquina Maria_Carolina
+		PropI_cia Paulina
+		Rosa Ricardina
+		Teresa
+	}
+	common_last_names = {
+		de_Almeida dos_Anjos_France de_Araujo_Prates
+		Bampi BarE_a BenvegnU_ Bandeira Borna
+		Canabarro do_Carmo_Cheuiche Canellas do_Couto Clarque de_Castilhos de_Carvalho Carneiro
+		Damasceno Dourado
+		da_Fontoura
+		GonC_alves GuimarA_es GonC_alves_de_Faria
+		Jardim
+		Laranjeira Loreto_de_Barcellos
+		de_Matos
+		Ortiz de_Oliveira_GuimarA_es
+		Pimenta Pedrosa Pereira Pereira_Fortes Pimental
+		Ribeiro Rodrigues Rossato da_Rosa Ribeiro
+		Saraiva da_Silveira de_Sa__Brito da_Silva_Coutinho da_Silva_Gomes de_Sousa dos_Santos
+	}
+
+	ethnicities = {
+		65 = caucasian
+		25 = south_american
+		5 = african_diaspora
+		5 = native_american
+	}
+	graphics = brazilian
+}
+
+REPLACE:nordestino = {
+	color= hsv{ 0.43 0.50 0.55 }
+	religion = catholic
+	heritage = heritage_latin_american_settler
+	language = language_lusophone
+
+	obsessions = {
+		wine
+	}
+
+	traditions = { }
+
+	male_common_first_names = {
+		Antero Agostinho Alexandre Antonio_3 AmE_rico Abelardo
+		Bernardo
+		Cleto Caio Caetano Claudio ClO_vis
+		Domingos
+		Ernesto Estevao Epaminondas EmI_dio Euclides
+		Felipe Feliciano Francisco FebrO_nio Fausto
+		Henrique Hermes
+		JoA_o Joaquim JosE_ Justiniano Julio_2 Juvenal
+		Luis_2 LI_vio
+		Manuel Miguel
+		OtA_vio OtacI_lio
+		Pedro Paulo
+		Quintino
+		Roberto Rogaciano Raimundo
+		Sebastiao
+		TristA_o
+		Vitorino
+	}
+	female_common_first_names = {
+		Ana Amalia_2 AdI_lia
+		Edite EmI_lia
+		Francisca
+		Henriqueta
+		Isabel Imelda
+		Maria
+		OtI_lia
+		Raimunda
+		Teresa
+	}
+	common_last_names = {
+		AraU_jo de_AragA_o de_Abreu_Albano
+		Barreto BenI_cio Bezerra Barroso BevilA_qua BulcA_o
+		Carneiro_Monteiro da_Cunha Carmo de_Castro_Paiva Carvalho Carleial de_Castro
+		DI_dimo Dias_de_Castro
+		Furtado
+		HorA_cio
+		Galeno
+		Linhares Leite
+		Maciel de_Morais Macambira Mendes Martins MourA_o MaranhA_o
+		de_Oliveira_Paiva
+		Pinto
+		Sales da_Silva_Prado de_Sampaio Soares
+		Teixeira
+		Vieira_da_Cunha Vieira_de_Melo
+		Ximenes
+	}
+
+	ethnicities = {
+		45 = south_american
+		25 = african_diaspora
+		22 = caucasian
+		8 = native_american
+	}
+	graphics = brazilian
+}
+
+REPLACE:amazonic = {
+	color= hsv{ 0.43 0.50 0.55 }
+	religion = catholic
+	heritage = heritage_latin_american_settler
+	language = language_lusophone
+	traditions = { }
+
+	male_common_first_names = {
+		Antonio_3 AbraA_o AlcebI_ades Alberto Adriano Aldebaro AluI_sio
+		Bernardo Bruno Benedito
+		Candido ClO_vis Carlos
+		DemE_trio
+		Eduardo Ernesto Elias
+		Francisco Francisco_Pedro Frederico Flavio Florentina
+		Guilherme
+		HermI_nio
+		InocE_ncio
+		JoA_o JoA_o_Batista JoA_o_Diogo JosE_ Joaquim Jaime Jorge
+		Manoel Maximiniano
+		OlegA_rio Orlando
+		Pedro Paulo
+		Romualdo
+		Vicente
+	}
+	female_common_first_names = {
+		AntO_nia AnastA_cia
+		CA_ndida
+		Honorina
+		Isabel
+		Josefa
+		Leonarda
+		Matilde Maria
+		Rosa Rita
+		Teodorica
+	}
+	common_last_names = {
+		Antunes Arbage
+		Campos Coelho Costa
+		Bezerra_da_Rocha_Morais
+		Dias
+		GonC_alves GurjA_o
+		Henriques
+		Lopes de_Lima
+		Mermes Malcher MaranhA_o
+		Nogueira Nunes da_Natividade_Goulart
+		Paraense Patroni
+		Silvado de_Sampaio de_Sousa
+		Vinagre
+	}
+
+	ethnicities = {
+		45 = south_american
+		35 = native_american
+		12 = caucasian
+		8 = african_diaspora
+	}
+	graphics = brazilian
+}
+
+REPLACE:paulista = {
+	color= hsv{ 0.66 0.55 0.60 }
+	religion = catholic
+	heritage = heritage_latin_american_settler
+	language = language_lusophone
+	traditions = { }
+
+	male_common_first_names = {
+		Antonio_3 Ademar Agripino Agostinho Amador Augusto Afonso AmE_rico
+		Bento Bernardo Bartolomeu Balthazar
+		Candido Carlos Claudio Clemente
+		Diogo Diogo_AntO_nio Delfino
+		EufrA_sio
+		Fernando Francisco FlamI_nio
+		Geraldo Gabriel
+		Hermes Henrique Hipolito
+		Ildefonso Inacio
+		JosE_ Jaime JoA_o Joaquim JoA_o_ChrisO_stomo Jose_Manuel Jacinto JoA_o_TibiriC_A_
+		Mariano Manuel Marcelino Martim
+		Nicolau
+		OrI_genes
+		Paulo Pedro Paulino
+		Rodrigo Rafael
+		ScipiA_o
+		TristA_o Teodoro Tobias
+		Vicente Vitoriano
+		Xavier
+	}
+	female_common_first_names = {
+		Ana Ana_Maria
+		BA_rbara
+		Catharina Carlota CA_ndida
+		Eufrosina Emilia
+		Felizarda Frederica
+		Gertrudes Gabriella
+		Henriqueta Herculana
+		Joaquina
+		Leonor
+		Maria
+		Narcisca
+		PrudE_ncia
+		Rafaela
+	}
+	common_last_names = {
+		Alves de_Almeida_Leme de_Aguiar Aires Alves_dos_Santos do_Amaral_Gurgel Ayres_de_Aguirra Alvares de_Almeida_Machado de_AssumpC_A_o
+		Brasiliense de_Barros
+		Chaves_de_Alvarenga da_Costa_Carvalho da_Costa_e_Almeida da_Cunha_Barbosa Cantinho
+		Dias Dias_de_Toledo Domingues Dias_Novaes
+		Fontes de_Faria_DO_ria Ferreira da_Fonseca
+		de_Godoy
+		Lessa Lopes_Chaves_Porto Lopes
+		Mendes Martins de_Matos Monteiro Marcondes
+		NE_bias do_Nascimento_Lessa
+		de_Oliveira_Salgado_Bueno
+		Pantera Pereira Pereira_de_Barros de_Paula_Sousa Piratininga Pinto Pinto_de_Lina de_Paula_Eduardo
+		Ramalho Ribas de_RessurreiC_A_o Rodrigues_de_Sousa da_Rocha
+		da_Silva_de_Carvalho da_Silva_CarrA_o da_Silva_Bueno de_Sousa_Aranha
+		Taques_de_Almeida_Alvim
+		ValadA_o
+	}
+
+	ethnicities = {
+		45 = caucasian
+		35 = south_american
+		12 = african_diaspora
+		8 = native_american
+	}
+	graphics = brazilian
+}
+

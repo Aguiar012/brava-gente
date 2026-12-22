@@ -1,0 +1,137 @@
+﻿# Nomes dinamicos de Tratados Diplomaticos do Brasil (V25)
+
+treaty_name_brz_tratado_petropolis = {
+	trigger = {
+		OR = {
+			AND = {
+				first_country = { c:BRZ ?= this }
+				second_country = { c:BOL ?= this }
+			}
+			AND = {
+				first_country = { c:BOL ?= this }
+				second_country = { c:BRZ ?= this }
+			}
+		}
+	}
+	weight = {
+		value = 800
+	}
+}
+
+treaty_name_brz_pacto_abc = {
+	trigger = {
+		OR = {
+			AND = {
+				first_country = { c:BRZ ?= this }
+				second_country = {
+					OR = {
+						c:ARG ?= this
+						c:CHL ?= this
+					}
+				}
+			}
+			AND = {
+				second_country = { c:BRZ ?= this }
+				first_country = {
+					OR = {
+						c:ARG ?= this
+						c:CHL ?= this
+					}
+				}
+			}
+		}
+		any_scope_article_option = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+			}
+		}
+	}
+	weight = {
+		value = 900
+	}
+}
+
+treaty_name_brz_amizade_lusofona = {
+	trigger = {
+		OR = {
+			AND = {
+				first_country = { c:BRZ ?= this }
+				second_country = { c:POR ?= this }
+			}
+			AND = {
+				first_country = { c:POR ?= this }
+				second_country = { c:BRZ ?= this }
+			}
+		}
+	}
+	weight = {
+		value = 850
+	}
+}
+
+treaty_name_brz_convencao_prata = {
+	trigger = {
+		OR = {
+			AND = {
+				first_country = { c:BRZ ?= this }
+				second_country = {
+					OR = {
+						c:URU ?= this
+						c:PRG ?= this
+						c:ARG ?= this
+					}
+				}
+			}
+			AND = {
+				second_country = { c:BRZ ?= this }
+				first_country = {
+					OR = {
+						c:URU ?= this
+						c:PRG ?= this
+						c:ARG ?= this
+					}
+				}
+			}
+		}
+	}
+	weight = {
+		value = 450
+	}
+}
+
+treaty_name_brz_acordo_itamaraty = {
+	trigger = {
+		OR = {
+			first_country = { c:BRZ ?= this }
+			second_country = { c:BRZ ?= this }
+		}
+		any_scope_article_option = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+			}
+		}
+	}
+	weight = {
+		value = 420
+	}
+}
+
+treaty_name_brz_tratado_guanabara = {
+	trigger = {
+		OR = {
+			first_country = { c:BRZ ?= this }
+			second_country = { c:BRZ ?= this }
+		}
+		any_scope_article_option = {
+			OR = {
+				has_type = trade_privilege
+				has_type = foreign_investment_rights
+			}
+		}
+	}
+	weight = {
+		value = 420
+	}
+}

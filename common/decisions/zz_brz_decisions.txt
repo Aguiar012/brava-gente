@@ -1,0 +1,315 @@
+﻿# Decisao tardia da era petrolifera brasileira
+
+brz_petroleo_e_nosso_decision = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_petroleo_e_nosso_taken }
+	}
+
+	possible = {
+		has_technology_researched = pumpjacks
+		bureaucracy >= 200
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_oil_rig
+				level >= 1
+			}
+		}
+	}
+
+	when_taken = {
+		set_variable = {
+			name = brz_petroleo_e_nosso_taken
+			value = yes
+		}
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_modifier_petroleo_e_nosso
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				net_fixed_income > money_amount_multiplier_medium
+				bureaucracy >= 250
+			}
+			add = 20
+		}
+	}
+}
+
+brz_alternar_identidade_decision = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		has_variable = brz_identidade_proclamada
+	}
+
+	possible = {
+		NOT = { has_variable = brz_alternar_identidade_cd }
+	}
+
+	when_taken = {
+		set_variable = {
+			name = brz_alternar_identidade_cd
+			days = 180
+		}
+		trigger_event = { id = brz_hist.21 popup = yes }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+brz_poder_moderador_decision = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		country_has_monarchy_law = yes
+		has_variable = brz_poder_moderador_usado
+	}
+
+	possible = {
+		NOT = { has_variable = brz_poder_moderador_cd }
+	}
+
+	when_taken = {
+		set_variable = {
+			name = brz_poder_moderador_cd
+			days = 365
+		}
+		trigger_event = { id = brz_hist.22 popup = yes }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+# V21: 5 Decisoes Estrategicas Brasileiras (Exposicao 1922, IBGE, IPHAN, Corredor Bioceanico, Memorial Abolicionistas)
+brz_decision_exposicao_centenario = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		game_date >= 1918.1.1
+		NOT = { has_variable = brz_exposicao_1922_taken }
+	}
+
+	possible = {
+		game_date >= 1922.1.1
+		bureaucracy >= 150
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_exposicao_1922_taken value = yes }
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_mod_exposicao_centenario_1922
+			days = very_long_modifier_time
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 15 name = brz_brasilidade_progress_bar }
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_decision_instituto_ibge = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_ibge_taken }
+	}
+
+	possible = {
+		has_technology_researched = central_archives
+		has_technology_researched = dialectics
+		bureaucracy >= 200
+	}
+
+	when_taken = {
+		set_variable = { name = brz_ibge_taken value = yes }
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_mod_instituto_ibge
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_decision_patrimonio_iphan = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		has_variable = brz_abl_done
+		NOT = { has_variable = brz_iphan_taken }
+	}
+
+	possible = {
+		has_technology_researched = realism
+		bureaucracy >= 150
+	}
+
+	when_taken = {
+		set_variable = { name = brz_iphan_taken value = yes }
+		add_modifier = {
+			name = brz_mod_patrimonio_iphan
+		}
+		je:je_brz_brasil_moderno ?= {
+			add_progress = { value = 12 name = brz_brasilidade_progress_bar }
+		}
+	}
+
+	ai_chance = {
+		value = 20
+	}
+}
+
+brz_decision_corredor_bioceanico = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		has_technology_researched = railways
+		NOT = { has_variable = brz_bioceanico_taken }
+	}
+
+	possible = {
+		bureaucracy >= 200
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			has_building = building_railway
+			count >= 6
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_bioceanico_taken value = yes }
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_mod_corredor_bioceanico
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 15 name = brz_integracao_progress_bar }
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_decision_memorial_abolicionistas = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		has_law_or_variant = law_type:law_slavery_banned
+		NOT = { has_variable = brz_memorial_abolicao_taken }
+	}
+
+	possible = {
+		bureaucracy >= 100
+	}
+
+	when_taken = {
+		set_variable = { name = brz_memorial_abolicao_taken value = yes }
+		add_modifier = {
+			name = brz_mod_memorial_abolicionistas
+			days = very_long_modifier_time
+		}
+		capital ?= {
+			add_loyalists_in_state = { value = 0.08 }
+		}
+	}
+
+	ai_chance = {
+		value = 20
+	}
+}
+
+# V23: 2 Decisoes Atlanticas (Comunidade Lusofona & Frota Mercante do Atlantico Sul — total 10)
+brz_decision_comunidade_lusofona = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_comunidade_lusofona_taken }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+		bureaucracy >= 150
+		OR = {
+			country_rank >= rank_value:major_power
+			c:POR ?= {
+				relations:root >= relations_threshold:cordial
+			}
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_comunidade_lusofona_taken value = yes }
+		trigger_event = { id = brz_hist.119 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_decision_marinha_mercante = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_marinha_mercante_taken }
+	}
+
+	possible = {
+		has_technology_researched = gantry_cranes
+		has_technology_researched = ironclad_tech
+		bureaucracy >= 150
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			has_building = building_port
+			count >= 5
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_marinha_mercante_taken value = yes }
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		add_modifier = {
+			name = brz_mod_frota_atlantica
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}

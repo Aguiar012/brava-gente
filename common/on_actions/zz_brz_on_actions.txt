@@ -1,0 +1,102 @@
+﻿# Pulsos anuais de cronicas historicas e literarias do Brasil
+
+on_yearly_pulse_country = {
+	on_actions = {
+		brz_fuvest_chronicles_action
+	}
+}
+
+# Cronicas Historicas, Literatura Brasileira & Clima Vivo
+brz_fuvest_chronicles_action = {
+	trigger = {
+		c:BRZ ?= this
+	}
+	events = {
+		brz_hist.41
+		brz_hist.42
+		brz_hist.43
+		brz_hist.44
+		brz_hist.45
+		brz_hist.46
+		brz_hist.47
+		brz_hist.48
+		brz_hist.49
+		brz_hist.50
+		brz_hist.51
+		brz_hist.52
+		brz_hist.53
+		brz_hist.60
+		brz_hist.61
+		brz_hist.62
+		brz_hist.63
+		brz_hist.64
+		brz_hist.65
+		brz_hist.79
+		brz_hist.80
+		brz_hist.81
+		brz_hist.82
+		brz_hist.83
+		brz_hist.84
+		brz_hist.85
+		brz_hist.86
+		brz_hist.87
+		brz_hist.88
+		brz_hist.89
+		brz_hist.90
+		brz_hist.91
+		brz_hist.92
+		brz_hist.93
+		brz_hist.94
+		brz_hist.95
+		brz_hist.96
+		brz_hist.97
+		brz_hist.98
+		brz_hist.99
+		brz_hist.100
+		brz_hist.101
+		brz_hist.102
+		brz_hist.103
+		brz_hist.104
+		brz_hist.105
+		brz_hist.106
+		brz_hist.107
+		brz_hist.108
+		brz_hist.109
+		brz_hist.110
+		brz_hist.111
+		brz_hist.112
+		brz_hist.113
+		brz_hist.114
+		brz_hist.115
+		brz_hist.116
+		brz_hist.117
+		brz_hist.118
+		brz_hist.120
+		brz_hist.127
+		brz_hist.128
+		brz_hist.129
+		brz_hist.130
+		brz_hist.131
+		brz_hist.132
+		brz_hist.133
+		brz_hist.134
+		brz_hist.135
+		brz_hist.136
+		brz_hist.137
+		brz_hist.138
+		brz_hist.139
+		brz_hist.140
+		brz_hist.141
+		brz_hist.144
+		brz_hist.147
+		brz_hist.150
+		brz_hist.153
+		brz_hist.154
+		brz_hist.155
+		brz_hist.156
+		brz_hist.157
+		brz_hist.158
+		brz_hist.159
+		brz_hist.160
+	}
+}

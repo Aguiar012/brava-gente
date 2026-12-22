@@ -1,0 +1,10 @@
+﻿# Brasil Realista e Aprimorado — Loading Screen Weights (Victoria 3 1.15.1)
+# High weight (~86% frequency) for custom Brazilian Metodo Tela-C loading screens while preserving vanilla & DLC screens.
+release_order_exponent = 0.0
+
+entry = { texture = "gfx/loadingscreens/brz_load_01_cais_do_cafe.dds" weight = 25 }
+entry = { texture = "gfx/loadingscreens/brz_load_02_avenida_central_rio.dds" weight = 25 }
+entry = { texture = "gfx/loadingscreens/brz_load_03_ferrovia_serra_do_mar.dds" weight = 25 }
+entry = { texture = "gfx/loadingscreens/brz_load_04_esquadra_guanabara.dds" weight = 25 }
+entry = { texture = "gfx/loadingscreens/brz_load_05_manaus_borracha.dds" weight = 25 }
+entry = { texture = "gfx/loadingscreens/brz_load_06_sao_paulo_estacao_luz.dds" weight = 25 }

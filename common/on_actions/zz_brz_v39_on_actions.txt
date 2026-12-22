@@ -1,0 +1,24 @@
+﻿# Pulsos anuais V39 — Nobel, Olimpiadas, Copa de 1930 & Reatividade Total
+
+on_yearly_pulse_country = {
+	on_actions = {
+		brz_v39_horizons_yearly_action
+	}
+}
+
+brz_v39_horizons_yearly_action = {
+	trigger = {
+		c:BRZ ?= this
+	}
+	events = {
+		brz_v39.4
+		brz_v39.5
+		brz_v39.6
+		brz_v39.10
+		brz_v39.11
+		brz_v39.12
+		brz_v39.13
+		brz_v39.14
+		brz_v39.15
+	}
+}

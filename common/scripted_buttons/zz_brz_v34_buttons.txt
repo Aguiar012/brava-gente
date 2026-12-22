@@ -1,0 +1,114 @@
+﻿# Botoes de Script V34 — Reformas Imperiais & Modernizacao Brasileira
+
+brz_v34_btn_ventre_livre = {
+	name = "brz_v34_btn_ventre_livre"
+	desc = "brz_v34_btn_ventre_livre_desc"
+
+	visible = {
+		NOT = { has_variable = brz_v34_ventre_livre_done }
+		OR = {
+			has_law_or_variant = law_type:law_slave_trade
+			has_law_or_variant = law_type:law_legacy_slavery
+		}
+	}
+
+	possible = {
+		OR = {
+			game_date >= 1848.1.1
+			has_technology_researched = egalitarianism
+			has_technology_researched = empiricism
+		}
+		bureaucracy >= 50
+	}
+
+	effect = {
+		set_variable = { name = brz_v34_ventre_livre_done value = yes }
+		trigger_event = { id = brz_v34.2 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_v34_btn_fundo_emancipacao = {
+	name = "brz_v34_btn_fundo_emancipacao"
+	desc = "brz_v34_btn_fundo_emancipacao_desc"
+
+	visible = {
+		NOT = { has_variable = brz_v34_fundo_emancipacao_done }
+		OR = {
+			has_law_or_variant = law_type:law_slave_trade
+			has_law_or_variant = law_type:law_legacy_slavery
+		}
+	}
+
+	possible = {
+		OR = {
+			has_variable = brz_v34_ventre_livre_done
+			game_date >= 1855.1.1
+		}
+		bureaucracy >= 75
+	}
+
+	effect = {
+		set_variable = { name = brz_v34_fundo_emancipacao_done value = yes }
+		trigger_event = { id = brz_v34.3 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_v34_btn_censo_imperio = {
+	name = "brz_v34_btn_censo_imperio"
+	desc = "brz_v34_btn_censo_imperio_desc"
+
+	visible = {
+		NOT = { has_variable = brz_v34_censo_1872_done }
+	}
+
+	possible = {
+		OR = {
+			game_date >= 1870.1.1
+			has_technology_researched = central_archives
+		}
+		bureaucracy >= 100
+	}
+
+	effect = {
+		set_variable = { name = brz_v34_censo_1872_done value = yes }
+		trigger_event = { id = brz_v34.8 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_v34_btn_debate_monetario = {
+	name = "brz_v34_btn_debate_monetario"
+	desc = "brz_v34_btn_debate_monetario_desc"
+
+	visible = {
+		NOT = { has_variable = brz_v34_debate_monetario_done }
+	}
+
+	possible = {
+		OR = {
+			has_technology_researched = central_banking
+			game_date >= 1880.1.1
+		}
+		bureaucracy >= 100
+	}
+
+	effect = {
+		set_variable = { name = brz_v34_debate_monetario_done value = yes }
+		trigger_event = { id = brz_v34.10 popup = yes }
+	}
+
+	ai_chance = {
+		value = 20
+	}
+}

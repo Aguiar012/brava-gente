@@ -1,0 +1,73 @@
+﻿l_braz_por:
+ # Entrada de Diário V35
+ je_brz_v35_futebol_brasileiro: "O País do Futebol"
+ je_brz_v35_futebol_brasileiro_reason: "Trazido aos campos paulistanos e cariocas na virada do século, o futebol rapidamente transbordou dos clubes aristocráticos para as várzeas operárias, as praias e os subúrbios. À medida que estádios se erguem e a seleção nacional conquista o continente em 1919, o esporte transforma-se num poderoso elo de identidade e fervor cívico em [ROOT.GetCountry.GetName]."
+ je_brz_v35_futebol_complete_tt: "Consagrar a campanha brasileira no Campeonato Sul-Americano de 1919"
+
+ # Decisões V35
+ brz_v35_pacto_dinastico_portugal: "Pacto Dinástico Luso-Brasileiro"
+ brz_v35_pacto_dinastico_portugal_desc: "Com as coroas irmãs do Brasil e de Portugal em harmonia diplomática, nossas chancelarias podem selar um pacto dinástico pacífico de cooperação atlântica, comércio recíproco e prestígio dinástico."
+
+ # Modificadores V35
+ brz_v35_mod_futebol_varzea: "Futebol de Várzea e Paixão Popular"
+ brz_v35_mod_clubes_britanicos: "Clubes Aristocráticos Anglo-Brasileiros"
+ brz_v35_mod_febre_estadios: "Febre nos Estádios Brasileiros"
+ brz_v35_mod_pais_do_futebol: "O País do Futebol (Campeão Sul-Americano)"
+ brz_v35_mod_barroco_ouro_preto: "Patrimônio Barroco de Ouro Preto"
+ brz_v35_mod_opera_guarani: "Triunfo de O Guarani no Scala de Milão"
+ brz_v35_mod_legado_14bis: "Voo do 14-Bis e Pioneirismo Aeronáutico"
+ brz_v35_mod_bondinho_pao_acucar: "Bondinho do Pão de Açúcar"
+ brz_v35_mod_pacto_luso_brasileiro: "Pacto Dinástico Luso-Brasileiro"
+
+ # Tooltips de Desbloqueio de Monumentos
+ brz_v35_ouro_preto_unlocked_tt: "Desbloqueia a construção do monumento #bold Patrimônio Barroco de Ouro Preto#! em [SCOPE.sState('minas_gerais_scope').GetName]."
+ brz_v35_bondinho_unlocked_tt: "Desbloqueia a construção do monumento #bold Bondinho do Pão de Açúcar#! em [SCOPE.sState('rio_scope').GetName]."
+
+ # Eventos Culturais e Esportivos (brz_v35_cult.1 - brz_v35_cult.8)
+ brz_v35_cult.1.t: "A Bola de Charles Miller"
+ brz_v35_cult.1.d: "De regresso da Inglaterra com duas bolas de couro, chuteiras e o livro de regras da Football Association, Charles Miller organiza as primeiras partidas em São Paulo enquanto marinheiros e operários espalham o jogo pelos cais do Rio de Janeiro. Cabe à sociedade de [ROOT.GetCountry.GetName] decidir se o novo esporte permanecerá restrito aos salões de [SCOPE.gsInterestGroup('industrialists_ig').GetName] e [SCOPE.gsInterestGroup('landowners_ig').GetName], estreitando laços com [SCOPE.sCountry('gbr_scope').GetName], ou se ganhará os terrenos baldios e as fábricas."
+ brz_v35_cult.1.f: "«Bastou uma bola rolando na várzea do Carmo para que a juventude trocasse a quietude das tardes por um entusiasmo febril.»"
+ brz_v35_cult.1.a: "Popularizar o futebol nas várzeas, fábricas e bairros operários."
+ brz_v35_cult.1.b: "Restringir os jogos aos clubes aristocráticos de inspiração britânica."
+
+ brz_v35_cult.2.t: "Febre nos Estádios"
+ brz_v35_cult.2.d: "De norte a sul de [ROOT.GetCountry.GetName], ligas municipais, cronistas esportivos e multidões inflamadas lotam arquibancadas de madeira e campos suburbanos aos domingos. O futebol deixa de ser mera curiosidade estrangeira e passa a pulsar como linguagem comum entre bairros, oficinas e capitais."
+ brz_v35_cult.2.f: "«Nos domingos de sol, toda a cidade respira o mesmo compasso antes do apito inicial.»"
+ brz_v35_cult.2.a: "Abrir as arquibancadas à multidão e às ligas populares."
+ brz_v35_cult.2.b: "Ergam-se estádios monumentais sob a tutela das federações urbanas."
+
+ brz_v35_cult.3.t: "Campeonato Sul-Americano de 1919: O País do Futebol"
+ brz_v35_cult.3.d: "No recém-inaugurado Estádio das Laranjeiras, diante de dezenas de milhares de espectadores em delírio, a seleção de [ROOT.GetCountry.GetName] supera [SCOPE.sCountry('uru_scope').GetName] na prorrogação com gol decisivo de Arthur Friedenreich e conquista seu primeiro título continental. A vitória sela definitivamente o nascimento do País do Futebol."
+ brz_v35_cult.3.f: "«Naquela tarde de maio, o Brasil inteiro descobriu-se unido em torno de uma mesma paixão.»"
+ brz_v35_cult.3.a: "Consagrar o futebol como paixão popular do povo brasileiro."
+ brz_v35_cult.3.b: "Celebrar a taça continental como ponte de irmandade sul-americana."
+
+ brz_v35_cult.4.t: "Patrimônio Barroco de Ouro Preto"
+ brz_v35_cult.4.d: "Erguidas entre as montanhas de [SCOPE.sState('minas_gerais_scope').GetName] no apogeu do ciclo do ouro, as igrejas de São Francisco de Assis, Pilar e Carmo — adornadas pela talha de Mestre Ataíde e pelas esculturas em pedra-sabão de Antônio Francisco Lisboa, o Aleijadinho — despertam renovada consciência histórica e artística em [ROOT.GetCountry.GetName]."
+ brz_v35_cult.4.f: "«Na pedra-sabão dos profetas e nos tetos dourados das capelas vive a primeira síntese original da alma brasileira.»"
+ brz_v35_cult.4.a: "Preservar os templos coloniais e a obra de Aleijadinho como tesouro nacional."
+ brz_v35_cult.4.b: "Integrar o patrimônio barroco mineiro às academias de belas-artes."
+
+ brz_v35_cult.5.t: "O Guarani no Teatro alla Scala de Milão"
+ brz_v35_cult.5.d: "Inspirado no romance indianista de José de Alencar, o maestro campineiro Antônio Carlos Gomes rege a estreia de «O Guarani» no palco consagrado do Teatro alla Scala, em Milão. Aplaudida de pé pela crítica europeia, a partitura projeta o nome de [ROOT.GetCountry.GetName] no centro da música lírica internacional e enche de orgulho [SCOPE.gsInterestGroup('intelligentsia_ig').GetName]."
+ brz_v35_cult.5.f: "«A sinfonia da selva e dos rios brasileiros ressoou sob os lustres de Milão como obra de uma nação soberana.»"
+ brz_v35_cult.5.a: "Aplaudir Carlos Gomes como arauto da alta cultura brasileira."
+ brz_v35_cult.5.b: "Estreitar o intercâmbio lírico entre os teatros do Brasil e da Itália."
+
+ brz_v35_cult.6.t: "O Voo do 14-Bis em Paris"
+ brz_v35_cult.6.d: "Diante da multidão e dos comissários do Aeroclube em Bagatelle, próximo a Paris, o inventor mineiro Alberto Santos Dumont faz decolar pelos próprios meios o aeroplano mais pesado que o ar, o 14-Bis, inaugurando a era da aviação mundial e elevando o prestígio científico de [ROOT.GetCountry.GetName] perante [SCOPE.sCountry('fra_scope').GetName] e todas as potências."
+ brz_v35_cult.6.f: "«Pela primeira vez na história humana, um aparelho mais pesado que o ar ergueu-se do solo por força própria.»"
+ brz_v35_cult.6.a: "Apoiar os ensaios aeronáuticos e franquear o invento à humanidade."
+ brz_v35_cult.6.b: "Converter a proeza aérea de Paris em prestígio diplomático e científico."
+
+ brz_v35_cult.7.t: "O Bondinho do Pão de Açúcar"
+ brz_v35_cult.7.d: "Concebido pelo engenheiro Augusto Ferreira Ramos, o audacioso teleférico suspenso por cabos de aço liga a Praia Vermelha ao Morro da Urca e ao cume do Pão de Açúcar sobre a Baía de Guanabara. A obra transforma a paisagem de [SCOPE.sState('rio_scope').GetName] em emblema da modernidade técnica de [ROOT.GetCountry.GetName]."
+ brz_v35_cult.7.f: "«Suspenso entre o mar e o granito, o bonde aéreo revela a capital em toda a sua grandeza atlântica.»"
+ brz_v35_cult.7.a: "Inaugurar o teleférico da Urca como marco da engenharia carioca."
+ brz_v35_cult.7.b: "Transformar o Pão de Açúcar em vitrine cosmopolita da capital."
+
+ brz_v35_cult.8.t: "Pacto Dinástico Luso-Brasileiro"
+ brz_v35_cult.8.d: "Unidas pelo mesmo tronco da Casa de Bragança e por laços históricos profundos através do Atlântico, as coroas de [ROOT.GetCountry.GetName] e de [SCOPE.sCountry('por_scope').GetName] celebram um acordo solene de amizade perpétua, garantia mútua de rotas marítimas e cooperação comercial pacífica entre os dois mundos lusófonos."
+ brz_v35_cult.8.f: "«Separadas em dois tronos soberanos, Lisboa e Rio de Janeiro reencontram-se como guardiãs irmãs do Atlântico.»"
+ brz_v35_cult.8.a: "Selar o Pacto Dinástico de defesa mútua e privilégios comerciais atlânticos."
+ brz_v35_cult.8.b: "Firmar a concórdia dinástica e cultural entre as duas coroas irmãs."

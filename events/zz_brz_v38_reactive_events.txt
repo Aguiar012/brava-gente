@@ -1,0 +1,1591 @@
+﻿namespace = brz_v38
+
+# ==============================================================================
+# V38 — ECOS DO ATLANTICO (PORTUGAL REATIVO), REATIVIDADE & CIDADES VIVAS
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. A Fuga Inversa: Os Braganca de Lisboa no Rio
+# ------------------------------------------------------------------------------
+brz_v38.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.1.t
+	desc = brz_v38.1.d
+	flavor = brz_v38.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_gabinete_imperial"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		country_has_monarchy_law = yes
+		exists = c:POR
+		c:POR ?= {
+			NOT = { country_has_monarchy_law = yes }
+			NOT = { has_war_with = root }
+		}
+		NOT = { has_variable = brz_v38_1_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_1_fired value = yes }
+		c:POR ?= { save_scope_as = por_scope }
+		capital = { save_scope_as = brz_capital_scope }
+	}
+
+	option = {
+		name = brz_v38.1.a
+		default_option = yes
+		s:STATE_ESTREMADURA = { add_claim = root }
+		s:STATE_BEIRA = { add_claim = root }
+		s:STATE_ALENTEJO = { add_claim = root }
+		create_character = {
+			is_general = yes
+			culture = cu:portuguese
+			interest_group = ig_armed_forces
+			ideology = ideology_royalist
+			traits = {
+				experienced_offensive_planner
+				meticulous
+			}
+		}
+		add_modifier = {
+			name = brz_v38_mod_asilo_braganca
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = -30 }
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = brz_v38.1.b
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					is_capital = yes
+				}
+			}
+			create_pop = {
+				culture = portuguese
+				religion = catholic
+				size = 12000
+			}
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		add_modifier = {
+			name = brz_v38_mod_asilo_braganca
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = -10 }
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = brz_v38.1.c
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = 40 }
+		}
+		add_modifier = {
+			name = brz_v38_mod_uniao_economica_lusofona
+			days = long_modifier_time
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 2. A Divida das Caravelas: Lisboa Recorre ao Rio
+# ------------------------------------------------------------------------------
+brz_v38.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.2.t
+	desc = brz_v38.2.d
+	flavor = brz_v38.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_banco_maua"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		country_rank >= rank_value:great_power
+		is_at_war = no
+		in_default = no
+		game_date >= 1855.1.1
+		exists = c:POR
+		c:POR ?= {
+			country_rank < rank_value:great_power
+			NOT = { has_war_with = root }
+			relations:root >= 20
+			OR = {
+				in_default = yes
+				scaled_debt >= 0.35
+			}
+		}
+		NOT = { has_variable = brz_v38_2_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_2_fired value = yes }
+		c:POR ?= { save_scope_as = por_scope }
+		capital = { save_scope_as = brz_capital_scope }
+	}
+
+	option = {
+		name = brz_v38.2.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_v38_mod_uniao_economica_lusofona
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = 45 }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v38.2.b
+		capital = {
+			add_modifier = {
+				name = brz_v38_mod_ponte_agudas
+				days = very_long_modifier_time
+			}
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = 15 }
+		}
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = brz_v38.2.c
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_SAO_PAULO
+				}
+			}
+			create_pop = {
+				culture = portuguese
+				religion = catholic
+				size = 15000
+			}
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = 50 }
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 3. O Ultimato do Mapa Cor-de-Rosa
+# ------------------------------------------------------------------------------
+brz_v38.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.3.t
+	desc = brz_v38.3.d
+	flavor = brz_v38.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_dreadnought_minas_geraes"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/naval_battle"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		exists = c:POR
+		exists = c:GBR
+		navy_size >= 25
+		c:POR ?= {
+			NOT = { has_war_with = root }
+			relations:root >= 15
+			OR = {
+				game_date >= 1888.1.1
+				has_war_with = c:GBR
+				relations:c:GBR <= -20
+			}
+		}
+		NOT = { has_variable = brz_v38_3_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_3_fired value = yes }
+		c:POR ?= { save_scope_as = por_scope }
+		c:GBR ?= { save_scope_as = gbr_scope }
+	}
+
+	option = {
+		name = brz_v38.3.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v38_mod_esquadra_atlantico_sul
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = 50 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -25 }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_v38.3.b
+		add_modifier = {
+			name = brz_v38_mod_uniao_economica_lusofona
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = 20 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 20 }
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = brz_v38.3.c
+		add_loyalists = {
+			value = 0.04
+			strata = middle
+		}
+		add_modifier = {
+			name = brz_v38_mod_acordo_lingua_portuguesa
+			days = normal_modifier_time
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 4. A Capital da Lingua: De Coimbra ao Rio de Janeiro
+# ------------------------------------------------------------------------------
+brz_v38.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.4.t
+	desc = brz_v38.4.d
+	flavor = brz_v38.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_biblioteca_gabinete"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/university_lecture"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		exists = c:POR
+		literacy_rate >= 0.55
+		c:POR ?= {
+			relations:root >= 25
+			NOT = { has_war_with = root }
+		}
+		NOT = { has_variable = brz_v38_4_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_4_fired value = yes }
+		c:POR ?= { save_scope_as = por_scope }
+		capital = { save_scope_as = brz_capital_scope }
+	}
+
+	option = {
+		name = brz_v38.4.a
+		default_option = yes
+		capital = {
+			create_pop = {
+				pop_type = academics
+				culture = portuguese
+				religion = catholic
+				size = 4000
+			}
+		}
+		add_modifier = {
+			name = brz_v38_mod_acordo_lingua_portuguesa
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = 25 }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v38.4.b
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		add_modifier = {
+			name = brz_v38_mod_acordo_lingua_portuguesa
+			days = long_modifier_time
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 5. A Ex-Colonia no Terreiro do Paco (Republica Luso-Brasileira)
+# ------------------------------------------------------------------------------
+brz_v38.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.5.t
+	desc = brz_v38.5.d
+	flavor = brz_v38.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_palacio_monroe_haia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/election"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { country_has_monarchy_law = yes }
+		OR = {
+			owns_entire_state_region = STATE_ESTREMADURA
+			AND = {
+				exists = c:POR
+				c:POR = { is_subject_of = root }
+			}
+		}
+		NOT = { has_variable = brz_v38_5_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_5_fired value = yes }
+	}
+
+	option = {
+		name = brz_v38.5.a
+		default_option = yes
+		set_variable = { name = brz_v38_republica_lusobrasileira value = yes }
+		if = {
+			limit = {
+				exists = cu:portuguese
+				NOT = { country_has_primary_culture = cu:portuguese }
+			}
+			add_primary_culture = cu:portuguese
+		}
+		add_modifier = {
+			name = brz_v38_mod_republica_lusobrasileira
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v38.5.b
+		add_modifier = {
+			name = brz_v38_mod_republica_lusobrasileira
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.05
+			strata = middle
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 6. O Efeito Domino em Lisboa
+# ------------------------------------------------------------------------------
+brz_v38.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.6.t
+	desc = brz_v38.6.d
+	flavor = brz_v38.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_crise_novembro_1889"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { country_has_monarchy_law = yes }
+		game_date >= 1845.1.1
+		exists = c:POR
+		c:POR ?= {
+			country_has_monarchy_law = yes
+			NOT = { has_war_with = root }
+		}
+		NOT = { has_variable = brz_v38_6_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_6_fired value = yes }
+		c:POR ?= { save_scope_as = por_scope }
+	}
+
+	option = {
+		name = brz_v38.6.a
+		default_option = yes
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		add_modifier = {
+			name = brz_v38_mod_acordo_lingua_portuguesa
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = -20 }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v38.6.b
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		add_modifier = {
+			name = brz_v38_mod_uniao_economica_lusofona
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = 25 }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 7. O Milagre Antes do Tempo (Abolicao antes de 1860)
+# ------------------------------------------------------------------------------
+brz_v38.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.7.t
+	desc = brz_v38.7.d
+	flavor = brz_v38.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_farol_abolicionista"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/slaves_breaking_their_chains"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_law = law_type:law_slavery_banned
+		game_date < 1860.1.1
+		NOT = { has_variable = brz_v38_7_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_7_fired value = yes }
+	}
+
+	option = {
+		name = brz_v38.7.a
+		default_option = yes
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_BAHIA
+				}
+			}
+			create_pop = {
+				culture = afro_brazilian
+				religion = catholic
+				size = 15000
+			}
+		}
+		add_modifier = {
+			name = brz_v38_mod_abolicionismo_pioneiro
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 25 }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v38.7.b
+		add_modifier = {
+			name = brz_v38_mod_abolicionismo_pioneiro
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.05
+			strata = lower
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 8. O Ultimo Cativeiro do Seculo (Escravidao ainda ativa em 1900+)
+# ------------------------------------------------------------------------------
+brz_v38.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.8.t
+	desc = brz_v38.8.d
+	flavor = brz_v38.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_engenho_fazenda"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/slaves_night"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1900.1.1
+		NOT = { has_law = law_type:law_slavery_banned }
+		NOT = { has_variable = brz_v38_8_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_8_fired value = yes }
+	}
+
+	option = {
+		name = brz_v38.8.a
+		default_option = yes
+		activate_law = law_type:law_slavery_banned
+		add_loyalists = {
+			value = 0.08
+			strata = lower
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 20 }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v38.8.b
+		add_modifier = {
+			name = brz_v38_mod_ordem_senhorial_tardia
+			days = long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -25 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -25 }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 9. A Coroa Economica do Atlantico (PIB do Brasil supera o Reino Unido)
+# ------------------------------------------------------------------------------
+brz_v38.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.9.t
+	desc = brz_v38.9.d
+	flavor = brz_v38.9.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_encilhamento_bolsa"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+	icon = "gfx/interface/icons/event_icons/brz_je_potencia_economica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		exists = c:GBR
+		gdp > c:GBR.gdp
+		NOT = { has_variable = brz_v38_9_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_9_fired value = yes }
+		c:GBR ?= { save_scope_as = gbr_scope }
+	}
+
+	option = {
+		name = brz_v38.9.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v38_mod_mil_reis_ouro
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v38.9.b
+		add_modifier = {
+			name = brz_v38_mod_entente_industrial
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 30 }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 10. A Terra de Santa Cruz (Brasil Teocratico)
+# ------------------------------------------------------------------------------
+brz_v38.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.10.t
+	desc = brz_v38.10.d
+	flavor = brz_v38.10.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_padre_cicero_cariri"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/christianity"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_law_or_variant = law_type:law_theocracy
+		NOT = { has_variable = brz_v38_10_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_10_fired value = yes }
+	}
+
+	option = {
+		name = brz_v38.10.a
+		default_option = yes
+		set_variable = { name = brz_v38_terra_santa_cruz value = yes }
+		add_modifier = {
+			name = brz_v38_mod_terra_santa_cruz
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v38.10.b
+		add_modifier = {
+			name = brz_v38_mod_terra_santa_cruz
+			days = long_modifier_time
+		}
+		ig:ig_devout ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 11. A Internacional dos Tropicos (Republica de Conselhos Grande Potencia)
+# ------------------------------------------------------------------------------
+brz_v38.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.11.t
+	desc = brz_v38.11.d
+	flavor = brz_v38.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_matarazzo_fabrica"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_law_or_variant = law_type:law_council_republic
+		country_rank >= rank_value:great_power
+		NOT = { has_variable = brz_v38_11_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_11_fired value = yes }
+		capital = { save_scope_as = brz_capital_scope }
+	}
+
+	option = {
+		name = brz_v38.11.a
+		default_option = yes
+		capital = {
+			create_pop = {
+				culture = north_italian
+				religion = catholic
+				size = 10000
+			}
+			create_pop = {
+				culture = south_german
+				religion = protestant
+				size = 10000
+			}
+		}
+		add_modifier = {
+			name = brz_v38_mod_internacional_tropicos
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v38.11.b
+		add_modifier = {
+			name = brz_v38_mod_internacional_tropicos
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.06
+			strata = lower
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 12. A Volta da Cisplatina (Anexacao do Uruguai)
+# ------------------------------------------------------------------------------
+brz_v38.12 = {
+	type = country_event
+	placement = scope:cisplatina_scope
+
+	title = brz_v38.12.t
+	desc = brz_v38.12.d
+	flavor = brz_v38.12.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_pampas_farroupilha"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		owns_entire_state_region = STATE_URUGUAY
+		NOT = { has_variable = brz_v38_12_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_12_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_URUGUAY }
+			save_scope_as = cisplatina_scope
+		}
+	}
+
+	option = {
+		name = brz_v38.12.a
+		default_option = yes
+		scope:cisplatina_scope = {
+			set_state_name = STATE_URUGUAY_cisplatina
+			set_hub_name = { type = port name = HUB_NAME_STATE_URUGUAY_port_colonia_sacramento }
+			state_region = {
+				if = {
+					limit = { NOT = { is_homeland = cu:brazilian } }
+					add_homeland = cu:brazilian
+				}
+			}
+			add_modifier = {
+				name = brz_v38_mod_cisplatina_porto_livre
+				days = very_long_modifier_time
+			}
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v38.12.b
+		scope:cisplatina_scope = {
+			add_modifier = {
+				name = brz_v38_mod_cisplatina_porto_livre
+				days = very_long_modifier_time
+			}
+			add_loyalists_in_state = { value = 0.12 }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 13. A Ponte dos Agudas: O Brasil em Africa
+# ------------------------------------------------------------------------------
+brz_v38.13 = {
+	type = country_event
+	placement = scope:africa_scope
+
+	title = brz_v38.13.t
+	desc = brz_v38.13.d
+	flavor = brz_v38.13.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_africa_agudas"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		any_scope_state = {
+			OR = {
+				region = sr:region_senegal
+				region = sr:region_niger
+				region = sr:region_congo
+				region = sr:region_southern_africa
+				region = sr:region_zanj
+			}
+		}
+		NOT = { has_variable = brz_v38_13_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_13_fired value = yes }
+		random_scope_state = {
+			limit = {
+				OR = {
+					region = sr:region_senegal
+					region = sr:region_niger
+					region = sr:region_congo
+					region = sr:region_southern_africa
+					region = sr:region_zanj
+				}
+			}
+			save_scope_as = africa_scope
+		}
+	}
+
+	option = {
+		name = brz_v38.13.a
+		default_option = yes
+		scope:africa_scope = {
+			create_pop = {
+				pop_type = clerks
+				culture = afro_brazilian
+				religion = catholic
+				size = 8000
+			}
+			add_modifier = {
+				name = brz_v38_mod_ponte_agudas
+				days = very_long_modifier_time
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_NORTH_ANGOLA } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_NORTH_ANGOLA }
+				set_hub_name = { type = city name = HUB_NAME_STATE_NORTH_ANGOLA_city_nova_lisboa }
+			}
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v38.13.b
+		scope:africa_scope = {
+			add_modifier = {
+				name = brz_v38_mod_ponte_agudas
+				days = very_long_modifier_time
+			}
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 14. O Retorno a Caiena: A Guiana Brasileira
+# ------------------------------------------------------------------------------
+brz_v38.14 = {
+	type = country_event
+	placement = scope:guiana_scope
+
+	title = brz_v38.14.t
+	desc = brz_v38.14.d
+	flavor = brz_v38.14.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_jardim_botanico"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/amazon_exploitation"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		any_scope_state = {
+			state_region = s:STATE_GUAYANA
+		}
+		NOT = { has_variable = brz_v38_14_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_14_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_GUAYANA }
+			save_scope_as = guiana_scope
+		}
+	}
+
+	option = {
+		name = brz_v38.14.a
+		default_option = yes
+		scope:guiana_scope = {
+			set_state_name = STATE_GUAYANA_brasileira
+			set_hub_name = { type = wood name = HUB_NAME_STATE_GUAYANA_wood_caiena }
+			add_modifier = {
+				name = brz_v38_mod_botanica_caiena
+				days = very_long_modifier_time
+			}
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v38.14.b
+		scope:guiana_scope = {
+			add_modifier = {
+				name = brz_v38_mod_botanica_caiena
+				days = very_long_modifier_time
+			}
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 15. A Atenas dos Tropicos (Alfabetizacao >= 85%)
+# ------------------------------------------------------------------------------
+brz_v38.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.15.t
+	desc = brz_v38.15.d
+	flavor = brz_v38.15.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_universidade_usp"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/university_lecture"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		literacy_rate >= 0.85
+		NOT = { has_variable = brz_v38_15_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_15_fired value = yes }
+		capital = { save_scope_as = brz_capital_scope }
+	}
+
+	option = {
+		name = brz_v38.15.a
+		default_option = yes
+		capital = {
+			create_pop = {
+				pop_type = academics
+				culture = french
+				religion = catholic
+				size = 3000
+			}
+		}
+		add_modifier = {
+			name = brz_v38_mod_atenas_tropicos
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v38.15.b
+		cu:brazilian ?= {
+			add_fervor = 6
+		}
+		add_modifier = {
+			name = brz_v38_mod_atenas_tropicos
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 16. A Coroa do Sufragio Universal
+# ------------------------------------------------------------------------------
+brz_v38.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.16.t
+	desc = brz_v38.16.d
+	flavor = brz_v38.16.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_lei_aurea_paco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/election"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		country_has_monarchy_law = yes
+		has_law_or_variant = law_type:law_universal_suffrage
+		has_law = law_type:law_slavery_banned
+		NOT = { has_variable = brz_v38_16_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_16_fired value = yes }
+	}
+
+	option = {
+		name = brz_v38.16.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v38_mod_coroa_sufragio
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.06
+			strata = middle
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v38.16.b
+		add_modifier = {
+			name = brz_v38_mod_coroa_sufragio
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.06
+			strata = lower
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 17. O Batismo Oficial da Capital no Planalto (Catch-Up Decisao V38)
+# ------------------------------------------------------------------------------
+brz_v38.17 = {
+	type = country_event
+	placement = scope:go_state_scope
+
+	title = brz_v38.17.t
+	desc = brz_v38.17.d
+	flavor = brz_v38.17.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_belo_horizonte"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_GOIAS }
+			save_scope_as = go_state_scope
+		}
+	}
+
+	option = {
+		name = brz_v38.17.a
+		default_option = yes
+		scope:go_state_scope ?= {
+			set_state_name = STATE_GOIAS_distrito_federal
+			set_hub_name = { type = city name = HUB_NAME_STATE_GOIAS_city_brasilia }
+			set_hub_name = { type = wood name = HUB_NAME_STATE_GOIAS_wood_anapolis }
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v38.17.b
+		scope:go_state_scope ?= {
+			set_state_name = STATE_GOIAS_distrito_federal
+			set_hub_name = { type = city name = HUB_NAME_STATE_GOIAS_city_vera_cruz }
+			set_hub_name = { type = wood name = HUB_NAME_STATE_GOIAS_wood_anapolis }
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = brz_v38.17.c
+		scope:go_state_scope ?= {
+			set_state_name = STATE_GOIAS_planalto_imperial
+			set_hub_name = { type = city name = HUB_NAME_STATE_GOIAS_city_dom_pedro }
+			set_hub_name = { type = wood name = HUB_NAME_STATE_GOIAS_wood_anapolis }
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 18. Comissao de Toponimia e Novas Cidades do Brasil (Decisao V38)
+# ------------------------------------------------------------------------------
+brz_v38.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v38.18.t
+	desc = brz_v38.18.d
+	flavor = brz_v38.18.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_censo_imperio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/brazilian_city"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	immediate = {
+		capital = { save_scope_as = brz_capital_scope }
+	}
+
+	option = {
+		name = brz_v38.18.a
+		default_option = yes
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_AMAZONAS } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_AMAZONAS }
+				set_hub_name = { type = mine name = HUB_NAME_STATE_AMAZONAS_mine_tefe }
+				set_hub_name = { type = farm name = HUB_NAME_STATE_AMAZONAS_farm_parintins }
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_MINAS_GERAIS } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_MINAS_GERAIS }
+				set_hub_name = { type = mine name = HUB_NAME_STATE_MINAS_GERAIS_mine_ouro_preto }
+				set_hub_name = { type = wood name = HUB_NAME_STATE_MINAS_GERAIS_wood_diamantina }
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_SAO_PAULO } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_SAO_PAULO }
+				set_hub_name = { type = farm name = HUB_NAME_STATE_SAO_PAULO_farm_ribeirao_preto }
+				set_hub_name = { type = wood name = HUB_NAME_STATE_SAO_PAULO_wood_bauru }
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_RIO_DE_JANEIRO } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+				set_hub_name = { type = wood name = HUB_NAME_STATE_RIO_DE_JANEIRO_wood_petropolis }
+				create_pop = {
+					culture = south_german
+					religion = catholic
+					size = 6000
+				}
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_SANTA_CATARINA } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_SANTA_CATARINA }
+				set_hub_name = { type = farm name = HUB_NAME_STATE_SANTA_CATARINA_farm_blumenau }
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_PARANA } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_PARANA }
+				set_hub_name = { type = farm name = HUB_NAME_STATE_PARANA_farm_londrina }
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_ACRE } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_ACRE }
+				set_hub_name = { type = city name = HUB_NAME_STATE_ACRE_city_rio_branco }
+				set_hub_name = { type = wood name = HUB_NAME_STATE_ACRE_wood_cruzeiro_sul }
+			}
+		}
+		capital = {
+			add_modifier = {
+				name = brz_v38_mod_cidades_planejadas
+				days = very_long_modifier_time
+			}
+		}
+		ai_chance = { base = 85 }
+	}
+
+	option = {
+		name = brz_v38.18.b
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_AMAZONAS } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_AMAZONAS }
+				set_hub_name = { type = mine name = HUB_NAME_STATE_AMAZONAS_mine_tefe }
+				set_hub_name = { type = farm name = HUB_NAME_STATE_AMAZONAS_farm_parintins }
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_MINAS_GERAIS } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_MINAS_GERAIS }
+				set_hub_name = { type = mine name = HUB_NAME_STATE_MINAS_GERAIS_mine_ouro_preto }
+				set_hub_name = { type = wood name = HUB_NAME_STATE_MINAS_GERAIS_wood_diamantina }
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_SAO_PAULO } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_SAO_PAULO }
+				set_hub_name = { type = farm name = HUB_NAME_STATE_SAO_PAULO_farm_ribeirao_preto }
+				set_hub_name = { type = wood name = HUB_NAME_STATE_SAO_PAULO_wood_bauru }
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_RIO_DE_JANEIRO } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+				set_hub_name = { type = wood name = HUB_NAME_STATE_RIO_DE_JANEIRO_wood_petropolis }
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_SANTA_CATARINA } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_SANTA_CATARINA }
+				set_hub_name = { type = farm name = HUB_NAME_STATE_SANTA_CATARINA_farm_blumenau }
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_PARANA } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_PARANA }
+				set_hub_name = { type = farm name = HUB_NAME_STATE_PARANA_farm_londrina }
+			}
+		}
+		if = {
+			limit = { any_scope_state = { state_region = s:STATE_ACRE } }
+			random_scope_state = {
+				limit = { state_region = s:STATE_ACRE }
+				set_hub_name = { type = city name = HUB_NAME_STATE_ACRE_city_rio_branco }
+				set_hub_name = { type = wood name = HUB_NAME_STATE_ACRE_wood_cruzeiro_sul }
+			}
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 19. Desterro ou Florianopolis?
+# ------------------------------------------------------------------------------
+brz_v38.19 = {
+	type = country_event
+	placement = scope:sc_scope
+
+	title = brz_v38.19.t
+	desc = brz_v38.19.d
+	flavor = brz_v38.19.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_forte_copacabana"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/brazilian_city"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { country_has_monarchy_law = yes }
+		game_date >= 1890.1.1
+		any_scope_state = { state_region = s:STATE_SANTA_CATARINA }
+		NOT = { has_variable = brz_v38_19_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_19_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_SANTA_CATARINA }
+			save_scope_as = sc_scope
+		}
+	}
+
+	option = {
+		name = brz_v38.19.a
+		default_option = yes
+		scope:sc_scope ?= {
+			set_hub_name = { type = port name = HUB_NAME_STATE_SANTA_CATARINA_port_florianopolis }
+			add_loyalists_in_state = { value = 0.06 }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v38.19.b
+		scope:sc_scope ?= {
+			add_loyalists_in_state = { value = 0.06 }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 20. A Fundacao de Goiania (1930+)
+# ------------------------------------------------------------------------------
+brz_v38.20 = {
+	type = country_event
+	placement = scope:go_scope
+
+	title = brz_v38.20.t
+	desc = brz_v38.20.d
+	flavor = brz_v38.20.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_belo_horizonte"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/brazilian_city"
+	icon = "gfx/interface/icons/event_icons/brz_je_potencia_economica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1930.1.1
+		any_scope_state = { state_region = s:STATE_GOIAS }
+		NOT = { capital ?= { state_region = s:STATE_GOIAS } }
+		NOT = { has_variable = brz_v38_20_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_20_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_GOIAS }
+			save_scope_as = go_scope
+		}
+	}
+
+	option = {
+		name = brz_v38.20.a
+		default_option = yes
+		scope:go_scope ?= {
+			set_hub_name = { type = city name = HUB_NAME_STATE_GOIAS_city_goiania }
+			add_modifier = {
+				name = brz_v38_mod_cidades_planejadas
+				days = very_long_modifier_time
+			}
+		}
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = brz_v38.20.b
+		scope:go_scope ?= {
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 21. Assuncao sob Bandeira Brasileira (Anexacao do Paraguai)
+# ------------------------------------------------------------------------------
+brz_v38.21 = {
+	type = country_event
+	placement = scope:paraguai_scope
+
+	title = brz_v38.21.t
+	desc = brz_v38.21.d
+	flavor = brz_v38.21.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_triplice_alianca"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/war_civilians"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		owns_entire_state_region = STATE_BAJO_PARAGUAY
+		NOT = { has_variable = brz_v38_21_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v38_21_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_BAJO_PARAGUAY }
+			save_scope_as = paraguai_scope
+		}
+	}
+
+	option = {
+		name = brz_v38.21.a
+		default_option = yes
+		scope:paraguai_scope ?= {
+			set_state_name = STATE_BAJO_PARAGUAY_brz
+			set_hub_name = { type = city name = HUB_NAME_STATE_BAJO_PARAGUAY_city_assuncao }
+			add_modifier = {
+				name = brz_v38_mod_reconstrucao_paraguai
+				days = very_long_modifier_time
+			}
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v38.21.b
+		scope:paraguai_scope ?= {
+			add_modifier = {
+				name = brz_v38_mod_reconstrucao_paraguai
+				days = very_long_modifier_time
+			}
+			add_loyalists_in_state = { value = 0.10 }
+		}
+		ai_chance = { base = 35 }
+	}
+}

@@ -1,0 +1,146 @@
+﻿# V31: Decisoes Estrategicas de Meta, Economia & Qualidade de Vida (QoL)
+
+# 1. Via Diplomatica Pacifista para o Paredao do Enxofre (1.15 Tratado Andino)
+brz_decision_v31_acordo_salitre_andino = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v31_salitre_andino_taken }
+	}
+
+	possible = {
+		has_technology_researched = international_trade
+		bureaucracy >= 100
+		is_at_war = no
+		any_country = {
+			OR = {
+				c:PEU ?= this
+				c:NPU ?= this
+				c:SPU ?= this
+				c:BOL ?= this
+				c:CHL ?= this
+			}
+			NOT = { has_war_with = root }
+			OR = {
+				relations:root >= relations_threshold:cordial
+				is_subject_of = root
+				is_in_same_power_bloc = root
+			}
+			any_scope_state = {
+				OR = {
+					state_region = s:STATE_LIMA
+					state_region = s:STATE_AREQUIPA
+					state_region = s:STATE_TARAPACA
+					state_region = s:STATE_ANTOFAGASTA
+					state_region = s:STATE_LA_PAZ
+					state_region = s:STATE_POTOSI
+				}
+			}
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v31_salitre_andino_taken value = yes }
+		trigger_event = { id = brz_v31_meta.2 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+# 2. Fundo de Reconstrucao das Provincias Pacificadas (Pos-Cabanagem & Farroupilha)
+brz_decision_v31_fundo_reconstrucao = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v31_fundo_reconstrucao_taken }
+	}
+
+	possible = {
+		is_at_war = no
+		NOT = { exists = c:PRA }
+		OR = {
+			has_variable = ragamuffin_war_completed
+			NOT = { exists = c:PNI }
+		}
+		any_scope_state = { state_region = s:STATE_PARA }
+		any_scope_state = { state_region = s:STATE_RIO_GRANDE_DO_SUL }
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v31_fundo_reconstrucao_taken value = yes }
+		trigger_event = { id = brz_v31_meta.5 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+# 3. Frentes Civis de Integracao Amazonica (Incorporacao Acelerada & Pacifista)
+brz_decision_v31_integracao_amazonica = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v31_integracao_amazonica_taken }
+	}
+
+	possible = {
+		OR = {
+			has_technology_researched = centralization
+			has_technology_researched = empiricism
+		}
+		bureaucracy >= 150
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_AMAZONAS
+				state_region = s:STATE_PARA
+				state_region = s:STATE_ACRE
+				state_region = s:STATE_MATO_GROSSO
+				state_region = s:STATE_GOIAS
+			}
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v31_integracao_amazonica_taken value = yes }
+		trigger_event = { id = brz_v31_meta.6 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+# 4. Tratados de Recrutamento Migratorio (Italia, Alemanha, Espanha & Japao)
+brz_decision_v31_agencias_migratorias = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		has_law_or_variant = law_type:law_slavery_banned
+		OR = {
+			NOT = { has_variable = brz_v31_mig_italy_done }
+			NOT = { has_variable = brz_v31_mig_germany_done }
+			NOT = { has_variable = brz_v31_mig_spain_done }
+			NOT = { has_variable = brz_v31_mig_japan_done }
+		}
+	}
+
+	possible = {
+		OR = {
+			has_technology_researched = nationalism
+			has_technology_researched = international_trade
+		}
+		bureaucracy >= 100
+		NOT = { has_variable = brz_v31_agencias_migratorias_cd }
+	}
+
+	when_taken = {
+		set_variable = {
+			name = brz_v31_agencias_migratorias_cd
+			days = 1825
+		}
+		trigger_event = { id = brz_v31_meta.11 popup = yes }
+	}
+
+	ai_chance = {
+		value = 15
+	}
+}

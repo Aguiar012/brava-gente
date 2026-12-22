@@ -1,0 +1,218 @@
+﻿je_brazilian_nation_building = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_brazil
+	dlc = dlc008
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_in_lobby = {
+		has_dlc_feature = rp1_content #Colossus of the South
+		c:BRZ = THIS
+	}
+
+	immediate = {
+		cu:brazilian = {
+			save_scope_as = brazilian_culture
+		}
+		cu:paulista = {
+			save_scope_as = paulista_culture
+		}
+		cu:sulista = {
+			save_scope_as = sulista_culture
+		}
+		cu:nordestino = {
+			save_scope_as = nordestino_culture
+		}
+		cu:amazonic = {
+			save_scope_as = amazonic_culture
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			# V32: Pacifist Cultural Integration & National Fervor via Schools/Development
+			if = {
+				limit = {
+					OR = {
+						has_technology_researched = nationalism
+						institution_investment_level = {
+							institution = institution_schools
+							value >= 1
+						}
+					}
+					NOT = { has_modifier = brz_v32_unidade_nacional_pacifica }
+				}
+				add_modifier = {
+					name = brz_v32_unidade_nacional_pacifica
+				}
+			}
+			if = {
+				limit = {
+					is_at_war = no
+					has_technology_researched = nationalism
+					cu:brazilian.culture_current_fervor < 68
+					NOT = { has_variable = brz_v32_fervor_nudge_cd }
+					OR = {
+						institution_investment_level = {
+							institution = institution_schools
+							value >= 1
+						}
+						average_sol >= 9.5
+					}
+				}
+				cu:brazilian ?= {
+					add_fervor = 2
+				}
+				set_variable = {
+					name = brz_v32_fervor_nudge_cd
+					years = 1
+				}
+			}
+			# V32: Accelerate incorporation & assimilation in developing / Amazonic states
+			every_scope_state = {
+				limit = {
+					OR = {
+						is_incorporated = no
+						state_region = { is_homeland = cu:amazonic }
+						state_region = { is_homeland = cu:nordestino }
+						state_region = { is_homeland = cu:sulista }
+						state_region = { is_homeland = cu:paulista }
+					}
+					OR = {
+						has_building = building_railway
+						has_building = building_university
+						average_sol >= 9
+						owner = {
+							institution_investment_level = {
+								institution = institution_schools
+								value >= 1
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_modifier = brz_v32_integracao_pacifista_state }
+					}
+					add_modifier = {
+						name = brz_v32_integracao_pacifista_state
+					}
+				}
+				# V32: Smooth residual devastation in peaceful, incorporated Amazonic states after Cabanagem
+				if = {
+					limit = {
+						state_region = { is_homeland = cu:amazonic }
+						is_incorporated = yes
+						devastation > 0
+						owner = {
+							is_at_war = no
+							NOT = { exists = c:PRA }
+						}
+						OR = {
+							has_building = building_railway
+							has_building = building_port
+							owner = {
+								institution_investment_level = {
+									institution = institution_schools
+									value >= 1
+								}
+							}
+						}
+					}
+					state_region = {
+						add_devastation = -2
+					}
+				}
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			cu:brazilian.culture_current_fervor >= 65
+			has_technology_researched = nationalism
+			custom_tooltip = {
+				text = je_brazilian_nation_building_integrate_nordestino_complete_tt
+				has_variable = nordestinos_integrated
+			}
+			custom_tooltip = {
+				text = je_brazilian_nation_building_integrate_sulista_complete_tt
+				has_variable = sulistas_integrated
+			}
+			custom_tooltip = {
+				text = je_brazilian_nation_building_integrate_paulista_complete_tt
+				has_variable = paulistas_integrated
+			}
+			custom_tooltip = {
+				text = je_brazilian_nation_building_integrate_amazonic_complete_tt
+				has_variable = amazonics_integrated
+			}
+		}
+		effect = {
+			trigger_event = { id = culture_brazil.2 popup = yes }
+			show_as_tooltip = {
+				add_modifier = {
+					name = brz_brasil_brasileiro
+					days = long_modifier_time
+				}
+			}
+			if = {
+				limit = {
+					has_journal_entry = je_pedro_brazil
+				}
+				add_pedropoint_effect = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_modifier = brz_v32_unidade_nacional_pacifica }
+					remove_modifier = brz_v32_unidade_nacional_pacifica
+				}
+				every_scope_state = {
+					limit = { has_modifier = brz_v32_integracao_pacifista_state }
+					remove_modifier = brz_v32_integracao_pacifista_state
+				}
+				remove_variable = brz_v32_fervor_nudge_cd
+			}
+		}
+	}
+
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		flags = { timeout }
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+		effect = {
+			trigger_event = { id = culture_brazil.7 popup = yes }
+			hidden_effect = {
+				if = {
+					limit = { has_modifier = brz_v32_unidade_nacional_pacifica }
+					remove_modifier = brz_v32_unidade_nacional_pacifica
+				}
+				every_scope_state = {
+					limit = { has_modifier = brz_v32_integracao_pacifista_state }
+					remove_modifier = brz_v32_integracao_pacifista_state
+				}
+				remove_variable = brz_v32_fervor_nudge_cd
+			}
+		}
+	}
+
+	timeout = 18262
+
+	scripted_button = je_brazilian_nation_building_integrate_nordestino
+	scripted_button = je_brazilian_nation_building_integrate_sulista
+	scripted_button = je_brazilian_nation_building_integrate_paulista
+	scripted_button = je_brazilian_nation_building_integrate_amazonic
+
+	weight = 100
+
+		
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

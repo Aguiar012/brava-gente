@@ -1,0 +1,1209 @@
+﻿# Personagens históricos brasileiros complementares (compatível com e sem DLC Colossus of the South)
+
+BRZ_andre_reboucas = {
+	first_name = Andre
+	last_name = brz_Reboucas
+	female = no
+	historical = yes
+	birth_date = 1838.1.13
+	role = character_role_politician
+	culture = cu:afro_brazilian
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_land_reformer
+	home_region = STATE_BAHIA
+	traits = {
+		engineer
+		erudite
+		honorable
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_industrialists
+		}
+		earliest_usage_date = 1866.1.1
+		latest_usage_date = 1898.1.1
+	}
+}
+
+BRZ_luiz_gama = {
+	first_name = brz_Luiz
+	last_name = brz_Gama
+	female = no
+	historical = yes
+	birth_date = 1830.6.21
+	is_agitator = yes
+	culture = cu:afro_brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_abolitionist
+	home_region = STATE_BAHIA
+	traits = {
+		inspirational_orator
+		literary
+		brave
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+			NOT = { has_dlc_feature = voice_of_the_people_content }
+			NOT = { has_law_or_variant = law_type:law_slavery_banned }
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1859.1.1
+		latest_usage_date = 1882.8.24
+	}
+}
+
+BRZ_barao_rio_branco = {
+	first_name = brz_Jose_Maria
+	last_name = brz_Paranhos_Rio_Branco
+	female = no
+	historical = yes
+	birth_date = 1845.4.20
+	role = character_role_politician
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_petty_bourgeoisie
+	ideology = ideology_moderate
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		masterful_diplomat
+		erudite
+		meticulous
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_petty_bourgeoisie
+		}
+		earliest_usage_date = 1885.1.1
+		latest_usage_date = 1912.2.10
+	}
+}
+
+BRZ_candido_rondon = {
+	first_name = Candido
+	last_name = Rondon
+	female = no
+	historical = yes
+	birth_date = 1865.5.5
+	is_general = yes
+	commander_rank = default
+	culture = cu:brazilian
+	religion = rel:atheist
+	interest_group = ig_armed_forces
+	ideology = ideology_humanitarian
+	home_region = STATE_MATO_GROSSO
+	traits = {
+		explorer
+		surveyor
+		forest_commander
+		honorable
+	}
+	commander_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		role = general
+		earliest_usage_date = 1898.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+BRZ_delmiro_gouveia = {
+	first_name = brz_Delmiro
+	last_name = brz_Gouveia
+	female = no
+	historical = yes
+	birth_date = 1863.6.5
+	role = character_role_politician
+	culture = cu:nordestino
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_modernizer_leader
+	home_region = STATE_CEARA
+	traits = {
+		expert_entrepreneur
+		innovative
+		persistent
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_industrialists
+		}
+		earliest_usage_date = 1898.1.1
+		latest_usage_date = 1917.10.10
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_fabrica_da_pedra }
+		earliest_usage_date = 1890.1.1
+		latest_usage_date = 1925.1.1
+	}
+}
+
+BRZ_santos_dumont = {
+	first_name = Alberto
+	last_name = brz_Santos_Dumont
+	female = no
+	historical = yes
+	birth_date = 1873.7.20
+	role = character_role_politician
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_pacifist
+	home_region = STATE_MINAS_GERAIS
+	traits = {
+		engineer
+		innovative
+		charismatic
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1901.1.1
+		latest_usage_date = 1932.7.23
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_aviacao_galeao }
+		earliest_usage_date = 1901.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+# Fallback de Irineu Evangelista de Sousa para eventos da Era Maua
+BRZ_mod_visconde_maua = {
+	first_name = brz_Irineu_Evangelista
+	last_name = brz_de_Sousa_Maua
+	female = no
+	historical = yes
+	birth_date = 1813.12.28
+	role = character_role_politician
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_reformer
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		meticulous
+		expert_entrepreneur
+		basic_diplomat
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_lloyd_brasileiro }
+		earliest_usage_date = 1845.1.1
+		latest_usage_date = 1890.1.1
+	}
+}
+
+BRZ_oswaldo_cruz = {
+	first_name = brz_Oswaldo
+	last_name = brz_Cruz
+	female = no
+	historical = yes
+	birth_date = 1872.8.5
+	role = character_role_politician
+	culture = cu:paulista
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_SAO_PAULO
+	traits = {
+		erudite
+		meticulous
+		innovative
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+			NOT = { any_scope_character = { has_template = BRZ_oswaldo_cruz } }
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1899.1.1
+		latest_usage_date = 1917.2.11
+	}
+}
+
+BRZ_vital_brazil = {
+	first_name = brz_Vital
+	last_name = brz_Brazil
+	female = no
+	historical = yes
+	birth_date = 1865.4.28
+	role = character_role_politician
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_MINAS_GERAIS
+	traits = {
+		erudite
+		meticulous
+		persistent
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1899.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+BRZ_fernando_de_azevedo = {
+	first_name = Fernando
+	last_name = brz_de_Azevedo
+	female = no
+	historical = yes
+	birth_date = 1894.4.2
+	role = character_role_politician
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_MINAS_GERAIS
+	traits = {
+		literary
+		erudite
+		charismatic
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1924.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+BRZ_roquette_pinto = {
+	first_name = brz_Edgar
+	last_name = brz_Roquette_Pinto
+	female = no
+	historical = yes
+	birth_date = 1884.9.25
+	role = character_role_politician
+	culture = cu:brazilian
+	religion = rel:atheist
+	interest_group = ig_intelligentsia
+	ideology = ideology_humanitarian
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		erudite
+		innovative
+		charismatic
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1912.1.1
+		latest_usage_date = 1936.1.1
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_radio_nacional }
+		earliest_usage_date = 1912.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+BRZ_helena_antipoff = {
+	first_name = brz_Helena
+	last_name = brz_Antipoff
+	female = yes
+	historical = yes
+	birth_date = 1892.3.25
+	is_agitator = yes
+	culture = cu:russian
+	religion = rel:orthodox
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_MINAS_GERAIS
+	traits = {
+		erudite
+		persistent
+		inspirational_orator
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1928.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+BRZ_rui_barbosa = {
+	first_name = brz_Rui
+	last_name = brz_Barbosa
+	female = no
+	historical = yes
+	birth_date = 1849.11.5
+	role = character_role_politician
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_BAHIA
+	traits = {
+		erudite
+		inspirational_orator
+		meticulous
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+			NOT = { has_dlc_feature = rp1_content }
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1882.1.1
+		latest_usage_date = 1923.3.1
+	}
+}
+
+# --- V13: Escritoras e Figuras Historicas da Literatura Brasileira ---
+
+BRZ_nisia_floresta = {
+	first_name = brz_Nisia
+	last_name = brz_Floresta
+	female = yes
+	historical = yes
+	birth_date = 1810.10.12
+	is_agitator = yes
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_feminist
+	home_region = STATE_RIO_GRANDE_DO_NORTE
+	traits = {
+		literary
+		erudite
+		inspirational_orator
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1850.1.1
+		latest_usage_date = 1885.4.24
+	}
+}
+
+BRZ_narcisa_amalia = {
+	first_name = brz_Narcisa
+	last_name = brz_Amalia
+	female = yes
+	historical = yes
+	birth_date = 1852.4.3
+	is_agitator = yes
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_abolitionist
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		literary
+		romantic
+		brave
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1872.1.1
+		latest_usage_date = 1924.6.24
+	}
+}
+
+BRZ_julia_lopes_almeida = {
+	first_name = brz_Julia
+	last_name = brz_Lopes_Almeida
+	female = yes
+	historical = yes
+	birth_date = 1862.9.24
+	is_agitator = yes
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		literary
+		erudite
+		persistent
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1889.1.1
+		latest_usage_date = 1934.5.30
+	}
+}
+
+BRZ_mod_euclides_da_cunha = {
+	first_name = brz_Euclides
+	last_name = brz_da_Cunha
+	female = no
+	historical = yes
+	birth_date = 1866.1.20
+	is_agitator = yes
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		literary
+		engineer
+		erudite
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+			NOT = { has_dlc_feature = rp1_content }
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1896.1.1
+		latest_usage_date = 1909.8.15
+	}
+}
+
+BRZ_joao_candido = {
+	first_name = brz_Joao
+	last_name = brz_Candido
+	female = no
+	historical = yes
+	birth_date = 1880.6.24
+	is_agitator = yes
+	culture = cu:afro_brazilian
+	religion = rel:catholic
+	interest_group = ig_trade_unions
+	ideology = ideology_radical
+	home_region = STATE_RIO_GRANDE_DO_SUL
+	traits = {
+		brave
+		charismatic
+		persistent
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_trade_unions
+		}
+		earliest_usage_date = 1910.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+BRZ_rachel_de_queiroz = {
+	first_name = brz_Rachel
+	last_name = brz_de_Queiroz
+	female = yes
+	historical = yes
+	birth_date = 1910.11.17
+	is_agitator = yes
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_trade_unions
+	ideology = ideology_humanitarian
+	home_region = STATE_CEARA
+	traits = {
+		literary
+		firebrand
+		brave
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_trade_unions
+		}
+		earliest_usage_date = 1930.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+# --- V18: 10 Figuras Historicas Lendarias do Brasil (zero colisao com vanilla country_brz.txt) ---
+
+BRZ_machado_de_assis = {
+	first_name = brz_Joaquim_Maria
+	last_name = brz_Machado_de_Assis
+	female = no
+	historical = yes
+	birth_date = 1839.6.21
+	role = character_role_politician
+	culture = cu:afro_brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		literary
+		erudite
+		meticulous
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1875.1.1
+		latest_usage_date = 1908.9.29
+	}
+}
+
+BRZ_chiquinha_gonzaga = {
+	first_name = brz_Chiquinha
+	last_name = brz_Gonzaga
+	female = yes
+	historical = yes
+	birth_date = 1847.10.17
+	is_agitator = yes
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_abolitionist
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		literary
+		charismatic
+		brave
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1877.1.1
+		latest_usage_date = 1935.2.28
+	}
+}
+
+BRZ_francisco_matarazzo = {
+	first_name = brz_Francisco
+	last_name = brz_Matarazzo
+	female = no
+	historical = yes
+	birth_date = 1854.3.9
+	role = character_role_politician
+	culture = cu:north_italian
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_market_liberal
+	home_region = STATE_SAO_PAULO
+	traits = {
+		expert_entrepreneur
+		meticulous
+		persistent
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_industrialists
+		}
+		earliest_usage_date = 1890.1.1
+		latest_usage_date = 1936.1.1
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_matarazzo }
+		earliest_usage_date = 1885.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+BRZ_landell_de_moura = {
+	first_name = brz_Roberto
+	last_name = brz_Landell_de_Moura
+	female = no
+	historical = yes
+	birth_date = 1861.1.21
+	is_agitator = yes
+	culture = cu:sulista
+	religion = rel:catholic
+	interest_group = ig_devout
+	ideology = ideology_reformer
+	home_region = STATE_RIO_GRANDE_DO_SUL
+	traits = {
+		erudite
+		engineer
+		innovative
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_devout
+		}
+		earliest_usage_date = 1893.1.1
+		latest_usage_date = 1928.6.30
+	}
+}
+
+BRZ_placido_de_castro = {
+	first_name = brz_Placido
+	last_name = brz_de_Castro
+	female = no
+	historical = yes
+	birth_date = 1873.12.12
+	is_general = yes
+	commander_rank = default
+	culture = cu:sulista
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_republican_leader
+	home_region = STATE_RIO_GRANDE_DO_SUL
+	traits = {
+		forest_commander
+		brave
+		explorer
+	}
+	commander_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		role = general
+		earliest_usage_date = 1899.1.1
+		latest_usage_date = 1908.8.11
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_borracha_amazonas }
+		earliest_usage_date = 1895.1.1
+		latest_usage_date = 1920.1.1
+	}
+}
+
+BRZ_carlos_chagas = {
+	first_name = brz_Carlos
+	last_name = brz_Chagas
+	female = no
+	historical = yes
+	birth_date = 1879.7.9
+	role = character_role_politician
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_MINAS_GERAIS
+	traits = {
+		innovative
+		erudite
+		meticulous
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1909.1.1
+		latest_usage_date = 1934.11.8
+	}
+}
+
+BRZ_lima_barreto = {
+	first_name = brz_Afonso
+	last_name = brz_Lima_Barreto
+	female = no
+	historical = yes
+	birth_date = 1881.5.13
+	is_agitator = yes
+	culture = cu:afro_brazilian
+	religion = rel:catholic
+	interest_group = ig_trade_unions
+	ideology = ideology_radical
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		literary
+		firebrand
+		persistent
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_trade_unions
+		}
+		earliest_usage_date = 1909.1.1
+		latest_usage_date = 1922.11.1
+	}
+}
+
+BRZ_bertha_lutz = {
+	first_name = brz_Bertha
+	last_name = brz_Lutz
+	female = yes
+	historical = yes
+	birth_date = 1894.8.2
+	is_agitator = yes
+	culture = cu:paulista
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_feminist
+	home_region = STATE_SAO_PAULO
+	traits = {
+		erudite
+		inspirational_orator
+		persistent
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1919.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+BRZ_anisio_teixeira = {
+	first_name = brz_Anisio
+	last_name = brz_Teixeira
+	female = no
+	historical = yes
+	birth_date = 1900.7.12
+	role = character_role_politician
+	culture = cu:nordestino
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_BAHIA
+	traits = {
+		erudite
+		innovative
+		charismatic
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1924.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+BRZ_padre_cicero = {
+	first_name = brz_Cicero
+	last_name = brz_Romao_Batista
+	female = no
+	historical = yes
+	birth_date = 1844.3.24
+	role = character_role_politician
+	culture = cu:nordestino
+	religion = rel:catholic
+	interest_group = ig_devout
+	ideology = ideology_brz_coronelista
+	home_region = STATE_CEARA
+	traits = {
+		charismatic
+		persistent
+		pious
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_devout
+		}
+		earliest_usage_date = 1889.1.1
+		latest_usage_date = 1934.7.20
+	}
+}
+
+BRZ_dragao_do_mar = {
+	first_name = brz_Francisco_Jose
+	last_name = brz_Dragao_do_Mar
+	female = no
+	historical = yes
+	birth_date = 1839.4.15
+	is_agitator = yes
+	culture = cu:afro_brazilian
+	religion = rel:catholic
+	interest_group = ig_trade_unions
+	ideology = ideology_abolitionist
+	home_region = STATE_CEARA
+	traits = {
+		brave
+		charismatic
+		inspirational_orator
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+			NOT = { has_law_or_variant = law_type:law_slavery_banned }
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_trade_unions
+		}
+		earliest_usage_date = 1880.1.1
+		latest_usage_date = 1914.3.5
+	}
+}
+
+BRZ_jose_de_alencar = {
+	first_name = brz_Jose
+	last_name = brz_de_Alencar
+	female = no
+	historical = yes
+	birth_date = 1829.5.1
+	role = character_role_politician
+	culture = cu:nordestino
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_royalist
+	home_region = STATE_CEARA
+	traits = {
+		literary
+		romantic
+		erudite
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1857.1.1
+		latest_usage_date = 1877.12.12
+	}
+}
+
+# V23: Heitor Villa-Lobos (compositor do Canto Orfeonico)
+BRZ_heitor_villa_lobos = {
+	first_name = brz_Heitor
+	last_name = brz_Villa_Lobos
+	female = no
+	historical = yes
+	birth_date = 1887.3.5
+	is_agitator = yes
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_brz_trabalhista
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		literary
+		charismatic
+		innovative
+	}
+	agitator_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		interest_group_trigger = {
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1920.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+# V25: Almirante Alexandrino de Alencar (arquiteto do Programa Naval de 1904)
+BRZ_alexandrino_alencar = {
+	first_name = brz_Alexandrino
+	last_name = brz_de_Alencar
+	female = no
+	historical = yes
+	birth_date = 1848.10.12
+	is_admiral = yes
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_jingoist_leader
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		experienced_naval_commander
+		innovative
+		meticulous
+	}
+	commander_usage = {
+		country_trigger = {
+			c:BRZ ?= THIS
+		}
+		role = admiral
+		earliest_usage_date = 1898.1.1
+		latest_usage_date = 1926.4.18
+	}
+}
+
+# V27: 8 Executivos Historicos (completando 14/14 companhias brasileiras com CEO historico — total 42 personagens!)
+BRZ_antonio_prado = {
+	first_name = brz_Antonio
+	last_name = brz_da_Silva_Prado
+	female = no
+	historical = yes
+	birth_date = 1840.2.25
+	culture = cu:paulista
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_market_liberal
+	home_region = STATE_SAO_PAULO
+	traits = {
+		expert_entrepreneur
+		meticulous
+		basic_diplomat
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_casa_santos }
+		earliest_usage_date = 1865.1.1
+		latest_usage_date = 1929.4.23
+	}
+}
+
+BRZ_teofilo_ottoni = {
+	first_name = brz_Teofilo
+	last_name = brz_Ottoni
+	female = no
+	historical = yes
+	birth_date = 1807.11.27
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_reformer
+	home_region = STATE_MINAS_GERAIS
+	traits = {
+		basic_entrepreneur
+		innovative
+		persistent
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_central_do_brasil }
+		earliest_usage_date = 1845.1.1
+		latest_usage_date = 1875.1.1
+	}
+}
+
+BRZ_roberto_simonsen = {
+	first_name = brz_Roberto
+	last_name = brz_Simonsen
+	female = no
+	historical = yes
+	birth_date = 1889.2.18
+	culture = cu:paulista
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_brz_trabalhista
+	home_region = STATE_SAO_PAULO
+	traits = {
+		expert_entrepreneur
+		engineer
+		erudite
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_vale_itabira }
+		earliest_usage_date = 1915.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+BRZ_monteiro_lobato = {
+	first_name = brz_Jose
+	last_name = brz_Monteiro_Lobato
+	female = no
+	historical = yes
+	birth_date = 1882.4.18
+	is_agitator = yes
+	culture = cu:paulista
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_modernizer_leader
+	home_region = STATE_SAO_PAULO
+	traits = {
+		literary
+		innovative
+		firebrand
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_petrobras }
+		earliest_usage_date = 1918.1.1
+		latest_usage_date = 1936.1.1
+	}
+	agitator_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		interest_group_trigger = { is_interest_group_type = ig_industrialists }
+		earliest_usage_date = 1924.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+BRZ_baptiste_garnier = {
+	first_name = brz_Baptiste_Louis
+	last_name = brz_Garnier
+	female = no
+	historical = yes
+	birth_date = 1823.3.4
+	culture = cu:french
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		literary
+		meticulous
+		basic_entrepreneur
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_editora_garnier }
+		earliest_usage_date = 1844.1.1
+		latest_usage_date = 1893.10.1
+	}
+}
+
+BRZ_hermann_hering = {
+	first_name = brz_Hermann
+	last_name = brz_Hering
+	female = no
+	historical = yes
+	birth_date = 1835.10.27
+	culture = cu:north_german
+	religion = rel:protestant
+	interest_group = ig_industrialists
+	ideology = ideology_market_liberal
+	home_region = STATE_SANTA_CATARINA
+	traits = {
+		expert_entrepreneur
+		persistent
+		meticulous
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_hering }
+		earliest_usage_date = 1875.1.1
+		latest_usage_date = 1915.5.11
+	}
+}
+
+BRZ_francisco_esberard = {
+	first_name = brz_Francisco
+	last_name = brz_Esberard
+	female = no
+	historical = yes
+	birth_date = 1844.5.15
+	culture = cu:french
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_market_liberal
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		basic_entrepreneur
+		engineer
+		innovative
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_esberard }
+		earliest_usage_date = 1880.1.1
+		latest_usage_date = 1920.1.1
+	}
+}
+
+BRZ_louis_bucher = {
+	first_name = brz_Louis
+	last_name = brz_Bucher
+	female = no
+	historical = yes
+	birth_date = 1846.7.10
+	culture = cu:south_german
+	religion = rel:protestant
+	interest_group = ig_industrialists
+	ideology = ideology_market_liberal
+	home_region = STATE_SAO_PAULO
+	traits = {
+		basic_entrepreneur
+		ambitious
+		persistent
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_antarctica }
+		earliest_usage_date = 1882.1.1
+		latest_usage_date = 1922.1.1
+	}
+}

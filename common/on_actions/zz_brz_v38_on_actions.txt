@@ -1,0 +1,34 @@
+﻿# Pulsos anuais reativos V38 (Portugal, escolhas do jogador e toponimia dinamica)
+
+on_yearly_pulse_country = {
+	on_actions = {
+		brz_v38_reactive_yearly_action
+	}
+}
+
+brz_v38_reactive_yearly_action = {
+	trigger = {
+		c:BRZ ?= this
+	}
+	events = {
+		brz_v38.1
+		brz_v38.2
+		brz_v38.3
+		brz_v38.4
+		brz_v38.5
+		brz_v38.6
+		brz_v38.7
+		brz_v38.8
+		brz_v38.9
+		brz_v38.10
+		brz_v38.11
+		brz_v38.12
+		brz_v38.13
+		brz_v38.14
+		brz_v38.15
+		brz_v38.16
+		brz_v38.19
+		brz_v38.20
+		brz_v38.21
+	}
+}

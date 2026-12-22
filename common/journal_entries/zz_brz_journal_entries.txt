@@ -1,0 +1,480 @@
+﻿# 3 Entradas de Diario unificadas do Brasil (Economia, Ciencia & Sociedade, Territorio & Soberania — zero redundancia)
+
+je_brz_era_maua = {
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	group = je_group_brz_progresso_industrial
+
+	activation_description = {
+		always = yes
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+
+	is_shown_in_lobby = {
+		c:BRZ ?= THIS
+	}
+
+	is_shown_when_inactive = {
+		c:BRZ ?= THIS
+	}
+
+	possible = {
+		c:BRZ ?= THIS
+	}
+
+	scripted_progress_bar = brz_industrializacao_progress_bar
+
+	scripted_button = brz_btn_banco_do_brasil
+	scripted_button = brz_btn_tarifa_alves_branco
+	scripted_button = brz_btn_ponta_da_areia
+	scripted_button = brz_btn_escola_de_minas
+	scripted_button = brz_btn_convenio_taubate
+	scripted_button = brz_btn_polo_borracha
+	scripted_button = brz_btn_fundar_csn
+	scripted_button = brz_btn_projeto_itaipu
+	scripted_button = brz_btn_estacao_da_luz
+	scripted_button = brz_btn_v31_prospeccao_enxofre
+	scripted_button = brz_btn_v31_garantia_ferroviaria
+	scripted_button = brz_btn_v31_pracas_comercio
+
+	on_monthly_pulse = {
+		events = {
+			brz_hist.4
+			brz_hist.5
+			brz_hist.28
+			brz_hist.30
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = brz_industrializacao_bar_full_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(brz_industrializacao_progress_bar)" >= 100
+				}
+			}
+			custom_tooltip = {
+				text = brz_alves_branco_complete_tt
+				has_variable = brz_tarifa_alves_branco_done
+			}
+			custom_tooltip = {
+				text = brz_ponta_da_areia_complete_tt
+				has_variable = brz_ponta_da_areia_done
+			}
+			custom_tooltip = {
+				text = brz_escola_de_minas_complete_tt
+				has_variable = brz_escola_de_minas_done
+			}
+		}
+		effect = {
+			trigger_event = { id = brz_hist.10 popup = yes }
+			show_as_tooltip = {
+				add_modifier = {
+					name = brz_modifier_gigante_industrial
+				}
+			}
+		}
+	}
+
+	weight = 100
+}
+
+je_brz_ensino_superior = {
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	group = je_group_brz_ciencia_cultura
+
+	activation_description = {
+		always = yes
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+
+	is_shown_in_lobby = {
+		c:BRZ ?= THIS
+	}
+
+	is_shown_when_inactive = {
+		c:BRZ ?= THIS
+	}
+
+	possible = {
+		c:BRZ ?= THIS
+	}
+
+	scripted_progress_bar = brz_ensino_superior_progress_bar
+
+	scripted_button = brz_btn_academias_imperiais
+	scripted_button = brz_btn_manguinhos_butantan
+	scripted_button = brz_btn_castelo_manguinhos
+	scripted_button = brz_btn_universidade_rio
+	scripted_button = brz_btn_fundar_usp
+
+	on_monthly_pulse = {
+		events = {
+			brz_hist.16
+			brz_hist.29
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = brz_ensino_bar_full_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(brz_ensino_superior_progress_bar)" >= 100
+				}
+			}
+			custom_tooltip = {
+				text = brz_usp_founded_tt
+				has_variable = brz_usp_founded_done
+			}
+			custom_tooltip = {
+				text = brz_usp_built_tt
+				any_scope_state = {
+					state_region = s:STATE_SAO_PAULO
+					any_scope_building = {
+						is_building_type = building_usp
+						level >= 1
+					}
+				}
+			}
+		}
+		effect = {
+			trigger_event = { id = brz_hist.19 popup = yes }
+			show_as_tooltip = {
+				add_modifier = {
+					name = brz_modifier_potencia_cientifica
+				}
+			}
+		}
+	}
+
+	weight = 90
+}
+
+je_brz_sertoes_fronteiras = {
+	icon = "gfx/interface/icons/event_icons/brz_je_integracao_nacional.dds"
+
+	group = je_group_brz_territorio_diplomacia
+
+	activation_description = {
+		always = yes
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+
+	is_shown_in_lobby = {
+		c:BRZ ?= THIS
+	}
+
+	is_shown_when_inactive = {
+		c:BRZ ?= THIS
+	}
+
+	possible = {
+		c:BRZ ?= THIS
+	}
+
+	scripted_progress_bar = brz_integracao_progress_bar
+
+	scripted_button = brz_btn_navegacao_fluvial
+	scripted_button = brz_btn_comissao_rondon
+	scripted_button = brz_btn_angiquinho
+	scripted_button = brz_btn_marcha_oeste
+	scripted_button = brz_btn_missao_cruls_capital
+	scripted_button = brz_btn_teatro_amazonas
+	scripted_button = brz_btn_dreadnoughts_minas_geraes
+	scripted_button = brz_btn_reivindicar_cisplatina
+	scripted_button = brz_btn_reivindicar_cone_sul
+	scripted_button = brz_btn_poder_moderador
+	scripted_button = brz_btn_proclamar_grande_brasil
+	scripted_button = brz_btn_v31_marcha_pacifico
+
+	on_monthly_pulse = {
+		events = {
+			brz_hist.8
+			brz_hist.9
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = brz_integracao_bar_full_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(brz_integracao_progress_bar)" >= 100
+				}
+			}
+			custom_tooltip = {
+				text = brz_navegacao_fluvial_complete_tt
+				has_variable = brz_navegacao_fluvial_done
+			}
+			custom_tooltip = {
+				text = brz_comissao_rondon_complete_tt
+				has_variable = brz_comissao_rondon_done
+			}
+			custom_tooltip = {
+				text = brz_angiquinho_complete_tt
+				has_variable = brz_angiquinho_done
+			}
+			custom_tooltip = {
+				text = brz_marcha_oeste_complete_tt
+				has_variable = brz_marcha_oeste_done
+			}
+			any_scope_state = {
+				state_region = s:STATE_AMAZONAS
+				is_incorporated = yes
+			}
+			any_scope_state = {
+				state_region = s:STATE_PARA
+				is_incorporated = yes
+			}
+		}
+		effect = {
+			trigger_event = { id = brz_hist.12 popup = yes }
+			show_as_tooltip = {
+				add_modifier = {
+					name = brz_modifier_oiapoque_chui
+				}
+			}
+		}
+	}
+
+	weight = 85
+}
+
+# V19: Entrada de Diario #4 — A Diplomacia de Rio Branco & As Fronteiras do Brasil
+je_brz_diplomacia_fronteiras = {
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	group = je_group_brz_territorio_diplomacia
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		c:BRZ ?= THIS
+		game_date >= 1870.1.1
+	}
+
+	possible = {
+		c:BRZ ?= THIS
+		OR = {
+			game_date >= 1880.1.1
+			has_technology_researched = nationalism
+		}
+	}
+
+	scripted_progress_bar = brz_diplomacia_progress_bar
+
+	scripted_button = brz_btn_questao_palmas
+	scripted_button = brz_btn_questao_amapa
+	scripted_button = brz_btn_madeira_mamore
+	scripted_button = brz_btn_pacto_abc
+
+	on_monthly_pulse = {
+		events = {
+			brz_hist.68
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = brz_diplomacia_bar_full_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(brz_diplomacia_progress_bar)" >= 100
+				}
+			}
+			custom_tooltip = {
+				text = brz_palmas_complete_tt
+				has_variable = brz_questao_palmas_done
+			}
+			custom_tooltip = {
+				text = brz_amapa_complete_tt
+				has_variable = brz_questao_amapa_done
+			}
+			custom_tooltip = {
+				text = brz_pacto_abc_complete_tt
+				has_variable = brz_pacto_abc_done
+			}
+		}
+		effect = {
+			trigger_event = { id = brz_hist.71 popup = yes }
+			show_as_tooltip = {
+				add_modifier = {
+					name = brz_mod_legado_itamaraty
+				}
+			}
+		}
+	}
+
+	weight = 80
+}
+
+# V19: Entrada de Diario #5 — Alma do Brasil Moderno (Cultura, Radio, Futebol & Cidadania)
+je_brz_brasil_moderno = {
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	group = je_group_brz_ciencia_cultura
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		c:BRZ ?= THIS
+		OR = {
+			game_date >= 1875.1.1
+			has_technology_researched = realism
+		}
+	}
+
+	possible = {
+		c:BRZ ?= THIS
+		OR = {
+			game_date >= 1888.1.1
+			has_technology_researched = realism
+		}
+	}
+
+	scripted_progress_bar = brz_brasilidade_progress_bar
+
+	scripted_button = brz_btn_fundar_abl
+	scripted_button = brz_btn_samba_patrimonio
+	scripted_button = brz_btn_radio_sociedade
+	scripted_button = brz_btn_resposta_historica
+	scripted_button = brz_btn_sufragio_feminino
+	scripted_button = brz_btn_pioneiros_educacao
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = brz_brasilidade_bar_full_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(brz_brasilidade_progress_bar)" >= 100
+				}
+			}
+			custom_tooltip = {
+				text = brz_abl_complete_tt
+				has_variable = brz_abl_done
+			}
+			custom_tooltip = {
+				text = brz_radio_complete_tt
+				has_variable = brz_radio_sociedade_done
+			}
+			custom_tooltip = {
+				text = brz_samba_complete_tt
+				has_variable = brz_samba_done
+			}
+		}
+		effect = {
+			trigger_event = { id = brz_hist.78 popup = yes }
+			show_as_tooltip = {
+				add_modifier = {
+					name = brz_mod_alma_brasil_moderno
+				}
+			}
+		}
+	}
+
+	weight = 75
+}
+
+# V25: Entrada de Diario #6 — Soberania do Atlantico Sul (Armada & Exercito Moderno)
+je_brz_armada_e_exercito = {
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	group = je_group_brz_soberania_atlantica
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		c:BRZ ?= THIS
+		OR = {
+			game_date >= 1855.1.1
+			has_technology_researched = ironclad_tech
+			has_technology_researched = general_staff
+		}
+	}
+
+	possible = {
+		c:BRZ ?= THIS
+		OR = {
+			game_date >= 1860.1.1
+			has_technology_researched = ironclad_tech
+			has_technology_researched = general_staff
+		}
+	}
+
+	scripted_progress_bar = brz_armada_progress_bar
+
+	scripted_button = brz_btn_arsenal_marinha
+	scripted_button = brz_btn_escola_praia_vermelha
+	scripted_button = brz_btn_programa_naval_1904
+	scripted_button = brz_btn_reforma_hermes_exercito
+	scripted_button = brz_btn_aviacao_naval_galeao
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = brz_armada_bar_full_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(brz_armada_progress_bar)" >= 100
+				}
+			}
+			custom_tooltip = {
+				text = brz_arsenal_complete_tt
+				has_variable = brz_arsenal_marinha_done
+			}
+			custom_tooltip = {
+				text = brz_praia_vermelha_complete_tt
+				has_variable = brz_praia_vermelha_done
+			}
+			custom_tooltip = {
+				text = brz_reforma_hermes_complete_tt
+				has_variable = brz_reforma_hermes_done
+			}
+		}
+		effect = {
+			trigger_event = { id = brz_hist.126 popup = yes }
+			show_as_tooltip = {
+				add_modifier = {
+					name = brz_mod_guardiao_atlantico_sul
+				}
+			}
+		}
+	}
+
+	weight = 70
+}

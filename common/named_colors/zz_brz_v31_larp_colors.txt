@@ -1,0 +1,4 @@
+﻿colors = {
+	brz_ursal_crimson = hsv360 { 356 82 58 }
+	brz_atlantic_royal_purple = hsv360 { 228 68 48 }
+}

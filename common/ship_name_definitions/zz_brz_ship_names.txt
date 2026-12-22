@@ -1,0 +1,173 @@
+﻿# Nomes historicos da Marinha do Brasil (V25 — aditivo, sem alterar ordem dos navios iniciais de 1836)
+
+ship_names_brz_modern_capital_ships = {
+	name = "shipname_default_format"
+	selection_weight = 8
+	country = BRZ
+
+	allowed_ship_types = {
+		ship_type_ship_of_the_line
+		ship_type_early_ironclad
+		ship_type_modern_ironclad
+		ship_type_pre_dreadnought
+		ship_type_dreadnought
+		ship_type_super_dreadnought
+	}
+
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_brz_minas_geraes
+				sn_brz_sao_paulo
+				sn_brz_rio_de_janeiro
+				sn_brz_riachuelo
+				sn_brz_aquidaba
+				sn_brz_brasil
+				sn_brz_independencia
+				sn_brz_marechal_deodoro
+				sn_brz_marechal_floriano
+				sn_brz_tamandare
+				sn_brz_almirante_barroso
+				sn_brz_duque_de_caxias
+				sn_brz_princesa_isabel
+				sn_brz_dom_pedro_i
+				sn_brz_cruzeiro_do_sul
+				sn_brz_sete_de_setembro
+				sn_brz_guanabara
+				sn_brz_ypiranga
+			}
+		}
+	}
+}
+
+ship_names_brz_modern_cruisers = {
+	name = "shipname_default_format"
+	selection_weight = 8
+	country = BRZ
+
+	allowed_ship_types = {
+		ship_type_frigate
+		ship_type_iron_frigate
+		ship_type_protected_cruiser
+		ship_type_armored_cruiser
+		ship_type_light_cruiser
+		ship_type_early_troop_ship
+		ship_type_troop_ship
+	}
+
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_brz_bahia
+				sn_brz_rio_grande_do_sul
+				sn_brz_republica
+				sn_brz_tiradentes
+				sn_brz_benjamin_constant
+				sn_brz_paysandu
+				sn_brz_amazonas
+				sn_brz_parnaiba
+				sn_brz_trajano
+				sn_brz_niteroi
+				sn_brz_recife
+				sn_brz_salvador
+				sn_brz_belem
+				sn_brz_fortaleza
+				sn_brz_mariz_e_barros
+				sn_brz_cabral
+			}
+		}
+	}
+}
+
+ship_names_brz_escorts_and_monitors = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = BRZ
+
+	allowed_ship_types = {
+		ship_type_monitor
+		ship_type_coastal_defense_ship
+		ship_type_torpedo_boat
+		ship_type_torpedo_boat_destroyer
+		ship_type_destroyer
+		ship_type_supply_ship
+	}
+
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_brz_para
+				sn_brz_piaui
+				sn_brz_mato_grosso
+				sn_brz_santa_catarina
+				sn_brz_alagoas
+				sn_brz_sergipe
+				sn_brz_parana
+				sn_brz_rio_grande_do_norte
+				sn_brz_maranhao
+				sn_brz_paraiba
+				sn_brz_humaita
+				sn_brz_marcilio_dias
+				sn_brz_greenhalgh
+				sn_brz_babitonga
+			}
+		}
+	}
+}
+
+ship_names_brz_submarines_and_carriers = {
+	name = "shipname_default_format"
+	selection_weight = 10
+	country = BRZ
+
+	allowed_ship_types = {
+		ship_type_submarine
+		ship_type_seaplane_tender
+		ship_type_aircraft_carrier
+	}
+
+	properties = {
+		{
+			type = custom_text
+			key = "PREFIX"
+			is_prefix = yes
+			custom_text = "ship_prefix_blank"
+		}
+		{
+			type = name_list
+			key = "SHIP_NAMESAKE"
+			name_list = {
+				sn_brz_santos_dumont
+				sn_brz_tupy
+				sn_brz_tymbira
+				sn_brz_tamoyo
+				sn_brz_tamoio
+				sn_brz_atlantico
+			}
+		}
+	}
+}

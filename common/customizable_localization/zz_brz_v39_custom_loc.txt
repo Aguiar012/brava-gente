@@ -1,0 +1,60 @@
+﻿# V39: Localizacao Dinamica (nome real da capital e forma de governo atual)
+
+brz_v39_capital_name = {
+	type = country
+
+	text = {
+		trigger = {
+			capital ?= { state_region = s:STATE_GOIAS }
+			has_variable = brz_v38_planalto_renamed
+		}
+		localization_key = brz_cloc_cap_planalto
+	}
+
+	text = {
+		trigger = {
+			capital ?= { state_region = s:STATE_SAO_PAULO }
+		}
+		localization_key = brz_cloc_cap_sp
+	}
+
+	text = {
+		trigger = {
+			capital ?= { state_region = s:STATE_BAHIA }
+		}
+		localization_key = brz_cloc_cap_salvador
+	}
+
+	text = {
+		localization_key = brz_cloc_cap_rio
+	}
+}
+
+brz_v39_regime_head = {
+	type = country
+
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_theocracy
+		}
+		localization_key = brz_cloc_reg_teocracia
+	}
+
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_council_republic
+		}
+		localization_key = brz_cloc_reg_conselho
+	}
+
+	text = {
+		trigger = {
+			country_has_monarchy_law = yes
+		}
+		localization_key = brz_cloc_reg_coroa
+	}
+
+	text = {
+		localization_key = brz_cloc_reg_republica
+	}
+}

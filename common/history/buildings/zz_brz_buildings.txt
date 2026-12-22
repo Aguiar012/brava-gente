@@ -1,0 +1,192 @@
+﻿# Infraestrutura historica ausente no setup vanilla de 1836 (sem colisao com edificios existentes no mesmo estado)
+BUILDINGS = {
+	s:STATE_RIO_DE_JANEIRO = {
+		region_state:BRZ = {
+			# Arsenal de Marinha da Corte
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					country = {
+						country = "c:BRZ"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:BRZ"
+						levels = 1
+						region = "STATE_RIO_DE_JANEIRO"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" "pm_automation_disabled" }
+			}
+		}
+	}
+	s:STATE_SAO_PAULO = {
+		region_state:BRZ = {
+			create_building = {
+				building = "building_construction_sector"
+				add_ownership = {
+					country = {
+						country = "c:BRZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_wooden_buildings" }
+			}
+			# Real Fabrica de Ferro Sao Joao de Ipanema (fundada em 1810)
+			create_building = {
+				building = "building_iron_mine"
+				add_ownership = {
+					country = {
+						country = "c:BRZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					building = {
+						type = "building_tooling_workshop"
+						country = "c:BRZ"
+						levels = 1
+						region = "STATE_SAO_PAULO"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_pig_iron" "pm_automation_disabled" }
+			}
+			# V34: Porto de Santos (ausente no vanilla 1836; Faculdade de Direito de SP ja existe no vanilla)
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = {
+						country = "c:BRZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_port" }
+			}
+		}
+	}
+	s:STATE_MINAS_GERAIS = {
+		region_state:BRZ = {
+			create_building = {
+				building = "building_construction_sector"
+				add_ownership = {
+					country = {
+						country = "c:BRZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_wooden_buildings" }
+			}
+			# V34: Praca Mercantil de Ouro Preto (ausente no vanilla 1836)
+			create_building = {
+				building = "building_trade_center"
+				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:BRZ"
+						levels = 1
+						region = "STATE_MINAS_GERAIS"
+					}
+				}
+				reserves = 1
+			}
+		}
+	}
+	s:STATE_MARANHAO = {
+		region_state:BRZ = {
+			# V34: Porto e Praca Comercial de Sao Luis (ausentes no vanilla 1836)
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = {
+						country = "c:BRZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_port" }
+			}
+			create_building = {
+				building = "building_trade_center"
+				activate_production_methods = { "pm_trade_center_trade_quantity_limited" }
+				add_ownership = {
+					building = {
+						type = "building_trade_center"
+						country = "c:BRZ"
+						levels = 1
+						region = "STATE_MARANHAO"
+					}
+				}
+				reserves = 1
+			}
+		}
+	}
+	s:STATE_SANTA_CATARINA = {
+		region_state:BRZ = {
+			# V34: Porto de Nossa Senhora do Desterro (ausente no vanilla 1836)
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = {
+						country = "c:BRZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_port" }
+			}
+		}
+	}
+	s:STATE_BAHIA = {
+		region_state:BRZ = {
+			# Faculdade de Medicina da Bahia (fundada em 1808)
+			create_building = {
+				building = "building_university"
+				add_ownership = {
+					country = {
+						country = "c:BRZ"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_scholastic_education" "pm_secular_academia" }
+			}
+		}
+	}
+	s:STATE_RIO_GRANDE_DO_SUL = {
+		region_state:PNI = {
+			# Jazidas carboniferas do Baixo Jacui (Arroio dos Ratos)
+			create_building = {
+				building = "building_coal_mine"
+				add_ownership = {
+					building = {
+						type = "building_coal_mine"
+						country = "c:PNI"
+						levels = 1
+						region = "STATE_RIO_GRANDE_DO_SUL"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" }
+			}
+		}
+	}
+}

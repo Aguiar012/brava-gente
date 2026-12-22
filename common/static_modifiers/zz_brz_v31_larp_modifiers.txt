@@ -1,0 +1,321 @@
+﻿# Modificadores de Sabor, LARP & Historia Alternativa V31
+
+# Pilar 1: URSAL
+brz_mod_v31_ursal_congresso_operario = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_leverage_generation_mult = 0.25
+	country_liberty_desire_of_subjects_add = -0.10
+	country_prestige_add = 12
+}
+
+brz_mod_v31_ursal_fronte_interna = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.10
+	state_radicals_and_loyalists_from_sol_change_mult = 0.15
+	country_prestige_add = 5
+}
+
+brz_mod_v31_dirigivel_corcovado = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_prestige_add = 8
+	country_tech_spread_mult = 0.10
+}
+
+brz_mod_v31_dirigivel_educacao = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	state_education_access_add = 0.05
+	country_authority_add = 50
+}
+
+brz_mod_v31_automovel_popular_ursal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_automotive_industry_throughput_add = 0.20
+	state_radicals_and_loyalists_from_sol_change_mult = 0.15
+}
+
+brz_mod_v31_frotas_sindicais = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_infrastructure_mult = 0.10
+	building_motor_industry_throughput_add = 0.15
+}
+
+brz_mod_v31_inss_trabalhadores = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_radicals_and_loyalists_from_sol_change_mult = 0.15
+	country_loyalists_from_legitimacy_mult = 0.20
+}
+
+brz_mod_v31_caixas_sindicais = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.08
+	country_authority_add = 40
+}
+
+brz_mod_v31_comites_antifascistas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_authority_add = 75
+	state_turmoil_effects_mult = -0.15
+}
+
+brz_mod_v31_frente_ampla_civil = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_loyalists_from_legitimacy_mult = 0.15
+	country_prestige_add = 4
+}
+
+# Pilar 2: Coroa do Atlantico
+brz_mod_v31_capital_rio_reino_unido = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_migration_pull_mult = 0.35
+	state_infrastructure_add = 15
+	state_standard_of_living_add = 0.5
+}
+
+brz_mod_v31_coroa_atlantico_pais = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 18
+	country_leverage_generation_mult = 0.25
+}
+
+brz_mod_v31_corte_bicefalica = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 14
+	country_leverage_generation_mult = 0.30
+	state_trade_advantage_mult = 0.15
+	country_liberty_desire_of_subjects_add = -0.15
+}
+
+brz_mod_v31_integracao_lusofona_africa = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_assimilation_mult = 0.40
+	state_incorporation_speed_mult = 0.50
+	state_migration_pull_mult = 0.20
+}
+
+brz_mod_v31_comercio_lusofono_atlantico = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.20
+	building_port_throughput_add = 0.15
+	country_prestige_add = 5
+}
+
+brz_mod_v31_triunfo_dupla_coroa = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_authority_add = 100
+	country_loyalists_from_legitimacy_mult = 0.20
+}
+
+brz_mod_v31_federacao_tres_reinos = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_spread_mult = 0.15
+	state_trade_advantage_mult = 0.15
+	country_prestige_add = 16
+}
+
+# Pilar 3: Rumo ao Pacifico & Panama
+brz_mod_v31_ambicao_pacifico = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 5
+	country_infamy_generation_mult = -0.10
+}
+
+brz_mod_v31_protetorado_andino = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_leverage_generation_mult = 0.25
+	country_infamy_generation_mult = -0.15
+	state_trade_advantage_mult = 0.10
+}
+
+brz_mod_v31_bandeira_pacifico = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 16
+	state_trade_advantage_mult = 0.15
+	building_sulfur_mine_throughput_add = 0.15
+	building_gold_mine_throughput_add = 0.15
+}
+
+brz_mod_v31_rotas_transpacificas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.20
+	building_port_throughput_add = 0.15
+	country_prestige_add = 8
+}
+
+brz_mod_v31_istmo_cruzeiro = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_from_navy_power_projection_mult = 0.20
+	state_trade_advantage_mult = 0.20
+	country_bureaucracy_mult = 0.08
+}
+
+brz_mod_v31_zona_franca_istmo = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.25
+	country_prestige_add = 12
+	building_port_throughput_add = 0.15
+}
+
+# Pilar 4: Doutrina do Sul vs. Monroe
+brz_mod_v31_patrulha_hemisferica = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_leverage_generation_mult = 0.20
+	country_prestige_from_navy_power_projection_mult = 0.15
+}
+
+brz_mod_v31_desafio_monroe = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_prestige_add = 7
+	country_leverage_generation_mult = 0.15
+}
+
+brz_mod_v31_diplomacia_continental = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_trade_advantage_mult = 0.10
+	country_infamy_generation_mult = -0.10
+}
+
+brz_mod_v31_ocaso_monroe_prestigio = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 35
+}
+
+brz_mod_v31_doutrina_do_sul = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 18
+	power_bloc_leverage_generation_mult = 0.35
+	country_leverage_generation_mult = 0.25
+}
+
+brz_mod_v31_concerto_americano = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_prestige_add = 25
+	state_trade_advantage_mult = 0.15
+	country_infamy_generation_mult = -0.15
+}
+
+brz_mod_v31_pacto_rio_mexico = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_leverage_generation_mult = 0.20
+	country_prestige_add = 7
+}
+
+brz_mod_v31_comercio_mexico = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.15
+	country_prestige_add = 5
+}
+
+brz_mod_v31_farol_abolicionista = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_ban_slavery_no_infamy_bool = yes
+	country_prestige_add = 16
+	country_leverage_generation_mult = 0.15
+}
+
+brz_mod_v31_santuario_liberdade = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_mass_migration_attraction_mult = 0.25
+	country_prestige_add = 8
+}
+
+# Pilar 5: Africa Brasileira & Isabel Redentora
+brz_mod_v31_agudas_costa_mina = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_assimilation_mult = 0.35
+	state_turmoil_effects_mult = -0.25
+	state_migration_pull_mult = 0.25
+}
+
+brz_mod_v31_ponte_afro_atlantica = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_radicals_and_loyalists_from_sol_change_mult = 0.10
+	country_prestige_add = 5
+}
+
+brz_mod_v31_comercio_agudas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.20
+	building_port_throughput_add = 0.15
+	country_radicals_from_conquest_mult = -0.20
+}
+
+brz_mod_v31_cuba_cruzeiro = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_plantations_throughput_add = 0.15
+	building_port_throughput_add = 0.15
+	state_trade_advantage_mult = 0.15
+}
+
+brz_mod_v31_perola_antilhas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 7
+	state_trade_capacity_mult = 0.10
+}
+
+brz_mod_v31_autonomia_caribenha = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 5
+	country_liberty_desire_of_subjects_add = -0.10
+}
+
+brz_mod_v31_isabel_multicultural = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_enactment_success_chance_law_multicultural_add = 0.25
+	country_enactment_speed_law_multicultural_mult = 0.35
+	country_law_enactment_success_add = 0.10
+}
+
+brz_mod_v31_isabel_gradualismo = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_loyalists_from_legitimacy_mult = 0.20
+	country_enactment_success_chance_law_multicultural_add = 0.10
+	country_authority_add = 50
+}
+
+# Pilar 6: Anti-Border-Gore
+brz_mod_v31_fronteiras_retificadas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_infamy_generation_mult = -0.10
+	country_prestige_add = 5
+}
+
+# Pilar 7: Ponche Verde, Piratini & Desforra de Christie
+brz_mod_v31_ponche_verde_pampas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	building_livestock_ranch_throughput_add = 0.20
+	state_assimilation_mult = 0.15
+	state_infrastructure_add = 10
+}
+
+brz_mod_v31_centralizacao_sul = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_add = 50
+	country_prestige_add = 4
+}
+
+brz_mod_v31_piquetes_piratini = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	building_livestock_ranch_throughput_add = 0.25
+	country_prestige_add = 7
+	unit_offense_mult = 0.10
+}
+
+brz_mod_v31_diplomacia_chimarrao = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 5
+	state_trade_advantage_mult = 0.10
+}
+
+brz_mod_v31_desforra_christie = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 14
+	country_prestige_from_navy_power_projection_mult = 0.15
+}
+
+brz_mod_v31_tratado_londres_christie = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.20
+	country_prestige_add = 12
+	country_minting_mult = 0.08
+}

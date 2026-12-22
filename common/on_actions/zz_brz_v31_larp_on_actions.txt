@@ -1,0 +1,34 @@
+﻿# Pulsos anuais LARP V31 (BRZ e PNI)
+
+on_yearly_pulse_country = {
+	on_actions = {
+		brz_v31_larp_yearly_action
+	}
+}
+
+brz_v31_larp_yearly_action = {
+	trigger = {
+		OR = {
+			c:BRZ ?= this
+			c:PNI ?= this
+		}
+	}
+	events = {
+		brz_v31_larp.2
+		brz_v31_larp.3
+		brz_v31_larp.4
+		brz_v31_larp.5
+		brz_v31_larp.6
+		brz_v31_larp.7
+		brz_v31_larp.8
+		brz_v31_larp.10
+		brz_v31_larp.11
+		brz_v31_larp.14
+		brz_v31_larp.16
+		brz_v31_larp.17
+		brz_v31_larp.18
+		brz_v31_larp.20
+		brz_v31_larp.21
+		brz_v31_larp.22
+	}
+}

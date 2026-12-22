@@ -1,0 +1,472 @@
+﻿# Partidos Politicos Historicos Brasileiros (Victoria 3 1.15.3 — zero overwrites vanilla)
+
+brz_partido_republicano_federal = {
+	color = { 34 139 34 }
+	name = {
+		first_valid = {
+			triggered_desc = {
+				desc = brz_partido_republicano_federal
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+	icon = {
+		default = "/gfx/interface/icons/political_parties/radical.dds"
+	}
+	unlocking_technologies = {
+		egalitarianism
+	}
+	# THIS IS RUN ONLY ONCE AT GAME START
+	valid_for_country = {
+		c:BRZ ?= this
+	}
+	available_for_interest_group = {
+		owner = {
+			c:BRZ ?= this
+			country_has_voting_franchise = yes
+			OR = {
+				NOT = { has_law_or_variant = law_type:law_monarchy }
+				has_technology_researched = political_agitation
+				py:brz_partido_republicano_federal ?= {
+					party_has_members = yes
+				}
+			}
+		}
+		NOR = {
+			is_interest_group_type = ig_devout
+			is_interest_group_type = ig_landowners
+		}
+		leader ?= {
+			NOR = {
+				has_ideology = ideology:ideology_royalist
+				has_ideology = ideology:ideology_traditionalist
+				has_ideology = ideology:ideology_slaver
+				has_ideology = ideology:ideology_fascist
+				has_ideology = ideology:ideology_integralist
+				has_ideology = ideology:ideology_theocrat
+			}
+		}
+	}
+
+	join_weight = {
+		value = {
+			value = -5
+			desc = "base_value"
+		}
+		if = {
+			limit = {
+				leader ?= {
+					OR = {
+						has_ideology = ideology:ideology_republican_leader
+						has_ideology = ideology:ideology_radical
+						has_ideology = ideology:ideology_positivist
+					}
+				}
+			}
+			add = {
+				value = 12
+				desc = "from_republican"
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					NOT = { has_law_or_variant = law_type:law_monarchy }
+				}
+				OR = {
+					is_interest_group_type = ig_intelligentsia
+					is_interest_group_type = ig_petty_bourgeoisie
+					is_interest_group_type = ig_industrialists
+				}
+			}
+			add = {
+				value = 8
+				desc = "from_liberal_republic"
+			}
+		}
+		if = {
+			limit = {
+				leader ?= {
+					OR = {
+						has_ideology = ideology:ideology_reformer
+						has_ideology = ideology:ideology_market_liberal
+						has_ideology = ideology:ideology_brz_tenentista
+					}
+				}
+			}
+			add = {
+				value = 6
+				desc = "from_reformer_republican"
+			}
+		}
+		if = {
+			limit = {
+				is_powerful = yes
+				leader ?= {
+					OR = {
+						has_ideology = ideology:ideology_republican_leader
+						has_ideology = ideology:ideology_positivist
+					}
+				}
+			}
+			add = {
+				value = 8
+				desc = "from_powerful_republican"
+			}
+		}
+		if = {
+			limit = {
+				leader ?= {
+					OR = {
+						has_socialist_ideology = yes
+						has_ideology = ideology:ideology_anarchist
+					}
+				}
+			}
+			add = {
+				value = -20
+				desc = "from_leftist_split"
+			}
+		}
+		if = {
+			limit = {
+				scope:number = 1
+				is_powerful = no
+				ig_counts_as_marginal = no
+			}
+			multiply = {
+				value = 2
+				desc = "from_influential_supporting_member"
+			}
+		}
+		else_if = {
+			limit = {
+				scope:number = 2
+			}
+			multiply = {
+				value = 0.5
+				desc = "from_two_prior_members"
+			}
+		}
+		else_if = {
+			limit = {
+				scope:number >= 3
+			}
+			multiply = {
+				value = 0.0
+				desc = "from_three_or_more_prior_members"
+			}
+		}
+	}
+}
+
+brz_uniao_catolica_brasileira = {
+	color = { 212 175 55 }
+	name = {
+		first_valid = {
+			triggered_desc = {
+				desc = brz_uniao_catolica_brasileira
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+	icon = {
+		default = "/gfx/interface/icons/political_parties/religious.dds"
+	}
+	unlocking_technologies = {
+		empiricism
+	}
+	# THIS IS RUN ONLY ONCE AT GAME START
+	valid_for_country = {
+		c:BRZ ?= this
+	}
+	available_for_interest_group = {
+		owner = {
+			c:BRZ ?= this
+			country_has_voting_franchise = yes
+			NOT = { has_law_or_variant = law_type:law_state_atheism }
+		}
+		OR = {
+			is_interest_group_type = ig_devout
+			leader ?= {
+				OR = {
+					has_ideology = ideology:ideology_traditionalist
+					has_ideology = ideology:ideology_corporatist_leader
+					has_ideology = ideology:ideology_theocrat
+				}
+			}
+		}
+		NOT = {
+			law_stance = {
+				law = law_type:law_total_separation
+				value > neutral
+			}
+		}
+	}
+
+	join_weight = {
+		value = {
+			value = -5
+			desc = "base_value"
+		}
+		if = {
+			limit = {
+				scope:founding_party = no
+				NOT = { is_interest_group_type = ig_devout }
+				OR = {
+					NOT = { exists = owner.py:brz_uniao_catolica_brasileira }
+					owner = {
+						ig:ig_devout ?= {
+							NOT = { is_member_of_party = owner.py:brz_uniao_catolica_brasileira }
+						}
+					}
+				}
+			}
+			add = {
+				value = -20
+				desc = "from_no_devout_in_party"
+			}
+		}
+		if = {
+			limit = {
+				is_interest_group_type = ig_devout
+			}
+			add = {
+				value = 12
+				desc = "from_catholic_clergy"
+			}
+		}
+		if = {
+			limit = {
+				is_interest_group_type = ig_devout
+				is_powerful = yes
+			}
+			add = {
+				value = 10
+				desc = "from_powerful_devout"
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_corporatist
+					leader ?= {
+						OR = {
+							has_ideology = ideology:ideology_corporatist_leader
+							has_ideology = ideology:ideology_traditionalist
+							has_ideology = ideology:ideology_theocrat
+						}
+					}
+				}
+			}
+			add = {
+				value = 10
+				desc = "from_corporatism"
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_total_separation
+				}
+				is_interest_group_type = ig_devout
+			}
+			add = {
+				value = 6
+				desc = "from_secularization_response"
+			}
+		}
+		if = {
+			limit = {
+				scope:number = 1
+				is_powerful = no
+				ig_counts_as_marginal = no
+			}
+			multiply = {
+				value = 2
+				desc = "from_influential_supporting_member"
+			}
+		}
+		else_if = {
+			limit = {
+				scope:number = 2
+			}
+			multiply = {
+				value = 0.5
+				desc = "from_two_prior_members"
+			}
+		}
+		else_if = {
+			limit = {
+				scope:number >= 3
+			}
+			multiply = {
+				value = 0.0
+				desc = "from_three_or_more_prior_members"
+			}
+		}
+	}
+}
+
+brz_federacao_operaria_brasileira = {
+	color = { 165 28 28 }
+	name = {
+		first_valid = {
+			triggered_desc = {
+				desc = brz_federacao_operaria_brasileira
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+	icon = {
+		default = "/gfx/interface/icons/political_parties/anarchist.dds"
+	}
+	unlocking_technologies = {
+		anarchism
+	}
+	# THIS IS RUN ONLY ONCE AT GAME START
+	valid_for_country = {
+		c:BRZ ?= this
+	}
+	available_for_interest_group = {
+		owner = {
+			c:BRZ ?= this
+			country_has_voting_franchise = yes
+			OR = {
+				py:brz_federacao_operaria_brasileira ?= {
+					party_has_members = yes
+				}
+				any_interest_group = {
+					ig_counts_as_marginal = no
+					OR = {
+						is_interest_group_type = ig_trade_unions
+						leader ?= {
+							OR = {
+								has_ideology = ideology:ideology_anarchist
+								has_ideology = ideology:ideology_nihilist
+							}
+						}
+					}
+				}
+			}
+		}
+		OR = {
+			is_interest_group_type = ig_trade_unions
+			leader ?= {
+				OR = {
+					has_ideology = ideology:ideology_anarchist
+					has_ideology = ideology:ideology_nihilist
+				}
+			}
+		}
+	}
+
+	join_weight = {
+		value = {
+			value = -5
+			desc = "base_value"
+		}
+		if = {
+			limit = {
+				leader ?= {
+					has_ideology = ideology:ideology_anarchist
+				}
+			}
+			add = {
+				value = 14
+				desc = "from_anarchy"
+			}
+		}
+		if = {
+			limit = {
+				leader ?= {
+					has_ideology = ideology:ideology_nihilist
+				}
+			}
+			add = {
+				value = 8
+				desc = "from_nihilism"
+			}
+		}
+		if = {
+			limit = {
+				is_powerful = yes
+				leader ?= {
+					has_ideology = ideology:ideology_anarchist
+				}
+			}
+			add = {
+				value = 10
+				desc = "powerful_anarachists"
+			}
+		}
+		if = {
+			limit = {
+				is_interest_group_type = ig_trade_unions
+				leader ?= {
+					OR = {
+						has_ideology = ideology:ideology_anarchist
+						has_ideology = ideology:ideology_brz_trabalhista
+					}
+				}
+			}
+			add = {
+				value = 8
+				desc = "from_syndicalist_labor"
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					OR = {
+						has_law_or_variant = law_type:law_censorship
+						has_law_or_variant = law_type:law_outlawed_dissent
+					}
+				}
+				law_stance = {
+					law = law_type:law_censorship
+					value < neutral
+				}
+			}
+			add = {
+				value = 4
+				desc = "from_censorship"
+			}
+		}
+		if = {
+			limit = {
+				scope:number = 1
+				is_powerful = no
+				ig_counts_as_marginal = no
+			}
+			multiply = {
+				value = 2
+				desc = "from_influential_supporting_member"
+			}
+		}
+		else_if = {
+			limit = {
+				scope:number = 2
+			}
+			multiply = {
+				value = 0.5
+				desc = "from_two_prior_members"
+			}
+		}
+		else_if = {
+			limit = {
+				scope:number >= 3
+			}
+			multiply = {
+				value = 0.0
+				desc = "from_three_or_more_prior_members"
+			}
+		}
+	}
+}

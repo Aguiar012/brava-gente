@@ -1,0 +1,172 @@
+﻿# Interacoes diretas de personagem para Patronato Literario e Estadistas Brasileiros
+
+brz_patronato_literario = {
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	potential = {
+		owner ?= scope:actor
+		scope:actor ?= { c:BRZ ?= this }
+		is_in_exile_pool = no
+		is_in_void = no
+		is_adult = yes
+		OR = {
+			has_trait = literary
+			has_trait = erudite
+		}
+	}
+
+	possible = {
+		NOT = { has_modifier = brz_char_patronato_literario }
+	}
+
+	effect = {
+		add_modifier = {
+			name = brz_char_patronato_literario
+			days = normal_modifier_time
+		}
+		owner ?= {
+			add_modifier = {
+				name = brz_mod_patronato_letras
+				days = normal_modifier_time
+			}
+		}
+	}
+
+	cooldown = { years = 5 }
+	show_confirmation_box = yes
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+# V21: 3 novas Interacoes de Estadista Brasileiro (Ordem do Cruzeiro, Missao Cientifica, Imortal da ABL)
+brz_condecorar_ordem_cruzeiro = {
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	potential = {
+		owner ?= scope:actor
+		scope:actor ?= { c:BRZ ?= this }
+		is_in_exile_pool = no
+		is_in_void = no
+		is_adult = yes
+	}
+
+	possible = {
+		NOT = { has_modifier = brz_char_ordem_cruzeiro }
+	}
+
+	effect = {
+		add_modifier = {
+			name = brz_char_ordem_cruzeiro
+			days = very_long_modifier_time
+		}
+		interest_group ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = short_modifier_time
+			}
+		}
+		owner ?= {
+			add_modifier = {
+				name = brz_mod_ordem_cruzeiro
+				days = normal_modifier_time
+			}
+		}
+	}
+
+	cooldown = { years = 5 }
+	show_confirmation_box = yes
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+brz_enviar_missao_europeia = {
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	potential = {
+		owner ?= scope:actor
+		scope:actor ?= { c:BRZ ?= this }
+		is_in_exile_pool = no
+		is_in_void = no
+		is_adult = yes
+		NOR = {
+			has_trait = erudite
+			has_trait = innovative
+		}
+	}
+
+	show_requirements = yes
+
+	possible = {
+		custom_tooltip = {
+			text = brz_missao_europeia_nao_feita_tt
+			NOT = { has_variable = brz_missao_europeia_feita }
+		}
+	}
+
+	effect = {
+		set_variable = { name = brz_missao_europeia_feita value = yes }
+		random_list = {
+			50 = { add_trait = erudite }
+			50 = { add_trait = innovative }
+		}
+		owner ?= {
+			add_modifier = {
+				name = brz_mod_missao_cientifica_exterior
+				days = normal_modifier_time
+			}
+		}
+	}
+
+	cooldown = { years = 6 }
+	show_confirmation_box = yes
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+brz_eleger_imortal_abl = {
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	potential = {
+		owner ?= scope:actor
+		scope:actor ?= {
+			c:BRZ ?= this
+			has_variable = brz_abl_done
+		}
+		is_in_exile_pool = no
+		is_in_void = no
+		is_adult = yes
+		OR = {
+			has_trait = literary
+			has_trait = erudite
+		}
+	}
+
+	possible = {
+		NOT = { has_modifier = brz_char_imortal_abl }
+	}
+
+	effect = {
+		add_modifier = {
+			name = brz_char_imortal_abl
+		}
+		owner ?= {
+			add_modifier = {
+				name = brz_mod_imortais_abl
+				days = long_modifier_time
+			}
+		}
+	}
+
+	cooldown = { years = 4 }
+	show_confirmation_box = yes
+
+	ai_chance = {
+		value = 0
+	}
+}

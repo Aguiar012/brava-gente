@@ -1,0 +1,164 @@
+﻿# Principio de Bloco de Poder do Brasil: Liga Cientifica & Dreno de Cerebros Continental (V14)
+
+principle_brz_liga_cientifica_1 = {
+	icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	visible = {
+		c:BRZ ?= this
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		country_weekly_innovation_add = 3
+		country_tech_spread_mult = 0.10
+		state_pop_qualifications_mult = 0.08
+	}
+
+	leader_modifier = {
+		building_university_throughput_add = 0.10
+		country_can_impose_same_lawgroup_education_system_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 150
+	}
+}
+
+principle_brz_liga_cientifica_2 = {
+	icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	visible = {
+		c:BRZ ?= this
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		country_weekly_innovation_add = 5
+		country_tech_spread_mult = 0.15
+		country_ahead_of_time_research_penalty_mult = -0.10
+		state_pop_qualifications_mult = 0.12
+	}
+
+	leader_modifier = {
+		country_weekly_innovation_add = 5
+		building_university_throughput_add = 0.15
+		country_can_impose_same_lawgroup_education_system_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000
+	}
+}
+
+principle_brz_liga_cientifica_3 = {
+	icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	visible = {
+		c:BRZ ?= this
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		country_weekly_innovation_add = 8
+		country_tech_spread_mult = 0.20
+		country_ahead_of_time_research_penalty_mult = -0.15
+		state_pop_qualifications_mult = 0.15
+	}
+
+	leader_modifier = {
+		country_weekly_innovation_add = 12
+		building_university_throughput_add = 0.20
+		state_migration_pull_mult = 0.20
+		country_prestige_mult = 0.03
+		country_can_impose_same_lawgroup_education_system_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000
+	}
+}
+
+# V17: Principio de Bloco de Poder: Pacto do Cone Sul & Integracao Continental (Pacto ABC)
+principle_brz_pacto_abc_1 = {
+	icon = "gfx/interface/icons/principles_icons/internal_trade.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	visible = {
+		c:BRZ ?= this
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		state_trade_advantage_mult = 0.10
+		state_infrastructure_mult = 0.08
+		country_influence_mult = 0.10
+	}
+
+	leader_modifier = {
+		country_prestige_mult = 0.02
+		country_diplomatic_play_maneuvers_add = 10
+	}
+
+	ai_weight = {
+		value = 150
+	}
+}
+
+principle_brz_pacto_abc_2 = {
+	icon = "gfx/interface/icons/principles_icons/internal_trade.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	visible = {
+		c:BRZ ?= this
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		state_trade_advantage_mult = 0.15
+		state_infrastructure_mult = 0.12
+		building_railway_throughput_add = 0.10
+		country_influence_mult = 0.15
+	}
+
+	leader_modifier = {
+		country_prestige_mult = 0.03
+		country_diplomatic_play_maneuvers_add = 15
+		state_trade_capacity_mult = 0.15
+	}
+
+	ai_weight = {
+		value = 1000
+	}
+}
+
+principle_brz_pacto_abc_3 = {
+	icon = "gfx/interface/icons/principles_icons/internal_trade.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	visible = {
+		c:BRZ ?= this
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		state_trade_advantage_mult = 0.20
+		state_infrastructure_mult = 0.15
+		building_railway_throughput_add = 0.15
+		country_influence_mult = 0.20
+		unit_defense_mult = 0.08
+	}
+
+	leader_modifier = {
+		country_prestige_mult = 0.04
+		country_diplomatic_play_maneuvers_add = 25
+		state_trade_capacity_mult = 0.25
+		country_infamy_decay_mult = 0.15
+	}
+
+	ai_weight = {
+		value = 1000
+	}
+}

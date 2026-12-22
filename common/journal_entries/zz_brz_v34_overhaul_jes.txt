@@ -1,0 +1,73 @@
+﻿# Entrada de Diario V34 — Reformas Imperiais & Transicao Abolicionista Organica
+
+je_brz_v34_reformas_imperiais = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	group = je_group_brz_soberania_atlantica
+
+	activation_description = {
+		always = yes
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+
+	is_shown_in_lobby = {
+		c:BRZ ?= THIS
+	}
+
+	is_shown_when_inactive = {
+		c:BRZ ?= THIS
+		OR = {
+			has_law_or_variant = law_type:law_slave_trade
+			has_law_or_variant = law_type:law_legacy_slavery
+		}
+	}
+
+	possible = {
+		c:BRZ ?= THIS
+		OR = {
+			has_law_or_variant = law_type:law_slave_trade
+			has_law_or_variant = law_type:law_legacy_slavery
+		}
+	}
+
+	scripted_button = brz_v34_btn_ventre_livre
+	scripted_button = brz_v34_btn_fundo_emancipacao
+	scripted_button = brz_v34_btn_censo_imperio
+	scripted_button = brz_v34_btn_debate_monetario
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			has_law_or_variant = law_type:law_slavery_banned
+		}
+		effect = {
+			hidden_effect = {
+				if = {
+					limit = { has_modifier = brz_v34_mod_ventre_livre }
+					remove_modifier = brz_v34_mod_ventre_livre
+				}
+				if = {
+					limit = { has_modifier = brz_v34_mod_alforria_gradual }
+					remove_modifier = brz_v34_mod_alforria_gradual
+				}
+				if = {
+					limit = { has_modifier = brz_v34_mod_fundo_emancipacao }
+					remove_modifier = brz_v34_mod_fundo_emancipacao
+				}
+			}
+			add_modifier = {
+				name = brz_v34_mod_abolicao_organica
+				days = very_long_modifier_time
+			}
+			cu:brazilian ?= {
+				add_fervor = 5
+			}
+		}
+	}
+
+	weight = 90
+}

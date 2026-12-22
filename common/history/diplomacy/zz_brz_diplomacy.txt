@@ -1,0 +1,15 @@
+﻿# V34: Refinamentos diplomaticos iniciais do Imperio do Brasil em 1836
+DIPLOMACY = {
+	c:BRZ ?= {
+		set_relations = { country = c:URU value = 25 }
+		set_relations = { country = c:POR value = 10 }
+		set_relations = { country = c:GBR value = 15 }
+		set_relations = { country = c:USA value = 15 }
+	}
+	c:URU ?= {
+		set_relations = { country = c:BRZ value = 25 }
+	}
+	c:POR ?= {
+		set_relations = { country = c:BRZ value = 10 }
+	}
+}

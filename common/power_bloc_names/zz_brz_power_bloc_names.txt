@@ -1,0 +1,50 @@
+﻿# Nomes historicos brasileiros para Blocos de Poder (V25)
+
+brz_pb_pacto_abc = {
+	trigger = {
+		c:BRZ ?= this
+	}
+}
+
+brz_pb_pacto_cruzeiro_sul = {
+	trigger = {
+		c:BRZ ?= this
+	}
+}
+
+brz_pb_comunidade_lusofona = {
+	trigger = {
+		c:BRZ ?= this
+	}
+}
+
+brz_pb_uniao_sul_americana = {
+	trigger = {
+		c:BRZ ?= this
+	}
+}
+
+brz_pb_liga_atlantico_sul = {
+	trigger = {
+		c:BRZ ?= this
+	}
+}
+
+brz_pb_liga_prata_amazonas = {
+	trigger = {
+		c:BRZ ?= this
+	}
+}
+
+brz_pb_concerto_guanabara = {
+	trigger = {
+		c:BRZ ?= this
+	}
+}
+
+brz_pb_mercado_comum_sul = {
+	trigger = {
+		c:BRZ ?= this
+		scope:selected_identity = identity:identity_trade_league
+	}
+}

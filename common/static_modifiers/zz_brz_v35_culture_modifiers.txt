@@ -1,0 +1,65 @@
+﻿# Modificadores Culturais e Esportivos V35 — Brasil (Victoria 3 1.15.3)
+
+brz_v35_mod_futebol_varzea = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_fervor_target_brazilian_add = 8
+	country_loyalism_increases_full_acceptance_mult = 0.05
+	state_radicals_from_political_movements_mult = -0.05
+}
+
+brz_v35_mod_clubes_britanicos = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 4
+	country_influence_mult = 0.05
+}
+
+brz_v35_mod_febre_estadios = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_fervor_target_brazilian_add = 5
+	country_prestige_add = 3
+	state_loyalists_from_political_movements_mult = 0.10
+}
+
+brz_v35_mod_pais_do_futebol = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_fervor_target_brazilian_add = 10
+	country_prestige_add = 8
+	country_prestige_mult = 0.02
+	country_loyalism_increases_full_acceptance_mult = 0.10
+	state_radicals_from_political_movements_mult = -0.10
+}
+
+brz_v35_mod_barroco_ouro_preto = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 4
+	country_fervor_target_brazilian_add = 4
+	building_art_academy_throughput_add = 0.10
+}
+
+brz_v35_mod_opera_guarani = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 5
+	country_fervor_target_brazilian_add = 5
+	country_diplomatic_reputation_add = 1
+}
+
+brz_v35_mod_legado_14bis = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_prestige_add = 7
+	country_weekly_innovation_add = 10
+	country_military_tech_research_speed_mult = 0.10
+}
+
+brz_v35_mod_bondinho_pao_acucar = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 4
+	country_mass_migration_attraction_mult = 0.10
+}
+
+brz_v35_mod_pacto_luso_brasileiro = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 5
+	country_influence_mult = 0.15
+	country_legitimacy_base_add = 10
+	country_diplomatic_reputation_add = 2
+}

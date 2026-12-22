@@ -1,0 +1,117 @@
+﻿# V31: Botoes de Meta & Economia vinculados a Era Maua (je_brz_era_maua)
+
+brz_btn_v31_prospeccao_enxofre = {
+	name = "brz_btn_v31_prospeccao_enxofre"
+	desc = "brz_btn_v31_prospeccao_enxofre_desc"
+
+	visible = {
+		NOT = { has_variable = brz_v31_enxofre_interno_done }
+	}
+
+	possible = {
+		OR = {
+			has_technology_researched = intensive_agriculture
+			has_technology_researched = nitroglycerin
+		}
+		bureaucracy >= 150
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_MINAS_GERAIS
+				state_region = s:STATE_BAHIA
+				state_region = s:STATE_SANTA_CATARINA
+			}
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_v31_enxofre_interno_done
+			value = yes
+		}
+		trigger_event = { id = brz_v31_meta.1 popup = yes }
+	}
+
+	ai_chance = {
+		value = 20
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_v31_garantia_ferroviaria = {
+	name = "brz_btn_v31_garantia_ferroviaria"
+	desc = "brz_btn_v31_garantia_ferroviaria_desc"
+
+	visible = {
+		has_technology_researched = railways
+		NOT = { has_variable = brz_v31_garantia_ferroviaria_done }
+	}
+
+	possible = {
+		bureaucracy >= 100
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_MINAS_GERAIS
+				state_region = s:STATE_SAO_PAULO
+				state_region = s:STATE_RIO_DE_JANEIRO
+			}
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_v31_garantia_ferroviaria_done
+			value = yes
+		}
+		trigger_event = { id = brz_v31_meta.4 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_v31_pracas_comercio = {
+	name = "brz_btn_v31_pracas_comercio"
+	desc = "brz_btn_v31_pracas_comercio_desc"
+
+	visible = {
+		NOT = { has_variable = brz_v31_pracas_comercio_done }
+	}
+
+	possible = {
+		has_technology_researched = international_trade
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+				state_region = s:STATE_SAO_PAULO
+				state_region = s:STATE_BAHIA
+			}
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_trade_center
+				level >= 5
+			}
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_v31_pracas_comercio_done
+			value = yes
+		}
+		trigger_event = { id = brz_v31_meta.9 popup = yes }
+	}
+
+	ai_chance = {
+		value = 20
+	}
+}

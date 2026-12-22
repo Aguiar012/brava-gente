@@ -1,0 +1,11 @@
+﻿# Nome de Bloco de Poder URSAL (V31)
+
+brz_pb_ursal_patria_grande = {
+	trigger = {
+		c:BRZ ?= this
+		OR = {
+			has_law_or_variant = law_type:law_council_republic
+			has_variable = brz_v31_ursal_proclaimed
+		}
+	}
+}

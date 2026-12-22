@@ -1,0 +1,32 @@
+﻿# Decisoes V35 — Crise Platina & Bacia do Prata
+
+brz_v35_intervencao_prata = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v35_war_1_fired }
+		NOT = { has_variable = brz_v35_intervencao_prata_taken }
+	}
+
+	possible = {
+		is_at_war = no
+		OR = {
+			exists = c:URU
+			exists = c:PRG
+			exists = c:ARG
+		}
+		OR = {
+			game_date >= 1848.1.1
+			has_technology_researched = nationalism
+			has_technology_researched = general_staff
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v35_intervencao_prata_taken value = yes }
+		trigger_event = { id = brz_v35_war.1 popup = yes }
+	}
+
+	ai_chance = {
+		value = 45
+	}
+}

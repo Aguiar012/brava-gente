@@ -1,0 +1,9 @@
+﻿# V31: 15o Bem de Prestigio Brasileiro — Automoveis Nacionais (FNM / Polo do ABC)
+prestige_good_brz_automoveis = {
+	possible = {
+		always = yes
+	}
+	base_good = automobiles
+	prestige_bonus = 0.15
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_automoveis_fnm.dds"
+}

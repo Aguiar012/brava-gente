@@ -1,0 +1,81 @@
+﻿# Modificadores V33 — Congresso & Senado Vivo (Tramitacao de Leis do Brasil)
+
+brz_mod_v33_tribuna_eloquente = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.12
+}
+
+brz_mod_v33_consenso_mesa_diretora = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.08
+	country_law_enactment_speed_mult = 0.15
+}
+
+brz_mod_v33_aplauso_ouvidor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_law_enactment_success_add = 0.10
+	country_legitimacy_base_add = 5
+}
+
+brz_mod_v33_expediente_acelerado = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_speed_mult = 0.20
+}
+
+brz_mod_v33_voz_das_ruas_pro = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_law_enactment_success_add = 0.12
+	state_radicals_from_political_movements_mult = -0.10
+}
+
+brz_mod_v33_apoio_praca_comercio = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_law_enactment_success_add = 0.10
+	country_bureaucracy_mult = 0.05
+}
+
+brz_mod_v33_despacho_paco_firme = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_law_enactment_success_add = 0.10
+	country_authority_mult = 0.08
+}
+
+brz_mod_v33_emenda_compromisso = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.06
+	country_law_enactment_stall_add = -0.05
+}
+
+brz_mod_v33_rigor_regimental = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_law_enactment_success_add = 0.12
+	country_authority_mult = -0.08
+}
+
+brz_mod_v33_ig_reforma_aprovada = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 2
+}
+
+brz_mod_v33_ig_bancada_irritada = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -3
+}
+
+brz_mod_v33_obstrucao_parlamentar = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_law_enactment_stall_add = 0.10
+	country_law_enactment_speed_mult = -0.15
+}
+
+brz_mod_v33_pressao_piquete = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_law_enactment_stall_add = 0.08
+	country_bureaucracy_mult = -0.05
+}
+
+brz_mod_v33_crise_gabinete_entrave = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_law_enactment_success_add = -0.08
+	country_legitimacy_base_add = -10
+}

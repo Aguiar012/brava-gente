@@ -1,0 +1,121 @@
+﻿# V39: Botoes Interativos de Ciencia, Expedicoes e Pos-Abolicao
+
+brz_btn_v39_exp_lagoa_santa = {
+	name = "brz_btn_v39_exp_lagoa_santa"
+	desc = "brz_btn_v39_exp_lagoa_santa_desc"
+
+	visible = {
+		NOT = { has_variable = brz_v39_exp_lagoa_done }
+	}
+
+	possible = {
+		is_at_war = no
+		bureaucracy >= 25
+	}
+
+	effect = {
+		set_variable = { name = brz_v39_exp_lagoa_done value = yes }
+		trigger_event = { id = brz_v39.1 popup = yes }
+	}
+
+	ai_chance = {
+		value = 50
+	}
+}
+
+brz_btn_v39_exp_xingu_capivara = {
+	name = "brz_btn_v39_exp_xingu_capivara"
+	desc = "brz_btn_v39_exp_xingu_capivara_desc"
+
+	visible = {
+		NOT = { has_variable = brz_v39_exp_xingu_done }
+	}
+
+	possible = {
+		is_at_war = no
+		bureaucracy >= 25
+	}
+
+	effect = {
+		set_variable = { name = brz_v39_exp_xingu_done value = yes }
+		trigger_event = { id = brz_v39.2 popup = yes }
+	}
+
+	ai_chance = {
+		value = 40
+	}
+}
+
+brz_btn_v39_exp_antartida = {
+	name = "brz_btn_v39_exp_antartida"
+	desc = "brz_btn_v39_exp_antartida_desc"
+
+	visible = {
+		NOT = { has_variable = brz_v39_exp_antartida_done }
+	}
+
+	possible = {
+		is_at_war = no
+		navy_size >= 15
+		OR = {
+			has_technology_researched = steam_donkey
+			has_technology_researched = ironclad_tech
+		}
+	}
+
+	effect = {
+		set_variable = { name = brz_v39_exp_antartida_done value = yes }
+		trigger_event = { id = brz_v39.3 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+brz_btn_v39_escolas_libertos = {
+	name = "brz_btn_v39_escolas_libertos"
+	desc = "brz_btn_v39_escolas_libertos_desc"
+
+	visible = {
+		has_law = law_type:law_slavery_banned
+		NOT = { has_variable = brz_v39_escolas_libertos_done }
+	}
+
+	possible = {
+		is_at_war = no
+		bureaucracy >= 25
+	}
+
+	effect = {
+		set_variable = { name = brz_v39_escolas_libertos_done value = yes }
+		trigger_event = { id = brz_v39.7 popup = yes }
+	}
+
+	ai_chance = {
+		value = 60
+	}
+}
+
+brz_btn_v39_frente_negra = {
+	name = "brz_btn_v39_frente_negra"
+	desc = "brz_btn_v39_frente_negra_desc"
+
+	visible = {
+		has_law = law_type:law_slavery_banned
+		NOT = { has_variable = brz_v39_frente_negra_done }
+	}
+
+	possible = {
+		is_at_war = no
+	}
+
+	effect = {
+		set_variable = { name = brz_v39_frente_negra_done value = yes }
+		trigger_event = { id = brz_v39.8 popup = yes }
+	}
+
+	ai_chance = {
+		value = 50
+	}
+}

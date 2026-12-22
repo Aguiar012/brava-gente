@@ -1,0 +1,59 @@
+﻿COUNTRIES = {
+	c:BRZ ?= {
+		# Manufaturas iniciais e sistema bancario incipiente do Imperio
+		add_technology_researched = lathe
+		add_technology_researched = banking
+
+		# V34: Constituicao de 1824 (Poder Moderador) e instituicoes iniciais da Regencia
+		activate_law = law_type:law_brz_poder_moderador
+
+		set_institution_investment_level = {
+			institution = institution_home_affairs
+			level = 1
+		}
+		set_institution_investment_level = {
+			institution = institution_police
+			level = 1
+		}
+
+		add_modifier = {
+			name = brz_v34_tratado_1827_inglaterra
+		}
+
+		# Emendas Constitucionais historicas iniciais (1836)
+		active_law:lawgroup_army_model ?= {
+			add_amendment = {
+				type = amendment_brz_guarda_nacional
+				sponsor = PREV.ig:ig_landowners
+			}
+		}
+		active_law:lawgroup_church_and_state ?= {
+			add_amendment = {
+				type = amendment_brz_padroado_imperial
+				sponsor = PREV.ig:ig_devout
+			}
+		}
+
+		# V23: Tracos historicos brasileiros para os 4 Grupos de Interesse que o vanilla deixou genericos
+		ig:ig_industrialists ?= {
+			set_ig_trait = ig_trait:ig_trait_tax_avoidance
+			set_ig_trait = ig_trait:ig_trait_brz_pioneiros_industria
+			set_ig_trait = ig_trait:ig_trait_brz_espirito_maua
+		}
+		ig:ig_trade_unions ?= {
+			set_ig_trait = ig_trait:ig_trait_brz_greve_geral
+			set_ig_trait = ig_trait:ig_trait_brz_imprensa_operaria
+			set_ig_trait = ig_trait:ig_trait_brz_mutuais_operarias
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			set_ig_trait = ig_trait:ig_trait_xenophobia
+			set_ig_trait = ig_trait:ig_trait_brz_cartorios_imperio
+			set_ig_trait = ig_trait:ig_trait_brz_casas_comissarias
+		}
+		ig:ig_devout ?= {
+			set_ig_trait = ig_trait:ig_trait_pious_fiction
+			set_ig_trait = ig_trait:ig_trait_divine_right
+			set_ig_trait = ig_trait:ig_trait_brz_santas_casas
+		}
+	}
+}

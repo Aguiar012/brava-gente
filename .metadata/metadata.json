@@ -1,0 +1,13 @@
+{
+  "name": "Brava Gente! — Brazil Flavor Pack",
+  "id": "brz.brasil_historico_buff",
+  "version": "39.0",
+  "game_id": "victoria3",
+  "supported_game_version": "1.15.*",
+  "short_description": "Brava Gente! (v39): 278 eventos, 90 animacoes 2.5D, 25 diarios (56 botoes), 32 decisoes, 15 companhias, 18 estados libertaveis, Portugal reativo, URSAL, Pacifico/Panama, Brasilia dinamica, imigracao real e equilibrio historico sem debuffs artificiais.",
+  "tags": ["Balance", "Historical", "Gameplay"],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

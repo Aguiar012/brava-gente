@@ -1,0 +1,157 @@
+﻿# V39: Condicoes Climaticas e de Safra Regionais do Brasil (Mapa 1.15.3)
+
+brz_safra_terra_roxa = {
+	trigger = {
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_SAO_PAULO
+				state_region = s:STATE_PARANA
+				state_region = s:STATE_MINAS_GERAIS
+			}
+		}
+	}
+
+	incompatible_with = drought
+	incompatible_with = frost
+	incompatible_with = wildfire
+
+	range = {
+		integer_range = {
+			min = 1
+			max = 2
+		}
+	}
+
+	duration = {
+		fixed_range = {
+			min = 26
+			max = 65
+		}
+	}
+
+	modifier = {
+		building_coffee_plantation_throughput_add = 0.08
+		building_group_bg_agriculture_throughput_add = 0.05
+		state_peasants_consumption_multiplier_add = -0.01
+	}
+
+	intensity = {
+		fixed_range = {
+			min = 2
+			max = 4
+		}
+	}
+
+	chance = {
+		value = 0.004
+	}
+
+	color = { 160 220 70 }
+	icon = "gfx/interface/icons/harvest_condition_icons/optimal_sunlight.dds"
+	map_texture = "gfx/map/map_painting/harvest_conditions_map_patterns/harvest_conditions_good.dds"
+}
+
+brz_inverno_bom_sertao = {
+	trigger = {
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_CEARA
+				state_region = s:STATE_BAHIA
+				state_region = s:STATE_PERNAMBUCO
+				state_region = s:STATE_PIAUI
+				state_region = s:STATE_PARAIBA
+				state_region = s:STATE_RIO_GRANDE_DO_NORTE
+			}
+		}
+	}
+
+	incompatible_with = drought
+	incompatible_with = heatwave
+	incompatible_with = wildfire
+
+	range = {
+		integer_range = {
+			min = 1
+			max = 2
+		}
+	}
+
+	duration = {
+		fixed_range = {
+			min = 26
+			max = 65
+		}
+	}
+
+	modifier = {
+		building_group_bg_agriculture_throughput_add = 0.08
+		building_group_bg_plantations_throughput_add = 0.06
+		building_group_bg_ranching_throughput_add = 0.06
+		state_peasants_consumption_multiplier_add = -0.02
+	}
+
+	intensity = {
+		fixed_range = {
+			min = 2
+			max = 4
+		}
+	}
+
+	chance = {
+		value = 0.004
+	}
+
+	color = { 70 175 240 }
+	icon = "gfx/interface/icons/harvest_condition_icons/moderate_rainfall.dds"
+	map_texture = "gfx/map/map_painting/harvest_conditions_map_patterns/harvest_conditions_good.dds"
+}
+
+brz_cheia_amazonica = {
+	trigger = {
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_AMAZONAS
+				state_region = s:STATE_PARA
+				state_region = s:STATE_ACRE
+			}
+		}
+	}
+
+	incompatible_with = drought
+	incompatible_with = wildfire
+
+	range = {
+		integer_range = {
+			min = 1
+			max = 2
+		}
+	}
+
+	duration = {
+		fixed_range = {
+			min = 26
+			max = 52
+		}
+	}
+
+	modifier = {
+		building_group_bg_fishing_throughput_add = 0.08
+		building_group_bg_logging_throughput_add = 0.05
+		building_rubber_plantation_throughput_add = 0.04
+	}
+
+	intensity = {
+		fixed_range = {
+			min = 2
+			max = 4
+		}
+	}
+
+	chance = {
+		value = 0.004
+	}
+
+	color = { 45 160 155 }
+	icon = "gfx/interface/icons/harvest_condition_icons/moderate_rainfall.dds"
+	map_texture = "gfx/map/map_painting/harvest_conditions_map_patterns/harvest_conditions_good.dds"
+}

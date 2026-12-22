@@ -1,0 +1,126 @@
+﻿# V32: Modificadores de Qualidade de Vida, Sabor & Recompensas das JEs Vanilla do Brasil
+
+# 1. Monarca Magnanimo (02_pedro_brazil.txt)
+brz_v32_coroa_abolicionista_estavel = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 5
+	country_loyalists_from_legitimacy_mult = 0.15
+	state_radicals_from_political_movements_mult = -0.10
+}
+
+# 2. Integrando a Nacao Brasileira (02_brazilian_nation_building.txt)
+brz_v32_unidade_nacional_pacifica = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_fervor_target_brazilian_add = 20
+	country_education_fervor_add = 3
+}
+
+brz_v32_integracao_pacifista_state = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_incorporation_speed_mult = 0.60
+	state_assimilation_mult = 0.40
+	state_devastation_decay_mult = 0.75
+}
+
+# 3. A Questao da Escravidao (02_brazilian_slavery.txt)
+brz_v32_abolicao_triunfante = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 7
+	country_mass_migration_attraction_mult = 0.15
+	state_loyalists_from_political_movements_mult = 0.10
+}
+
+# 4. Amazonas & Ciclo da Borracha (02_amazonas.txt)
+brz_v32_amazon_river_logistics = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.10
+	state_infrastructure_mult = 0.10
+	state_infrastructure_add = 10
+	building_port_throughput_add = 0.10
+}
+
+brz_v32_amazon_rail_rubber_boom = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_construction_mult = 0.10
+	state_infrastructure_mult = 0.10
+	building_railway_throughput_add = 0.15
+	building_rubber_plantation_throughput_add = 0.15
+	state_migration_pull_mult = 0.15
+}
+
+brz_v32_amazonia_desbravada = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 7
+	building_rubber_plantation_throughput_add = 0.15
+	state_trade_advantage_mult = 0.10
+	state_infrastructure_mult = 0.08
+}
+
+# 5. Poder Naval Brasileiro (02_brazil_navy.txt)
+brz_v32_tradicao_almirantado = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_from_navy_power_projection_mult = 0.20
+	country_prestige_add = 7
+	building_shipyard_throughput_add = 0.15
+	building_naval_administration_training_rate_mult = 0.20
+	unit_offense_water_mult = 0.08
+	unit_defense_water_mult = 0.08
+}
+
+brz_v32_esquadra_encouracada = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_prestige_add = 4
+	ship_power_projection_mult = 0.10
+}
+
+# 6. O Rio de Cafe & Cafe com Leite (02_coffee_and_milk.txt)
+brz_v32_rio_de_cafe_prosperidade = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_coffee_plantation_throughput_add = 0.10
+	building_livestock_ranch_throughput_add = 0.10
+	state_trade_capacity_mult = 0.10
+}
+
+brz_v32_equilibrio_paulista_mineiro = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_authority_add = 40
+	state_trade_capacity_mult = 0.08
+	building_group_bg_manufacturing_throughput_add = 0.05
+}
+
+brz_v32_pacto_cafe_com_leite = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	building_coffee_plantation_throughput_add = 0.12
+	building_livestock_ranch_throughput_add = 0.12
+	country_legitimacy_base_add = 8
+	country_loyalists_from_legitimacy_mult = 0.15
+}
+
+brz_v32_transicao_industrial_cafe = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.10
+	state_capitalists_investment_pool_efficiency_mult = 0.15
+	country_production_tech_research_speed_mult = 0.08
+	state_pop_qualifications_mult = 0.10
+}
+
+# 7. Povoando as Americas — Marcos do Brasil (02_south_america_migration.txt)
+brz_v32_destino_imigrantes_sol = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_mass_migration_attraction_mult = 0.25
+	state_migration_pull_mult = 0.15
+}
+
+brz_v32_diversidade_colonial_brz = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_mass_migration_attraction_mult = 0.25
+	state_assimilation_mult = 0.20
+	country_prestige_add = 4
+}
+
+brz_v32_brasil_terra_promissao = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_mass_migration_attraction_mult = 0.20
+	state_migration_pull_mult = 0.15
+	state_assimilation_mult = 0.15
+}

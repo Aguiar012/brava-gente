@@ -1,0 +1,136 @@
+﻿# Decisoes LARP V31 — URSAL, Coroa do Atlantico & Retificacao Anti-Border-Gore
+
+brz_decision_v31_proclamar_ursal = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		has_law_or_variant = law_type:law_council_republic
+		NOT = { has_variable = brz_v31_ursal_proclaimed }
+	}
+
+	possible = {
+		has_law_or_variant = law_type:law_council_republic
+		bureaucracy >= 100
+	}
+
+	when_taken = {
+		hidden_effect = {
+			remove_variable = brz_larp_path_cruzeiro
+			remove_variable = brz_larp_path_colosso
+			remove_variable = brz_larp_path_supremo
+			remove_variable = brz_v31_coroa_atlantico
+			if = {
+				limit = { has_modifier = brz_larp_imperio_cruzeiro_mod }
+				remove_modifier = brz_larp_imperio_cruzeiro_mod
+			}
+			if = {
+				limit = { has_modifier = brz_larp_colosso_sul_mod }
+				remove_modifier = brz_larp_colosso_sul_mod
+			}
+			if = {
+				limit = { has_modifier = brz_larp_estado_supremo_mod }
+				remove_modifier = brz_larp_estado_supremo_mod
+			}
+		}
+		set_variable = {
+			name = brz_v31_ursal_proclaimed
+			value = yes
+		}
+		trigger_event = { id = brz_v31_larp.1 popup = yes }
+	}
+
+	ai_chance = {
+		value = 40
+	}
+}
+
+brz_decision_v31_coroa_atlantico = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		country_has_monarchy_law = yes
+		NOT = { has_variable = brz_v31_coroa_atlantico }
+		OR = {
+			has_variable = brz_larp_path_cruzeiro
+			AND = {
+				exists = c:POR
+				c:POR = { is_subject_of = root }
+			}
+			any_scope_state = {
+				state_region = s:STATE_ESTREMADURA
+			}
+		}
+	}
+
+	possible = {
+		country_has_monarchy_law = yes
+		OR = {
+			AND = {
+				exists = c:POR
+				c:POR = { is_subject_of = root }
+			}
+			owns_entire_state_region = STATE_ESTREMADURA
+		}
+	}
+
+	when_taken = {
+		trigger_event = { id = brz_v31_larp.6 popup = yes }
+	}
+
+	ai_chance = {
+		value = 45
+	}
+}
+
+brz_decision_v31_retificar_fronteiras = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		any_subject_or_below = {
+			is_direct_subject_of = root
+			capital ?= {
+				OR = {
+					region = sr:region_brazil
+					region = sr:region_andes
+					region = sr:region_la_plata
+					region = sr:region_gran_colombia
+				}
+			}
+		}
+	}
+
+	possible = {
+		is_at_war = no
+		NOT = { has_variable = brz_v31_retificar_cd }
+		any_scope_state = {
+			is_incorporated = no
+			OR = {
+				region = sr:region_andes
+				region = sr:region_la_plata
+				region = sr:region_gran_colombia
+			}
+			any_neighbouring_state = {
+				owner = {
+					is_direct_subject_of = root
+					capital ?= {
+						OR = {
+							region = sr:region_brazil
+							region = sr:region_andes
+							region = sr:region_la_plata
+							region = sr:region_gran_colombia
+						}
+					}
+				}
+			}
+		}
+	}
+
+	when_taken = {
+		set_variable = {
+			name = brz_v31_retificar_cd
+			days = 180
+		}
+		trigger_event = { id = brz_v31_larp.19 popup = yes }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

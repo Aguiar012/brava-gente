@@ -1,0 +1,412 @@
+﻿# Posturas ideologicas completas preservando 100% das leis vanilla + leis exclusivas brasileiras (TRY_INJECT)
+
+TRY_INJECT:ideology_reactionary = {
+	lawgroup_education_system = {
+		law_brz_cotas_educacionais = disapprove
+		law_brz_ensino_tecnico_industrial = neutral
+	}
+	lawgroup_health_system = {
+		law_brz_sanitarismo_nacional = neutral
+	}
+	lawgroup_migration = {
+		law_closed_borders = approve
+		law_migration_controls = strongly_approve
+		law_no_migration_controls = disapprove
+		law_brz_imigracao_seletiva = strongly_approve
+	}
+	lawgroup_trade_policy = {
+		law_brz_substituicao_importacoes = approve
+	}
+	lawgroup_distribution_of_power = {
+		law_brz_poder_moderador = approve
+	}
+}
+
+TRY_INJECT:ideology_anti_clerical = {
+	lawgroup_education_system = {
+		law_public_schools = approve
+		law_private_schools = approve
+		law_no_schools = disapprove
+		law_religious_schools = disapprove
+		law_brz_cotas_educacionais = strongly_approve
+		law_brz_ensino_tecnico_industrial = approve
+	}
+	lawgroup_health_system = {
+		law_brz_sanitarismo_nacional = strongly_approve
+	}
+	lawgroup_migration = {
+		law_brz_imigracao_seletiva = neutral
+	}
+}
+
+TRY_INJECT:ideology_republican = {
+	lawgroup_distribution_of_power = {
+		law_universal_suffrage = strongly_approve
+		law_census_voting = strongly_approve
+		law_wealth_voting = approve
+		law_landed_voting = neutral
+		law_single_party_state = neutral
+		law_technocracy = neutral
+		law_oligarchy = disapprove
+		law_autocracy = disapprove
+		law_anarchy = strongly_disapprove
+		law_labour_suffrage = strongly_disapprove
+		law_brz_poder_moderador = disapprove
+	}
+}
+
+TRY_INJECT:ideology_egalitarian = {
+	lawgroup_education_system = {
+		law_public_schools = approve
+		law_private_schools = disapprove
+		law_religious_schools = neutral
+		law_no_schools = disapprove
+		law_brz_cotas_educacionais = strongly_approve
+		law_brz_ensino_tecnico_industrial = approve
+	}
+}
+
+TRY_INJECT:ideology_proletarian = {
+	lawgroup_health_system = {
+		law_private_health_insurance = disapprove
+		law_no_health_system = disapprove
+		law_charitable_health_system = neutral
+		law_public_health_insurance = approve
+		law_brz_sanitarismo_nacional = strongly_approve
+	}
+	lawgroup_economic_system = {
+		law_cooperative_ownership = strongly_approve
+		law_command_economy = approve
+		law_interventionism = approve
+		law_agrarianism = neutral
+		law_traditionalism = disapprove
+		law_laissez_faire = disapprove
+		law_industry_banned = disapprove
+		law_extraction_economy = strongly_disapprove
+		law_brz_desenvolvimentismo = approve
+	}
+}
+
+TRY_INJECT:ideology_populist = {
+	lawgroup_distribution_of_power = {
+		law_universal_suffrage = approve
+		law_anarchy = neutral
+		law_census_voting = neutral
+		law_single_party_state = neutral
+		law_wealth_voting = disapprove
+		law_landed_voting = disapprove
+		law_technocracy = disapprove
+		law_oligarchy = strongly_disapprove
+		law_autocracy = strongly_disapprove
+		law_labour_suffrage = neutral
+		law_brz_poder_moderador = disapprove
+	}
+	lawgroup_trade_policy = {
+		law_isolationism = strongly_disapprove
+		law_mercantilism = disapprove
+		law_protectionism = approve
+		law_free_trade = disapprove
+		law_brz_substituicao_importacoes = approve
+	}
+	lawgroup_migration = {
+		law_migration_controls = approve
+		law_closed_borders = neutral
+		law_no_migration_controls = neutral
+		law_brz_imigracao_seletiva = approve
+	}
+}
+
+TRY_INJECT:ideology_individualist = {
+	lawgroup_education_system = {
+		law_private_schools = approve
+		law_public_schools = neutral
+		law_religious_schools = neutral
+		law_no_schools = disapprove
+		law_brz_ensino_tecnico_industrial = strongly_approve
+		law_brz_cotas_educacionais = disapprove
+	}
+	lawgroup_health_system = {
+		law_private_health_insurance = strongly_approve
+		law_no_health_system = approve
+		law_charitable_health_system = neutral
+		law_public_health_insurance = disapprove
+		law_brz_sanitarismo_nacional = disapprove
+	}
+	lawgroup_migration = {
+		law_no_migration_controls = approve
+		law_migration_controls = disapprove
+		law_closed_borders = strongly_disapprove
+		law_brz_imigracao_seletiva = approve
+	}
+}
+
+TRY_INJECT:ideology_laissez_faire = {
+	lawgroup_economic_system = {
+		law_laissez_faire = strongly_approve
+		law_interventionism = approve
+		law_agrarianism = neutral
+		law_traditionalism = disapprove
+		law_cooperative_ownership = strongly_disapprove
+		law_command_economy = strongly_disapprove
+		law_industry_banned = strongly_disapprove
+		law_extraction_economy = strongly_disapprove
+		law_brz_desenvolvimentismo = approve
+	}
+	lawgroup_trade_policy = {
+		law_free_trade = approve
+		law_mercantilism = neutral
+		law_protectionism = disapprove
+		law_isolationism = strongly_disapprove
+		law_brz_substituicao_importacoes = disapprove
+	}
+}
+
+TRY_INJECT:ideology_plutocratic = {
+	lawgroup_distribution_of_power = {
+		law_oligarchy = approve
+		law_wealth_voting = approve
+		law_technocracy = neutral
+		law_landed_voting = neutral
+		law_census_voting = neutral
+		law_single_party_state = neutral
+		law_autocracy = disapprove
+		law_universal_suffrage = strongly_disapprove
+		law_anarchy = strongly_disapprove
+		law_labour_suffrage = strongly_disapprove
+		law_brz_poder_moderador = approve
+	}
+}
+
+TRY_INJECT:ideology_paternalistic = {
+	lawgroup_distribution_of_power = {
+		law_single_party_state = neutral
+		law_landed_voting = strongly_approve
+		law_autocracy = strongly_approve
+		law_oligarchy = approve
+		law_wealth_voting = neutral
+		law_census_voting = disapprove
+		law_universal_suffrage = strongly_disapprove
+		law_anarchy = strongly_disapprove
+		law_technocracy = strongly_disapprove
+		law_labour_suffrage = strongly_disapprove
+		law_brz_poder_moderador = strongly_approve
+	}
+	lawgroup_education_system = {
+		law_brz_cotas_educacionais = disapprove
+		law_brz_ensino_tecnico_industrial = neutral
+	}
+	lawgroup_economic_system = {
+		law_traditionalism = strongly_approve
+		law_agrarianism = approve
+		law_interventionism = neutral
+		law_industry_banned = disapprove
+		law_laissez_faire = disapprove
+		law_cooperative_ownership = strongly_disapprove
+		law_command_economy = strongly_disapprove
+		law_extraction_economy = disapprove
+		law_brz_desenvolvimentismo = disapprove
+	}
+}
+
+TRY_INJECT:ideology_agrarian = {
+	lawgroup_economic_system = {
+		law_agrarianism = approve
+		law_industry_banned = neutral
+		law_traditionalism = neutral
+		law_interventionism = neutral
+		law_cooperative_ownership = disapprove
+		law_laissez_faire = strongly_disapprove
+		law_command_economy = strongly_disapprove
+		law_extraction_economy = neutral
+		law_brz_desenvolvimentismo = disapprove
+	}
+	lawgroup_trade_policy = {
+		law_brz_substituicao_importacoes = approve
+	}
+}
+
+TRY_INJECT:ideology_isolationist = {
+	lawgroup_trade_policy = {
+		law_isolationism = approve
+		law_protectionism = approve
+		law_mercantilism = neutral
+		law_free_trade = disapprove
+		law_brz_substituicao_importacoes = approve
+	}
+	lawgroup_migration = {
+		law_closed_borders = strongly_approve
+		law_migration_controls = approve
+		law_no_migration_controls = disapprove
+		law_brz_imigracao_seletiva = approve
+	}
+}
+
+TRY_INJECT:ideology_pious = {
+	lawgroup_education_system = {
+		law_religious_schools = approve
+		law_no_schools = neutral
+		law_public_schools = disapprove
+		law_private_schools = disapprove
+		law_brz_cotas_educacionais = neutral
+		law_brz_ensino_tecnico_industrial = disapprove
+	}
+	lawgroup_health_system = {
+		law_charitable_health_system = approve
+		law_public_health_insurance = neutral
+		law_no_health_system = disapprove
+		law_private_health_insurance = disapprove
+		law_brz_sanitarismo_nacional = approve
+	}
+}
+
+TRY_INJECT:ideology_patriotic = {
+	lawgroup_distribution_of_power = {
+		law_brz_poder_moderador = approve
+	}
+	lawgroup_education_system = {
+		law_brz_ensino_tecnico_industrial = approve
+	}
+	lawgroup_trade_policy = {
+		law_brz_substituicao_importacoes = strongly_approve
+	}
+	lawgroup_economic_system = {
+		law_brz_desenvolvimentismo = approve
+	}
+}
+
+TRY_INJECT:ideology_loyalist = {
+	lawgroup_distribution_of_power = {
+		law_brz_poder_moderador = strongly_approve
+	}
+}
+
+TRY_INJECT:ideology_positivist = {
+	lawgroup_education_system = {
+		law_brz_ensino_tecnico_industrial = strongly_approve
+	}
+	lawgroup_economic_system = {
+		law_brz_desenvolvimentismo = strongly_approve
+	}
+	lawgroup_migration = {
+		law_brz_imigracao_seletiva = approve
+	}
+}
+
+TRY_INJECT:ideology_ethno_nationalist = {
+	lawgroup_education_system = {
+		law_brz_cotas_educacionais = strongly_disapprove
+	}
+	lawgroup_migration = {
+		law_migration_controls = strongly_approve
+		law_closed_borders = approve
+		law_no_migration_controls = disapprove
+		law_brz_imigracao_seletiva = strongly_approve
+	}
+}
+
+TRY_INJECT:ideology_authoritarian = {
+	lawgroup_distribution_of_power = {
+		law_anarchy = strongly_disapprove
+		law_universal_suffrage = strongly_disapprove
+		law_census_voting = strongly_disapprove
+		law_wealth_voting = disapprove
+		law_landed_voting = disapprove
+		law_technocracy = neutral
+		law_oligarchy = approve
+		law_autocracy = approve
+		law_single_party_state = approve
+		law_labour_suffrage = strongly_disapprove
+		law_brz_poder_moderador = strongly_approve
+	}
+	lawgroup_economic_system = {
+		law_brz_desenvolvimentismo = approve
+	}
+}
+
+TRY_INJECT:ideology_fascist = {
+	lawgroup_education_system = {
+		law_brz_cotas_educacionais = strongly_disapprove
+	}
+	lawgroup_migration = {
+		law_brz_imigracao_seletiva = strongly_approve
+	}
+	lawgroup_trade_policy = {
+		law_brz_substituicao_importacoes = approve
+	}
+}
+
+TRY_INJECT:ideology_humanitarian = {
+	lawgroup_education_system = {
+		law_brz_cotas_educacionais = strongly_approve
+	}
+	lawgroup_health_system = {
+		law_brz_sanitarismo_nacional = strongly_approve
+	}
+	lawgroup_migration = {
+		law_closed_borders = strongly_disapprove
+		law_migration_controls = disapprove
+		law_no_migration_controls = approve
+		law_brz_imigracao_seletiva = disapprove
+	}
+}
+
+TRY_INJECT:ideology_reformer = {
+	lawgroup_education_system = {
+		law_brz_cotas_educacionais = approve
+	}
+	lawgroup_health_system = {
+		law_brz_sanitarismo_nacional = strongly_approve
+	}
+	lawgroup_economic_system = {
+		law_brz_desenvolvimentismo = approve
+	}
+}
+
+TRY_INJECT:ideology_modernizer_leader = {
+	lawgroup_economic_system = {
+		law_extraction_economy = strongly_disapprove
+		law_cooperative_ownership = strongly_disapprove
+		law_command_economy = neutral
+		law_interventionism = approve
+		law_agrarianism = disapprove
+		law_traditionalism = strongly_disapprove
+		law_laissez_faire = neutral
+		law_industry_banned = strongly_disapprove
+		law_brz_desenvolvimentismo = strongly_approve
+	}
+	lawgroup_education_system = {
+		law_public_schools = approve
+		law_private_schools = neutral
+		law_religious_schools = neutral
+		law_no_schools = disapprove
+		law_brz_ensino_tecnico_industrial = strongly_approve
+	}
+	lawgroup_trade_policy = {
+		law_protectionism = approve
+		law_isolationism = strongly_disapprove
+		law_mercantilism = disapprove
+		law_free_trade = neutral
+		law_brz_substituicao_importacoes = strongly_approve
+	}
+}
+
+TRY_INJECT:ideology_protectionist = {
+	lawgroup_trade_policy = {
+		law_protectionism = strongly_approve
+		law_mercantilism = approve
+		law_free_trade = disapprove
+		law_isolationism = neutral
+		law_brz_substituicao_importacoes = strongly_approve
+	}
+	lawgroup_economic_system = {
+		law_interventionism = approve
+		law_agrarianism = neutral
+		law_command_economy = disapprove
+		law_cooperative_ownership = disapprove
+		law_laissez_faire = disapprove
+		law_traditionalism = disapprove
+		law_industry_banned = strongly_disapprove
+		law_extraction_economy = strongly_disapprove
+		law_brz_desenvolvimentismo = approve
+	}
+}

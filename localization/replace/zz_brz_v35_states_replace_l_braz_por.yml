@@ -1,0 +1,4 @@
+﻿l_braz_por:
+ # V35: Sobrescrita limpa de PAU (evita Duplicate localization key com countries_l_braz_por.yml)
+ PAU:0 "São Paulo"
+ PAU_ADJ:0 "Paulista"

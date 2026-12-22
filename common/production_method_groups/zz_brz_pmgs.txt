@@ -1,0 +1,91 @@
+﻿# Grupos de Metodos de Producao da USP
+
+pmg_base_building_usp = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+
+	production_methods = {
+		pm_usp_campus_paulista
+		pm_usp_cidade_universitaria
+	}
+}
+
+pmg_base_building_teatro_amazonas = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+
+	production_methods = {
+		pm_teatro_amazonas_belle_epoque
+		pm_teatro_amazonas_festival_internacional
+	}
+}
+
+pmg_brz_linha_cientifica = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+
+	production_methods = {
+		pm_brz_ensino_classico_padrao
+		pm_brz_pedagogia_antipoff
+	}
+}
+
+pmg_base_building_csn = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+
+	production_methods = {
+		pm_csn_alto_forno
+		pm_csn_complexo_integrado
+	}
+}
+
+pmg_base_building_itaipu = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+
+	production_methods = {
+		pm_itaipu_turbinas_iniciais
+		pm_itaipu_mega_hidreletrica
+	}
+}
+
+pmg_base_building_manguinhos = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+
+	production_methods = {
+		pm_manguinhos_soroterapia
+		pm_manguinhos_instituto_internacional
+	}
+}
+
+pmg_base_building_estacao_da_luz = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+
+	production_methods = {
+		pm_estacao_luz_cafe
+		pm_estacao_luz_metropole
+	}
+}
+
+pmg_base_building_elevador_lacerda = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+
+	production_methods = {
+		pm_lacerda_vapor
+		pm_lacerda_art_deco
+	}
+}
+
+pmg_base_building_planalto_brasilia = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+
+	production_methods = {
+		pm_planalto_palacio_governo
+		pm_planalto_plano_piloto
+	}
+}

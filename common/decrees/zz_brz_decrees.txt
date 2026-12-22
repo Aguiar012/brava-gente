@@ -1,0 +1,179 @@
+﻿# Decretos exclusivos do Brasil (equilibrados ao padrao de 100 Autoridade do Victoria 3 vanilla)
+
+decree_brz_marcha_bandeirante = {
+	texture = "gfx/interface/icons/decree/decree_greener_grass_campaign.dds"
+
+	country_trigger = {
+		c:BRZ ?= this
+	}
+
+	unlocking_technologies = {
+		centralization
+	}
+
+	modifier = {
+		state_construction_mult = 0.10
+		state_migration_pull_mult = 0.20
+		state_colony_growth_speed_mult = 0.25
+		state_incorporation_speed_mult = 0.50
+		state_infrastructure_add = 5
+	}
+
+	cost = 100
+
+	ai_weight = {
+		value = 10
+		if = {
+			limit = { is_capital = yes }
+			add = 15
+		}
+	}
+}
+
+decree_brz_guarda_cruzeiro = {
+	texture = "gfx/interface/icons/decree/decree_enlistment_efforts.dds"
+
+	country_trigger = {
+		c:BRZ ?= this
+		OR = {
+			has_variable = brz_cisplatina_claimed
+			has_technology_researched = mandatory_service
+		}
+	}
+
+	modifier = {
+		state_conscription_rate_add = 0.02
+		building_training_rate_mult = 0.20
+		building_barrack_throughput_add = 0.10
+	}
+
+	cost = 100
+
+	ai_weight = {
+		value = 0
+		if = {
+			limit = { scope:country = { is_at_war = yes } }
+			add = 80
+		}
+	}
+}
+
+decree_brz_programa_cotas = {
+	texture = "gfx/interface/icons/decree/decree_promote_social_mobility.dds"
+
+	country_trigger = {
+		c:BRZ ?= this
+	}
+
+	unlocking_technologies = {
+		empiricism
+	}
+
+	modifier = {
+		state_education_access_add = 0.10
+		state_pop_qualifications_mult = 0.20
+		state_assimilation_mult = 0.15
+	}
+
+	cost = 100
+
+	ai_weight = {
+		value = 10
+		if = {
+			limit = { is_capital = yes }
+			add = 15
+		}
+	}
+}
+
+decree_brz_polo_industrial = {
+	texture = "gfx/interface/icons/decree/decree_encourage_manufacturing_industry.dds"
+
+	country_trigger = {
+		c:BRZ ?= this
+	}
+
+	unlocking_technologies = {
+		empiricism
+	}
+
+	modifier = {
+		state_construction_mult = 0.10
+		building_group_bg_manufacturing_throughput_add = 0.10
+		state_infrastructure_mult = 0.10
+	}
+
+	cost = 100
+
+	ai_weight = {
+		value = 10
+		if = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_MINAS_GERAIS
+				}
+			}
+			add = 20
+		}
+	}
+}
+
+decree_brz_zona_franca = {
+	texture = "gfx/interface/icons/decree/decree_encourage_resource_industry.dds"
+
+	country_trigger = {
+		c:BRZ ?= this
+	}
+
+	unlocking_technologies = {
+		banking
+	}
+
+	modifier = {
+		state_trade_capacity_mult = 0.20
+		state_trade_advantage_mult = 0.10
+		building_port_throughput_add = 0.10
+	}
+
+	cost = 100
+
+	ai_weight = {
+		value = 10
+		if = {
+			limit = { is_coastal = yes }
+			add = 15
+		}
+	}
+}
+
+# V14: Campanha de Escolas Normais & Descoberta Inclusiva de Talentos
+decree_brz_escolas_normais = {
+	texture = "gfx/interface/icons/decree/decree_promote_social_mobility.dds"
+
+	country_trigger = {
+		c:BRZ ?= this
+	}
+
+	unlocking_technologies = {
+		empiricism
+	}
+
+	modifier = {
+		state_education_access_add = 0.12
+		state_pop_qualifications_mult = 0.15
+		building_university_throughput_add = 0.15
+		state_standard_of_living_add = 0.5
+	}
+
+	cost = 100
+
+	ai_weight = {
+		value = 10
+		if = {
+			limit = { is_capital = yes }
+			add = 15
+		}
+	}
+}

@@ -1,0 +1,34 @@
+﻿# Ganchos aditivos V33 — Eventos Legislativos Brasileiros nos checkpoints de leis (zero overwrites vanilla)
+
+on_law_checkpoint_advance = {
+	random_events = {
+		55 = brz_v33_law.1
+		55 = brz_v33_law.2
+		55 = brz_v33_law.3
+		55 = brz_v33_law.4
+		55 = brz_v33_law.5
+		55 = brz_v33_law.6
+	}
+}
+
+on_law_checkpoint_debate = {
+	random_events = {
+		55 = brz_v33_law.7
+		55 = brz_v33_law.8
+		55 = brz_v33_law.9
+		55 = brz_v33_law.10
+		55 = brz_v33_law.11
+		55 = brz_v33_law.12
+	}
+}
+
+on_law_checkpoint_stall = {
+	random_events = {
+		55 = brz_v33_law.13
+		55 = brz_v33_law.14
+		55 = brz_v33_law.15
+		55 = brz_v33_law.16
+		55 = brz_v33_law.17
+		55 = brz_v33_law.18
+	}
+}

@@ -1,0 +1,1174 @@
+﻿namespace = brz_v33_law
+
+# ==============================================================================
+# V33 — CONGRESSO & SENADO VIVO: 18 EVENTOS DE TRAMITACAO DE LEIS DO BRASIL
+# (6 Advance .1-.6 | 6 Debate .7-.12 | 6 Stall .13-.18)
+# Todos com pinturas Tela C exclusivas 1080p BC7 + Living-Canvas 4 camadas
+# ==============================================================================
+
+# 1. Advance — Tribuna do Senado / Congresso Nacional
+brz_v33_law.1 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.1.t
+	desc = brz_v33_law.1.d
+	flavor = brz_v33_law.1.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_senado_congresso"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+		any_interest_group = {
+			is_in_government = yes
+			ig_counts_as_marginal = no
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				ig_counts_as_marginal = no
+			}
+			save_scope_as = law_champion_ig
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.1.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_tribuna_eloquente
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v33_law.1.b
+		add_enactment_modifier = {
+			name = brz_mod_v33_consenso_mesa_diretora
+		}
+		scope:law_champion_ig ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_reforma_aprovada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 2. Advance — Aplauso da Rua do Ouvidor (Imprensa e Folhetins)
+brz_v33_law.2 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.2.t
+	desc = brz_v33_law.2.d
+	flavor = brz_v33_law.2.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_imprensa_ouvidor"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+		OR = {
+			ig:ig_intelligentsia ?= {
+				ig_counts_as_marginal = no
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value >= neutral
+				}
+			}
+			ig:ig_petty_bourgeoisie ?= {
+				ig_counts_as_marginal = no
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value >= neutral
+				}
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.2.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_aplauso_ouvidor
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v33_law.2.b
+		add_enactment_modifier = {
+			name = brz_mod_v33_expediente_acelerado
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_reforma_aprovada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 3. Advance — Comicio na Praca XV
+brz_v33_law.3 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.3.t
+	desc = brz_v33_law.3.d
+	flavor = brz_v33_law.3.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_comicio_praca"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+		any_interest_group = {
+			ig_counts_as_marginal = no
+			law_stance = {
+				law = owner.currently_enacting_law.type
+				value > neutral
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		random_interest_group = {
+			limit = {
+				ig_counts_as_marginal = no
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value > neutral
+				}
+			}
+			save_scope_as = rally_ig
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.3.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_voz_das_ruas_pro
+		}
+		scope:rally_ig ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_reforma_aprovada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v33_law.3.b
+		add_enactment_phase = 1
+		add_enactment_modifier = {
+			name = brz_mod_v33_emenda_compromisso
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 4. Advance — Apoio da Praca do Comercio & Bolsa
+brz_v33_law.4 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.4.t
+	desc = brz_v33_law.4.d
+	flavor = brz_v33_law.4.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_bolsa_industriais"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+		OR = {
+			ig:ig_industrialists ?= {
+				ig_counts_as_marginal = no
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value > neutral
+				}
+			}
+			ig:ig_petty_bourgeoisie ?= {
+				ig_counts_as_marginal = no
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value > neutral
+				}
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.4.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_apoio_praca_comercio
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v33_law.4.b
+		add_enactment_modifier = {
+			name = brz_mod_v33_expediente_acelerado
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_reforma_aprovada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 5. Advance — Despacho Firme no Paco / Catete
+brz_v33_law.5 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.5.t
+	desc = brz_v33_law.5.d
+	flavor = brz_v33_law.5.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_v37_gabinete_imperial"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.5.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_despacho_paco_firme
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_v33_law.5.b
+		add_enactment_modifier = {
+			name = brz_mod_v33_rigor_regimental
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 6. Advance — Pena de Ouro e Consenso Historico
+brz_v33_law.6 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.6.t
+	desc = brz_v33_law.6.d
+	flavor = brz_v33_law.6.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_v37_biblioteca_gabinete"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.6.a
+		default_option = yes
+		add_enactment_phase = 1
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v33_law.6.b
+		add_enactment_modifier = {
+			name = brz_mod_v33_tribuna_eloquente
+		}
+		add_enactment_modifier = {
+			name = brz_mod_v33_emenda_compromisso
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 7. Debate — Sessao Virada no Congresso
+brz_v33_law.7 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.7.t
+	desc = brz_v33_law.7.d
+	flavor = brz_v33_law.7.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_senado_congresso"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.7.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_emenda_compromisso
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_v33_law.7.b
+		add_enactment_modifier = {
+			name = brz_mod_v33_rigor_regimental
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 8. Debate — Guerra de Charges nos Folhetins da Ouvidor
+brz_v33_law.8 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.8.t
+	desc = brz_v33_law.8.d
+	flavor = brz_v33_law.8.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_imprensa_ouvidor"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.8.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_aplauso_ouvidor
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_bancada_irritada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = brz_v33_law.8.b
+		add_enactment_modifier = {
+			name = brz_mod_v33_consenso_mesa_diretora
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# 9. Debate — Carta Pastoral dos Bispos
+brz_v33_law.9 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.9.t
+	desc = brz_v33_law.9.d
+	flavor = brz_v33_law.9.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_clero_catedral"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+		ig:ig_devout ?= {
+			ig_counts_as_marginal = no
+			NOT = {
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value = neutral
+				}
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.9.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_emenda_compromisso
+		}
+		ig:ig_devout ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_reforma_aprovada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_v33_law.9.b
+		add_enactment_modifier = {
+			name = brz_mod_v33_rigor_regimental
+		}
+		ig:ig_devout ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_bancada_irritada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 10. Debate — Pronunciamento do Clube Militar
+brz_v33_law.10 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.10.t
+	desc = brz_v33_law.10.d
+	flavor = brz_v33_law.10.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_clube_militar"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+		ig:ig_armed_forces ?= {
+			ig_counts_as_marginal = no
+			NOT = {
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value = neutral
+				}
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.10.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_despacho_paco_firme
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_reforma_aprovada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_v33_law.10.b
+		add_enactment_modifier = {
+			name = brz_mod_v33_expediente_acelerado
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_bancada_irritada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 11. Debate — Memorial dos Industriais & Banqueiros
+brz_v33_law.11 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.11.t
+	desc = brz_v33_law.11.d
+	flavor = brz_v33_law.11.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_bolsa_industriais"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/capitalists_meeting"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+		ig:ig_industrialists ?= {
+			ig_counts_as_marginal = no
+			NOT = {
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value = neutral
+				}
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.11.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_apoio_praca_comercio
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_reforma_aprovada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_v33_law.11.b
+		add_enactment_modifier = {
+			name = brz_mod_v33_consenso_mesa_diretora
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_bancada_irritada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 12. Debate — Mediacao de Gabinete no Paco
+brz_v33_law.12 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.12.t
+	desc = brz_v33_law.12.d
+	flavor = brz_v33_law.12.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_senado_congresso"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.12.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_consenso_mesa_diretora
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v33_law.12.b
+		add_enactment_modifier = {
+			name = brz_mod_v33_rigor_regimental
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 13. Stall — Obstrucao da Bancada do Cafe
+brz_v33_law.13 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.13.t
+	desc = brz_v33_law.13.d
+	flavor = brz_v33_law.13.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_bancada_cafe"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+		OR = {
+			ig:ig_landowners ?= {
+				ig_counts_as_marginal = no
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value < neutral
+				}
+			}
+			ig:ig_rural_folk ?= {
+				ig_counts_as_marginal = no
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value < neutral
+				}
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.13.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_obstrucao_parlamentar
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_v33_law.13.b
+		add_enactment_setback = 1
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_reforma_aprovada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 14. Stall — Chamines Paradas e Piquete Operario
+brz_v33_law.14 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.14.t
+	desc = brz_v33_law.14.d
+	flavor = brz_v33_law.14.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_piquete_fabrica"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+		OR = {
+			ig:ig_trade_unions ?= {
+				ig_counts_as_marginal = no
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value < neutral
+				}
+			}
+			ig:ig_industrialists ?= {
+				ig_counts_as_marginal = no
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value < neutral
+				}
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.14.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_pressao_piquete
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v33_law.14.b
+		add_enactment_setback = 1
+		add_enactment_modifier = {
+			name = brz_mod_v33_emenda_compromisso
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 15. Stall — Sermoes Contra a Reforma
+brz_v33_law.15 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.15.t
+	desc = brz_v33_law.15.d
+	flavor = brz_v33_law.15.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_clero_catedral"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/aristocrats"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+		ig:ig_devout ?= {
+			ig_counts_as_marginal = no
+			law_stance = {
+				law = owner.currently_enacting_law.type
+				value < neutral
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.15.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_obstrucao_parlamentar
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_v33_law.15.b
+		add_enactment_setback = 1
+		ig:ig_devout ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_reforma_aprovada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 16. Stall — Inquietacao nas Casernas
+brz_v33_law.16 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.16.t
+	desc = brz_v33_law.16.d
+	flavor = brz_v33_law.16.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_clube_militar"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+		ig:ig_armed_forces ?= {
+			ig_counts_as_marginal = no
+			law_stance = {
+				law = owner.currently_enacting_law.type
+				value < neutral
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.16.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_crise_gabinete_entrave
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_v33_law.16.b
+		add_enactment_setback = 1
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_mod_v33_ig_reforma_aprovada
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 17. Stall — Crise de Gabinete e Voto de Desconfianca
+brz_v33_law.17 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.17.t
+	desc = brz_v33_law.17.d
+	flavor = brz_v33_law.17.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_corte_parlamento"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.17.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_crise_gabinete_entrave
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_v33_law.17.b
+		add_enactment_setback = 1
+		ai_chance = { base = 45 }
+	}
+}
+
+# 18. Stall — Tumulto e Panfletos na Praca
+brz_v33_law.18 = {
+	type = country_event
+	placement = root
+	title = brz_v33_law.18.t
+	desc = brz_v33_law.18.d
+	flavor = brz_v33_law.18.f
+
+	category = enactment
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	event_image = {
+		video = "brz_evt_lei_comicio_praca"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		enacting_any_law = yes
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = {
+		name = brz_v33_law.18.a
+		default_option = yes
+		add_enactment_modifier = {
+			name = brz_mod_v33_pressao_piquete
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_v33_law.18.b
+		add_enactment_setback = 1
+		add_enactment_modifier = {
+			name = brz_mod_v33_rigor_regimental
+		}
+		ai_chance = { base = 45 }
+	}
+}

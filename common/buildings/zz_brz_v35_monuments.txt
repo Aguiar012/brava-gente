@@ -1,0 +1,98 @@
+﻿# V35: Novos Monumentos Historicos Brasileiros (Ouro Preto e Bondinho do Pao de Acucar)
+
+# Conjunto Historico e Arquitetonico de Ouro Preto — Minas Gerais (V35)
+building_brz_ouro_preto = {
+	building_group = bg_monuments
+
+	icon = "gfx/interface/icons/building_icons/brz_building_ouro_preto.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	city_type = city
+	levels_per_mesh = 1
+	ignore_stateregion_max_level = yes
+	expandable = no
+	downsizeable = no
+	unique = yes
+
+	production_method_groups = {
+		pmg_base_building_brz_ouro_preto
+	}
+
+	required_construction = construction_cost_monument
+
+	unlocking_technologies = {
+		romanticism
+	}
+
+	potential = {
+		state_region = s:STATE_MINAS_GERAIS
+	}
+
+	can_build_government = {
+		custom_tooltip = {
+			text = brz_ouro_preto_can_build_tt
+			owner ?= {
+				OR = {
+					has_variable = brz_v35_ouro_preto_unlocked
+					AND = {
+						has_technology_researched = romanticism
+						game_date >= 1845.1.1
+					}
+				}
+			}
+		}
+	}
+
+	can_build_private = {
+		always = no
+	}
+
+	ai_value = 10000
+}
+
+# Teleferico do Pao de Acucar (Bondinho) — Rio de Janeiro (V35)
+building_brz_bondinho_rio = {
+	building_group = bg_monuments
+
+	icon = "gfx/interface/icons/building_icons/brz_building_bondinho_rio.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	city_type = city
+	levels_per_mesh = 1
+	ignore_stateregion_max_level = yes
+	expandable = no
+	downsizeable = no
+	unique = yes
+
+	production_method_groups = {
+		pmg_base_building_brz_bondinho_rio
+	}
+
+	required_construction = construction_cost_monument
+
+	unlocking_technologies = {
+		electrical_generation
+	}
+
+	potential = {
+		state_region = s:STATE_RIO_DE_JANEIRO
+	}
+
+	can_build_government = {
+		custom_tooltip = {
+			text = brz_bondinho_rio_can_build_tt
+			owner ?= {
+				OR = {
+					has_variable = brz_v35_bondinho_unlocked
+					game_date >= 1912.1.1
+				}
+			}
+		}
+	}
+
+	can_build_private = {
+		always = no
+	}
+
+	ai_value = 10000
+}

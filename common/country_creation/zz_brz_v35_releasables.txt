@@ -1,0 +1,167 @@
+﻿# V35: Estados Brasileiros Liberaveis (PAU + 12 novas tags)
+# ai_will_do = { always = no } garante que a IA nao fragmente o Brasil espontaneamente.
+# PNI, PRA, EQT, CTR, MNG, BHI e AGJ permanecem definidos no vanilla (00_releasable_countries.txt).
+
+REPLACE:PAU = {
+	states = {
+		STATE_SAO_PAULO
+	}
+
+	ai_will_do = { always = no }
+}
+
+PRN = {
+	states = {
+		STATE_PERNAMBUCO
+	}
+
+	ai_will_do = { always = no }
+}
+
+RDJ = {
+	states = {
+		STATE_RIO_DE_JANEIRO
+	}
+
+	ai_will_do = { always = no }
+}
+
+PNA = {
+	states = {
+		STATE_PARANA
+	}
+
+	ai_will_do = { always = no }
+}
+
+CEA = {
+	states = {
+		STATE_CEARA
+	}
+
+	ai_will_do = { always = no }
+}
+
+MRH = {
+	states = {
+		STATE_MARANHAO
+	}
+
+	ai_will_do = { always = no }
+}
+
+PBA = {
+	states = {
+		STATE_PARAIBA
+	}
+
+	ai_will_do = { always = no }
+}
+
+RGN = {
+	states = {
+		STATE_RIO_GRANDE_DO_NORTE
+	}
+
+	ai_will_do = { always = no }
+}
+
+GOI = {
+	states = {
+		STATE_GOIAS
+	}
+
+	ai_will_do = { always = no }
+}
+
+MGR = {
+	states = {
+		STATE_MATO_GROSSO
+	}
+
+	ai_will_do = { always = no }
+}
+
+AZN = {
+	states = {
+		STATE_AMAZONAS
+	}
+
+	ai_will_do = { always = no }
+}
+
+ACR = {
+	states = {
+		STATE_ACRE
+	}
+
+	ai_will_do = { always = no }
+}
+
+RSU = {
+	states = {
+		STATE_RIO_GRANDE_DO_SUL
+		STATE_SANTA_CATARINA
+		STATE_PARANA
+	}
+
+	required_num_states = 2
+
+	ai_will_do = { always = no }
+}
+
+PIU = {
+	states = {
+		STATE_PIAUI
+	}
+
+	ai_will_do = { always = no }
+}
+
+# Destrava tags brasileiros do vanilla (mantendo states exatos do vanilla e ai_will_do = no)
+REPLACE:PNI = {
+	states = {
+		STATE_RIO_GRANDE_DO_SUL
+	}
+
+	ai_will_do = { always = no }
+}
+
+REPLACE:BHI = {
+	states = {
+		STATE_BAHIA
+	}
+
+	ai_will_do = { always = no }
+}
+
+REPLACE:CTR = {
+	states = {
+		STATE_SANTA_CATARINA
+	}
+
+	ai_will_do = { always = no }
+}
+
+REPLACE:EQT = {
+	states = {
+		STATE_PERNAMBUCO
+		STATE_RIO_GRANDE_DO_NORTE
+		STATE_CEARA
+		STATE_PIAUI
+		STATE_PARAIBA
+
+		STATE_MARANHAO
+	}
+
+	ai_will_do = { always = no }
+}
+
+REPLACE:MNG = {
+	states = {
+		STATE_MINAS_GERAIS
+		STATE_GOIAS
+	}
+
+	ai_will_do = { always = no }
+}

@@ -1,0 +1,102 @@
+﻿# V39: Entradas de Diario — Horizontes Cientificos/Expedicoes & Pos-Abolicao
+
+je_brz_v39_ciencia_expedicoes = {
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	group = je_group_brz_ciencia_cultura
+
+	is_shown_when_inactive = {
+		c:BRZ ?= THIS
+		NOT = { has_variable = brz_v39_ciencia_je_done }
+	}
+
+	possible = {
+		c:BRZ ?= THIS
+		OR = {
+			has_technology_researched = empiricism
+			game_date >= 1845.1.1
+		}
+	}
+
+	scripted_button = brz_btn_v39_exp_lagoa_santa
+	scripted_button = brz_btn_v39_exp_xingu_capivara
+	scripted_button = brz_btn_v39_exp_antartida
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = brz_v39_ciencia_expedicoes_tt
+				has_variable = brz_v39_exp_lagoa_done
+				has_variable = brz_v39_exp_xingu_done
+				has_variable = brz_v39_exp_antartida_done
+			}
+		}
+		effect = {
+			set_variable = { name = brz_v39_ciencia_je_done value = yes }
+			add_modifier = {
+				name = brz_v39_mod_legado_expedicoes
+				days = very_long_modifier_time
+			}
+		}
+	}
+
+	weight = 75
+}
+
+je_brz_v39_pos_abolicao = {
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	group = je_group_brz_ciencia_cultura
+
+	is_shown_when_inactive = {
+		c:BRZ ?= THIS
+		has_law = law_type:law_slavery_banned
+		NOT = { has_variable = brz_v39_pos_abolicao_done }
+	}
+
+	possible = {
+		c:BRZ ?= THIS
+		has_law = law_type:law_slavery_banned
+	}
+
+	scripted_button = brz_btn_v39_escolas_libertos
+	scripted_button = brz_btn_v39_frente_negra
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = brz_v39_pos_abolicao_buttons_tt
+				has_variable = brz_v39_escolas_libertos_done
+				has_variable = brz_v39_frente_negra_done
+			}
+			custom_tooltip = {
+				text = brz_v39_pos_abolicao_reforms_tt
+				OR = {
+					has_law = law_type:law_homesteading
+					has_law = law_type:law_public_schools
+					literacy_rate >= 0.65
+				}
+			}
+		}
+		effect = {
+			set_variable = { name = brz_v39_pos_abolicao_done value = yes }
+			trigger_event = { id = brz_v39.9 popup = yes }
+			show_as_tooltip = {
+				add_modifier = {
+					name = brz_v39_mod_reconstrucao_livre
+					days = very_long_modifier_time
+				}
+			}
+		}
+	}
+
+	weight = 80
+}

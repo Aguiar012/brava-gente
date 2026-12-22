@@ -1,0 +1,42 @@
+﻿# Personagens Farroupilhas Anistiados (Paz de Ponche Verde — V31)
+
+BRZ_v31_bento_goncalves = {
+	first_name = Bento
+	last_name = GonC_alves_da_Silva
+	dna = dna_bento_goncalves_da_silva
+	female = no
+	historical = yes
+	birth_date = 1788.9.23
+	is_general = yes
+	commander_rank = default
+	culture = cu:sulista
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_royalist
+	home_region = STATE_RIO_GRANDE_DO_SUL
+	traits = {
+		ambitious
+		tactful
+		basic_defensive_strategist
+	}
+}
+
+BRZ_v31_giuseppe_garibaldi = {
+	first_name = Giuseppe
+	last_name = Garibaldi
+	dna = dna_giuseppe_garibaldi
+	female = no
+	historical = yes
+	birth_date = 1807.7.4
+	is_general = yes
+	commander_rank = default
+	culture = cu:north_italian
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_radical
+	home_region = STATE_RIO_GRANDE_DO_SUL
+	traits = {
+		brave
+		basic_offensive_planner
+	}
+}

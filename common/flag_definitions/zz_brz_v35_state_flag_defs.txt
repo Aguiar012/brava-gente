@@ -1,0 +1,127 @@
+﻿# V35: Definicoes de Bandeira dos Estados Brasileiros (PAU + 12 novas tags)
+
+REPLACE:PAU = { # Sao Paulo
+	flag_definition = {
+		coa = PAU_sao_paulo
+		subject_canton = PAU_sao_paulo
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+PRN = { # Pernambuco
+	flag_definition = {
+		coa = PRN
+		subject_canton = PRN
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+RDJ = { # Rio de Janeiro
+	flag_definition = {
+		coa = RDJ
+		subject_canton = RDJ
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+PNA = { # Parana
+	flag_definition = {
+		coa = PNA
+		subject_canton = PNA
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+CEA = { # Ceara
+	flag_definition = {
+		coa = CEA
+		subject_canton = CEA
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+MRH = { # Maranhao
+	flag_definition = {
+		coa = MRH
+		subject_canton = MRH
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+PBA = { # Paraiba
+	flag_definition = {
+		coa = PBA
+		subject_canton = PBA
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+RGN = { # Rio Grande do Norte
+	flag_definition = {
+		coa = RGN
+		subject_canton = RGN
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+GOI = { # Goias
+	flag_definition = {
+		coa = GOI
+		subject_canton = GOI
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+MGR = { # Mato Grosso
+	flag_definition = {
+		coa = MGR
+		subject_canton = MGR
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+AZN = { # Amazonas
+	flag_definition = {
+		coa = AZN
+		subject_canton = AZN
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+ACR = { # Acre
+	flag_definition = {
+		coa = ACR
+		subject_canton = ACR
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+RSU = { # Republica Sul-Brasileira
+	flag_definition = {
+		coa = RSU
+		subject_canton = RSU
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+PIU = { # Piaui
+	flag_definition = {
+		coa = PIU_piaui
+		subject_canton = PIU_piaui
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}

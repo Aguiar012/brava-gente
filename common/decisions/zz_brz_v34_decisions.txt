@@ -1,0 +1,326 @@
+﻿# Decisoes V34 — Politica, Fervor 1.15.3, Armada, Fronteiras & Economia do Brasil
+
+# 1. Tarifa Alves Branco (1844) & Soberania Alfandegaria
+brz_v34_tarifa_alves_branco = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v34_alves_branco_done }
+	}
+
+	possible = {
+		OR = {
+			game_date >= 1844.1.1
+			has_technology_researched = stock_exchange
+		}
+		OR = {
+			has_modifier = brz_v34_tratado_1827_inglaterra
+			NOT = { has_variable = brz_v34_alves_branco_done }
+		}
+		bureaucracy >= 50
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v34_alves_branco_done value = yes }
+		if = {
+			limit = { has_modifier = brz_v34_tratado_1827_inglaterra }
+			remove_modifier = brz_v34_tratado_1827_inglaterra
+		}
+		trigger_event = { id = brz_v34.1 popup = yes }
+	}
+
+	ai_chance = {
+		value = 35
+	}
+}
+
+# 2A. Lei do Ventre Livre — Transicao Abolicionista Gradual
+brz_v34_lei_ventre_livre = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v34_ventre_livre_done }
+		OR = {
+			has_law_or_variant = law_type:law_slave_trade
+			has_law_or_variant = law_type:law_legacy_slavery
+		}
+	}
+
+	possible = {
+		OR = {
+			game_date >= 1848.1.1
+			has_technology_researched = egalitarianism
+			has_technology_researched = empiricism
+		}
+		bureaucracy >= 50
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v34_ventre_livre_done value = yes }
+		trigger_event = { id = brz_v34.2 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+# 2B. Fundo de Emancipacao Compensada
+brz_v34_fundo_emancipacao = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v34_fundo_emancipacao_done }
+		OR = {
+			has_law_or_variant = law_type:law_slave_trade
+			has_law_or_variant = law_type:law_legacy_slavery
+		}
+	}
+
+	possible = {
+		OR = {
+			has_variable = brz_v34_ventre_livre_done
+			game_date >= 1855.1.1
+		}
+		bureaucracy >= 75
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v34_fundo_emancipacao_done value = yes }
+		trigger_event = { id = brz_v34.3 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+# 3A. Reconstrucao da Amazonia (Pos-Cabanagem & Fervor Organico)
+brz_v34_reconstrucao_amazonia = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v34_reconstrucao_amazonia_done }
+	}
+
+	possible = {
+		is_at_war = no
+		any_scope_state = { state_region = s:STATE_PARA }
+		any_scope_state = { state_region = s:STATE_AMAZONAS }
+		OR = {
+			NOT = { has_journal_entry = ragamuffin_war }
+			game_date >= 1840.1.1
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v34_reconstrucao_amazonia_done value = yes }
+		trigger_event = { id = brz_v34.4 popup = yes }
+	}
+
+	ai_chance = {
+		value = 35
+	}
+}
+
+# 3B. Fomento ao Nordeste & Colonato Multi-Origem
+brz_v34_fomento_nordeste_colonato = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v34_fomento_nordeste_done }
+	}
+
+	possible = {
+		OR = {
+			has_law_or_variant = law_type:law_slavery_banned
+			has_law_or_variant = law_type:law_legacy_slavery
+			game_date >= 1850.1.1
+		}
+		bureaucracy >= 100
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_BAHIA
+				state_region = s:STATE_PERNAMBUCO
+				state_region = s:STATE_CEARA
+			}
+			is_incorporated = yes
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v34_fomento_nordeste_done value = yes }
+		trigger_event = { id = brz_v34.9 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+# 4. Soberania no Mar — Doutrina Atlantica da Armada
+brz_v34_doutrina_atlantica_armada = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v34_doutrina_atlantica_done }
+	}
+
+	possible = {
+		OR = {
+			navy_size >= 20
+			has_modifier = brz_v32_tradicao_almirantado
+		}
+		OR = {
+			game_date >= 1850.1.1
+			has_technology_researched = screw_frigate
+			has_technology_researched = ironclad_tech
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v34_doutrina_atlantica_done value = yes }
+		trigger_event = { id = brz_v34.5 popup = yes }
+	}
+
+	ai_chance = {
+		value = 35
+	}
+}
+
+# 5A. Tratado de Petropolis (Compra Diplomatica do Acre)
+brz_v34_tratado_petropolis = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v34_tratado_petropolis_done }
+		s:STATE_ACRE = {
+			any_scope_state = {
+				owner = {
+					NOT = { this = ROOT }
+				}
+			}
+		}
+	}
+
+	possible = {
+		is_at_war = no
+		OR = {
+			has_technology_researched = rubber_mastication
+			game_date >= 1875.1.1
+		}
+		bureaucracy >= 100
+		s:STATE_ACRE = {
+			any_scope_state = {
+				owner = {
+					NOT = { this = ROOT }
+					is_player = no
+					NOT = { has_war_with = ROOT }
+				}
+			}
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v34_tratado_petropolis_done value = yes }
+		trigger_event = { id = brz_v34.6 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+# 5B. Consorcio Financeiro do Cruzeiro do Sul (Charters Meta)
+brz_v34_consorcio_cruzeiro_sul = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v34_cruzeiro_sul_done }
+	}
+
+	possible = {
+		is_in_power_bloc = yes
+		is_power_bloc_leader = yes
+		has_technology_researched = corporate_charters
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v34_cruzeiro_sul_done value = yes }
+		trigger_event = { id = brz_v34.7 popup = yes }
+	}
+
+	ai_chance = {
+		value = 35
+	}
+}
+
+# 6A. Primeiro Censo Geral do Imperio (1872)
+brz_v34_censo_geral_1872 = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v34_censo_1872_done }
+	}
+
+	possible = {
+		OR = {
+			game_date >= 1870.1.1
+			has_technology_researched = central_archives
+		}
+		bureaucracy >= 100
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v34_censo_1872_done value = yes }
+		trigger_event = { id = brz_v34.8 popup = yes }
+	}
+
+	ai_chance = {
+		value = 35
+	}
+}
+
+# 6B. Debate Monetario — Padrao-Ouro vs. Encilhamento
+brz_v34_debate_monetario = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v34_debate_monetario_done }
+	}
+
+	possible = {
+		OR = {
+			has_technology_researched = central_banking
+			game_date >= 1880.1.1
+		}
+		bureaucracy >= 100
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v34_debate_monetario_done value = yes }
+		trigger_event = { id = brz_v34.10 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+# 6C. Convenio de Taubate — Politica de Valorizacao do Cafe
+brz_v34_convenio_taubate_comercial = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v34_convenio_taubate_done }
+	}
+
+	possible = {
+		OR = {
+			game_date >= 1890.1.1
+			has_technology_researched = international_trade
+		}
+		any_scope_state = {
+			state_region = s:STATE_SAO_PAULO
+			is_incorporated = yes
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v34_convenio_taubate_done value = yes }
+		trigger_event = { id = brz_v34.11 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}

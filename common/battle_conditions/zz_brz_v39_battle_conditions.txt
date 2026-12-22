@@ -1,0 +1,99 @@
+﻿# V39: Condicoes Taticas Brasileiras e Sul-Americanas em Batalha
+
+battle_condition_brz_carga_pampas = {
+	icon = "gfx/interface/icons/battle_conditions/battle_condition_surprise_maneuver.dds"
+
+	modifier = {
+		unit_offense_mult = 0.15
+		unit_morale_damage_mult = 0.15
+	}
+
+	possible = {
+		exists = scope:character
+		scope:character = {
+			has_role_of_type = general
+			owner ?= {
+				OR = {
+					c:BRZ ?= this
+					country_has_primary_culture = cu:brazilian
+					country_has_primary_culture = cu:sulista
+				}
+			}
+		}
+		province = {
+			OR = {
+				has_terrain = plains
+				has_terrain = pasture
+			}
+		}
+	}
+
+	weight = {
+		value = 2
+	}
+}
+
+battle_condition_brz_tatica_caatinga = {
+	icon = "gfx/interface/icons/battle_conditions/battle_condition_dug_in.dds"
+
+	modifier = {
+		unit_defense_mult = 0.20
+		unit_morale_loss_mult = -0.15
+	}
+
+	possible = {
+		scope:is_advancing_side = no
+		exists = scope:character
+		scope:character = {
+			has_role_of_type = general
+			owner ?= {
+				OR = {
+					c:BRZ ?= this
+					country_has_primary_culture = cu:brazilian
+					country_has_primary_culture = cu:nordestino
+				}
+			}
+		}
+		province = {
+			OR = {
+				has_terrain = desert
+				has_terrain = hills
+				has_terrain = pasture
+			}
+		}
+	}
+
+	weight = {
+		value = 2
+	}
+}
+
+battle_condition_brz_guerra_selva = {
+	icon = "gfx/interface/icons/battle_conditions/battle_condition_camouflaged.dds"
+
+	modifier = {
+		unit_defense_mult = 0.20
+		unit_kill_rate_add = 0.05
+	}
+
+	possible = {
+		exists = scope:character
+		scope:character = {
+			has_role_of_type = general
+			owner ?= {
+				OR = {
+					c:BRZ ?= this
+					country_has_primary_culture = cu:brazilian
+					country_has_primary_culture = cu:amazonic
+				}
+			}
+		}
+		province = {
+			has_terrain = jungle
+		}
+	}
+
+	weight = {
+		value = 2.5
+	}
+}

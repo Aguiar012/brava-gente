@@ -1,0 +1,25 @@
+﻿# V31: CEO Historico da 15a Companhia Brasileira (FNM / Polo Automotivo)
+BRZ_v31_henrique_lage = {
+	first_name = brz_v31_Henrique
+	last_name = brz_v31_Lage
+	female = no
+	historical = yes
+	birth_date = 1881.3.26
+	role = character_role_politician
+	culture = cu:brazilian
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_modernizer_leader
+	home_region = STATE_RIO_DE_JANEIRO
+	traits = {
+		expert_entrepreneur
+		engineer
+		innovative
+	}
+	executive_usage = {
+		country_trigger = { c:BRZ ?= THIS }
+		company_trigger = { is_company_type = company_type:company_brz_fnm_motores }
+		earliest_usage_date = 1905.1.1
+		latest_usage_date = 1941.7.2
+	}
+}

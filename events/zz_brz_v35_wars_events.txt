@@ -1,0 +1,1582 @@
+﻿namespace = brz_v35_war
+
+# ==============================================================================
+# CADEIA 1: CRISE PLATINA & GUERRA DA TRIPLICE ALIANCA (1-4)
+# ==============================================================================
+
+# 1. A Questao Oriental — Intervencao no Uruguai (1851-1864 ou via decisao)
+brz_v35_war.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v35_war.1.t
+	desc = brz_v35_war.1.d
+	flavor = brz_v35_war.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_pampas_farroupilha"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v35_war_1_fired }
+		OR = {
+			has_variable = brz_v35_intervencao_prata_taken
+			AND = {
+				game_date >= 1851.1.1
+				game_date <= 1864.12.31
+				exists = c:URU
+				exists = c:PRG
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_war_1_fired value = yes }
+		c:URU ?= { save_scope_as = uru_scope }
+		c:ARG ?= { save_scope_as = arg_scope }
+		c:PRG ?= { save_scope_as = prg_scope }
+		ig:ig_armed_forces ?= { save_scope_as = armed_forces_ig }
+	}
+
+	option = {
+		name = brz_v35_war.1.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v35_mod_intervencao_prata
+			days = long_modifier_time
+		}
+		add_modifier = {
+			name = brz_v35_mod_custo_campanha
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		cu:brazilian ?= {
+			add_fervor = 4
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_v35_ig_aprovacao
+				days = normal_modifier_time
+			}
+		}
+		if = {
+			limit = {
+				exists = c:URU
+				NOT = { c:URU = ROOT }
+			}
+			change_relations = {
+				country = c:URU
+				value = 15
+			}
+		}
+		if = {
+			limit = {
+				exists = c:ARG
+				NOT = { c:ARG = ROOT }
+			}
+			change_relations = {
+				country = c:ARG
+				value = -15
+			}
+		}
+		change_infamy = 3
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v35_war.1.b
+		add_modifier = {
+			name = brz_v35_mod_navegacao_prata
+			days = long_modifier_time
+		}
+		if = {
+			limit = {
+				exists = c:URU
+				NOT = { c:URU = ROOT }
+			}
+			change_relations = {
+				country = c:URU
+				value = 25
+			}
+			if = {
+				limit = {
+					NOT = { has_war_with = c:URU }
+					is_junior_in_customs_union = no
+					country_has_isolationism = no
+					c:URU = {
+						is_junior_in_customs_union = no
+						country_has_isolationism = no
+					}
+					NOT = {
+						any_scope_treaty = {
+							binds = c:URU
+							any_scope_article = {
+								has_type = trade_privilege
+								source_country = ROOT
+							}
+						}
+					}
+				}
+				create_treaty = {
+					first_country = ROOT
+					second_country = c:URU
+					is_draft = no
+					binding_period = { years = 5 }
+					articles_to_create = {
+						{
+							article = trade_privilege
+							source_country = ROOT
+							target_country = c:URU
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = c:ARG
+				NOT = { c:ARG = ROOT }
+			}
+			change_relations = {
+				country = c:ARG
+				value = 15
+			}
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# 2. Aprisionamento do Marques de Olinda — Crise com o Paraguai
+brz_v35_war.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v35_war.2.t
+	desc = brz_v35_war.2.d
+	flavor = brz_v35_war.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_portos_comercio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/diplomatic_negotiations"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v35_war_2_fired }
+		exists = c:PRG
+		OR = {
+			has_war_with = c:PRG
+			game_date >= 1864.1.1
+			AND = {
+				has_variable = brz_v35_war_1_fired
+				game_date >= 1858.1.1
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_war_2_fired value = yes }
+		c:PRG ?= { save_scope_as = prg_scope }
+		c:ARG ?= { save_scope_as = arg_scope }
+		c:URU ?= { save_scope_as = uru_scope }
+		ig:ig_armed_forces ?= { save_scope_as = armed_forces_ig }
+	}
+
+	option = {
+		name = brz_v35_war.2.a
+		default_option = yes
+		set_variable = { name = brz_v35_alianca_forjada value = yes }
+		add_modifier = {
+			name = brz_v35_mod_voluntarios_patria
+			days = long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		if = {
+			limit = {
+				exists = c:PRG
+				NOT = { c:PRG = ROOT }
+			}
+			if = {
+				limit = {
+					c:PRG = { relations:ROOT >= 0 }
+				}
+				change_relations = {
+					country = c:PRG
+					value = -60
+				}
+			}
+			else = {
+				change_relations = {
+					country = c:PRG
+					value = -40
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = c:ARG
+				NOT = { c:ARG = ROOT }
+			}
+			change_relations = {
+				country = c:ARG
+				value = 35
+			}
+			if = {
+				limit = {
+					NOT = { has_war_with = c:ARG }
+					NOT = { has_subject_relation_with = c:ARG }
+					aggressive_diplomatic_plays_permitted = yes
+					c:ARG = { aggressive_diplomatic_plays_permitted = yes }
+					NOT = {
+						any_scope_treaty = {
+							binds = c:ARG
+							any_scope_article = {
+								OR = {
+									has_type = alliance
+									has_type = defensive_pact
+								}
+							}
+						}
+					}
+				}
+				create_treaty = {
+					first_country = ROOT
+					second_country = c:ARG
+					is_draft = no
+					binding_period = { years = 5 }
+					articles_to_create = {
+						{
+							article = defensive_pact
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = c:URU
+				NOT = { c:URU = ROOT }
+			}
+			change_relations = {
+				country = c:URU
+				value = 35
+			}
+			if = {
+				limit = {
+					NOT = { has_war_with = c:URU }
+					NOT = { has_subject_relation_with = c:URU }
+					aggressive_diplomatic_plays_permitted = yes
+					c:URU = { aggressive_diplomatic_plays_permitted = yes }
+					NOT = {
+						any_scope_treaty = {
+							binds = c:URU
+							any_scope_article = {
+								OR = {
+									has_type = alliance
+									has_type = defensive_pact
+								}
+							}
+						}
+					}
+				}
+				create_treaty = {
+					first_country = ROOT
+					second_country = c:URU
+					is_draft = no
+					binding_period = { years = 5 }
+					articles_to_create = {
+						{
+							article = defensive_pact
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_claim = s:STATE_MATO_GROSSO }
+				s:STATE_MATO_GROSSO = {
+					any_scope_state = {
+						owner = c:PRG
+					}
+				}
+			}
+			s:STATE_MATO_GROSSO = {
+				add_claim = ROOT
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_claim = s:STATE_BAJO_PARAGUAY }
+				s:STATE_BAJO_PARAGUAY = {
+					any_scope_state = {
+						owner = c:PRG
+					}
+				}
+			}
+			s:STATE_BAJO_PARAGUAY = {
+				add_claim = ROOT
+			}
+		}
+		if = {
+			limit = {
+				exists = c:PRG
+				NOT = { has_war_with = c:PRG }
+				NOT = { has_truce_with = c:PRG }
+				is_diplomatic_play_committed_participant = no
+				aggressive_diplomatic_plays_permitted = yes
+				c:PRG = {
+					is_diplomatic_play_committed_participant = no
+					NOT = { is_subject_of = ROOT }
+					NOT = { is_country_type = decentralized }
+				}
+			}
+			c:PRG = {
+				if = {
+					limit = {
+						any_scope_state = { state_region = s:STATE_MATO_GROSSO }
+					}
+					random_scope_state = {
+						limit = { state_region = s:STATE_MATO_GROSSO }
+						save_scope_as = prg_target_state
+					}
+				}
+				else_if = {
+					limit = {
+						any_scope_state = { state_region = s:STATE_BAJO_PARAGUAY }
+					}
+					random_scope_state = {
+						limit = { state_region = s:STATE_BAJO_PARAGUAY }
+						save_scope_as = prg_target_state
+					}
+				}
+				else = {
+					random_scope_state = {
+						save_scope_as = prg_target_state
+					}
+				}
+			}
+			if = {
+				limit = { exists = scope:prg_target_state }
+				if = {
+					limit = { NOT = { has_claim = scope:prg_target_state.state_region } }
+					scope:prg_target_state.state_region = {
+						add_claim = ROOT
+					}
+				}
+				create_diplomatic_play = {
+					target_country = c:PRG
+					target_state = scope:prg_target_state
+					escalation = 60
+					type = dp_return_state
+				}
+				hidden_effect = {
+					change_infamy = -6
+				}
+				random_diplomatic_play = {
+					limit = {
+						initiator = ROOT
+						target = c:PRG
+						is_war = no
+					}
+					if = {
+						limit = {
+							exists = c:ARG
+							c:ARG = {
+								is_diplomatic_play_committed_participant = no
+								aggressive_diplomatic_plays_permitted = yes
+								NOT = { has_war_with = ROOT }
+								NOT = { has_war_with = c:PRG }
+								NOT = { has_truce_with = c:PRG }
+								NOT = { is_subject_of = c:PRG }
+								has_interest_marker_in_region = sr:region_la_plata
+							}
+						}
+						add_initiator_backers = { c:ARG }
+					}
+					if = {
+						limit = {
+							exists = c:URU
+							c:URU = {
+								is_diplomatic_play_committed_participant = no
+								aggressive_diplomatic_plays_permitted = yes
+								NOT = { has_war_with = ROOT }
+								NOT = { has_war_with = c:PRG }
+								NOT = { has_truce_with = c:PRG }
+								NOT = { is_subject_of = c:PRG }
+								has_interest_marker_in_region = sr:region_la_plata
+							}
+						}
+						add_initiator_backers = { c:URU }
+					}
+				}
+			}
+		}
+		else = {
+			change_infamy = 5
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v35_war.2.b
+		set_variable = { name = brz_v35_alianca_forjada value = yes }
+		add_modifier = {
+			name = brz_v35_mod_voluntarios_patria
+			days = long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		if = {
+			limit = {
+				exists = c:PRG
+				NOT = { c:PRG = ROOT }
+			}
+			change_relations = {
+				country = c:PRG
+				value = -40
+			}
+		}
+		if = {
+			limit = {
+				exists = c:ARG
+				NOT = { c:ARG = ROOT }
+			}
+			change_relations = {
+				country = c:ARG
+				value = 35
+			}
+			if = {
+				limit = {
+					NOT = { has_war_with = c:ARG }
+					NOT = { has_subject_relation_with = c:ARG }
+					aggressive_diplomatic_plays_permitted = yes
+					c:ARG = { aggressive_diplomatic_plays_permitted = yes }
+					NOT = {
+						any_scope_treaty = {
+							binds = c:ARG
+							any_scope_article = {
+								OR = {
+									has_type = alliance
+									has_type = defensive_pact
+								}
+							}
+						}
+					}
+				}
+				create_treaty = {
+					first_country = ROOT
+					second_country = c:ARG
+					is_draft = no
+					binding_period = { years = 5 }
+					articles_to_create = {
+						{
+							article = defensive_pact
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = c:URU
+				NOT = { c:URU = ROOT }
+			}
+			change_relations = {
+				country = c:URU
+				value = 35
+			}
+			if = {
+				limit = {
+					NOT = { has_war_with = c:URU }
+					NOT = { has_subject_relation_with = c:URU }
+					aggressive_diplomatic_plays_permitted = yes
+					c:URU = { aggressive_diplomatic_plays_permitted = yes }
+					NOT = {
+						any_scope_treaty = {
+							binds = c:URU
+							any_scope_article = {
+								OR = {
+									has_type = alliance
+									has_type = defensive_pact
+								}
+							}
+						}
+					}
+				}
+				create_treaty = {
+					first_country = ROOT
+					second_country = c:URU
+					is_draft = no
+					binding_period = { years = 5 }
+					articles_to_create = {
+						{
+							article = defensive_pact
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_claim = s:STATE_MATO_GROSSO }
+				s:STATE_MATO_GROSSO = {
+					any_scope_state = {
+						owner = c:PRG
+					}
+				}
+			}
+			s:STATE_MATO_GROSSO = {
+				add_claim = ROOT
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_claim = s:STATE_BAJO_PARAGUAY }
+				s:STATE_BAJO_PARAGUAY = {
+					any_scope_state = {
+						owner = c:PRG
+					}
+				}
+			}
+			s:STATE_BAJO_PARAGUAY = {
+				add_claim = ROOT
+			}
+		}
+		change_infamy = 5
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = brz_v35_war.2.c
+		add_modifier = {
+			name = brz_v35_mod_mediacao_prata
+			days = long_modifier_time
+		}
+		change_infamy = -3
+		if = {
+			limit = {
+				exists = c:PRG
+				NOT = { c:PRG = ROOT }
+			}
+			change_relations = {
+				country = c:PRG
+				value = 20
+			}
+		}
+		if = {
+			limit = {
+				exists = c:ARG
+				NOT = { c:ARG = ROOT }
+			}
+			change_relations = {
+				country = c:ARG
+				value = 20
+			}
+			if = {
+				limit = {
+					NOT = { has_war_with = c:ARG }
+					is_junior_in_customs_union = no
+					country_has_isolationism = no
+					c:ARG = {
+						is_junior_in_customs_union = no
+						country_has_isolationism = no
+					}
+					NOT = {
+						any_scope_treaty = {
+							binds = c:ARG
+							any_scope_article = {
+								has_type = trade_privilege
+								source_country = ROOT
+							}
+						}
+					}
+				}
+				create_treaty = {
+					first_country = ROOT
+					second_country = c:ARG
+					is_draft = no
+					binding_period = { years = 5 }
+					articles_to_create = {
+						{
+							article = trade_privilege
+							source_country = ROOT
+							target_country = c:ARG
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = c:URU
+				NOT = { c:URU = ROOT }
+			}
+			change_relations = {
+				country = c:URU
+				value = 20
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_v35_ig_descontentamento_prata
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# 3. Batalha do Riachuelo & Duque de Caxias
+brz_v35_war.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v35_war.3.t
+	desc = brz_v35_war.3.d
+	flavor = brz_v35_war.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_triplice_alianca"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/naval_battle"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v35_war_3_fired }
+		has_variable = brz_v35_war_2_fired
+		OR = {
+			has_war_with = c:PRG
+			has_war_with = c:ARG
+			AND = {
+				has_variable = brz_v35_alianca_forjada
+				game_date >= 1865.6.1
+			}
+			game_date >= 1866.6.1
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_war_3_fired value = yes }
+		ig:ig_armed_forces ?= { save_scope_as = armed_forces_ig }
+		c:PRG ?= { save_scope_as = prg_scope }
+	}
+
+	option = {
+		name = brz_v35_war.3.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v35_mod_triunfo_riachuelo
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 6
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_v35_ig_aprovacao
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v35_war.3.b
+		add_modifier = {
+			name = brz_v35_mod_reforma_caxias
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 6
+		}
+		capital ?= {
+			add_loyalists_in_state = {
+				value = 0.08
+				strata = middle
+			}
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 4. Pos-Guerra do Paraguai — Exercito e Abolicao
+brz_v35_war.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v35_war.4.t
+	desc = brz_v35_war.4.d
+	flavor = brz_v35_war.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_exercito_republica"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v35_war_4_fired }
+		has_variable = brz_v35_war_3_fired
+		OR = {
+			is_at_war = no
+			game_date >= 1871.1.1
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_war_4_fired value = yes }
+		set_variable = { name = brz_v35_crise_platina_done value = yes }
+		ig:ig_landowners ?= { save_scope_as = landowners_ig }
+		ig:ig_armed_forces ?= { save_scope_as = armed_forces_ig }
+	}
+
+	option = {
+		name = brz_v35_war.4.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v35_mod_pos_guerra_abolicao
+			days = very_long_modifier_time
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_v35_ig_desgosto
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_v35_ig_aprovacao
+				days = normal_modifier_time
+			}
+		}
+		cu:brazilian ?= {
+			add_fervor = 4
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v35_war.4.b
+		add_modifier = {
+			name = brz_v35_mod_pos_guerra_conciliacao
+			days = very_long_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_v35_ig_aprovacao
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ==============================================================================
+# CADEIA 2: 5 REVOLTAS REGIONAIS HISTORICAS (5-9, GAME RULE brz_v35_revolts_historic)
+# ==============================================================================
+
+# 5. Sabinada (Bahia, 1837-1840)
+brz_v35_war.5 = {
+	type = country_event
+	placement = scope:bahia_scope
+
+	title = brz_v35_war.5.t
+	desc = brz_v35_war.5.d
+	flavor = brz_v35_war.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_revoltas_regionais"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		OR = {
+			has_game_rule = brz_v35_revolts_historic
+			has_game_rule = brz_v35_revolts_armed
+		}
+		game_date >= 1837.1.1
+		game_date <= 1840.12.31
+		any_scope_state = {
+			state_region = s:STATE_BAHIA
+		}
+		NOT = { has_variable = brz_v35_war_5_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_war_5_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_BAHIA }
+			save_scope_as = bahia_scope
+		}
+		ig:ig_armed_forces ?= { save_scope_as = armed_forces_ig }
+	}
+
+	option = {
+		name = brz_v35_war.5.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v35_mod_repressao_provincial
+			days = normal_modifier_time
+		}
+		add_modifier = {
+			name = brz_v35_mod_custo_campanha
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		if = {
+			limit = {
+				has_game_rule = brz_v35_revolts_armed
+				NOT = { exists = c:BHI }
+				is_diplomatic_play_committed_participant = no
+				aggressive_diplomatic_plays_permitted = yes
+				any_scope_state = {
+					state_region = s:STATE_BAHIA
+					is_capital = no
+				}
+			}
+			random_scope_state = {
+				limit = {
+					state_region = s:STATE_BAHIA
+					is_capital = no
+				}
+				save_scope_as = armed_rebel_state_scope
+			}
+			if = {
+				limit = { NOT = { has_claim = s:STATE_BAHIA } }
+				s:STATE_BAHIA = { add_claim = ROOT }
+			}
+			create_country = {
+				tag = BHI
+				origin = ROOT
+				state = scope:armed_rebel_state_scope
+				on_created = {
+					set_country_type = recognized
+				}
+			}
+			if = {
+				limit = {
+					exists = c:BHI
+					c:BHI = { is_diplomatic_play_committed_participant = no }
+				}
+				c:BHI = {
+					add_modifier = {
+						name = brz_v35_mod_rebeliao_armada
+						days = normal_modifier_time
+					}
+				}
+				change_relations = {
+					country = c:BHI
+					value = -100
+				}
+				if = {
+					limit = {
+						c:BHI = { country_rank <= rank_value:insignificant_power }
+					}
+					create_diplomatic_play = {
+						target_country = c:BHI
+						escalation = 75
+						type = dp_annex_war
+					}
+				}
+				else = {
+					create_diplomatic_play = {
+						target_country = c:BHI
+						target_state = scope:armed_rebel_state_scope
+						escalation = 75
+						type = dp_return_state
+					}
+				}
+				hidden_effect = {
+					change_infamy = -40
+				}
+			}
+		}
+		else = {
+			scope:bahia_scope ?= {
+				add_devastation = 10
+				add_radicals_in_state = {
+					value = 0.10
+					strata = lower
+				}
+				add_modifier = {
+					name = brz_v35_mod_state_convulsao_revolta
+					days = normal_modifier_time
+				}
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_v35_ig_aprovacao
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v35_war.5.b
+		add_modifier = {
+			name = brz_v35_mod_anistia_provincial
+			days = normal_modifier_time
+		}
+		scope:bahia_scope ?= {
+			add_loyalists_in_state = {
+				value = 0.08
+				strata = middle
+			}
+			add_modifier = {
+				name = brz_v35_mod_state_reconstrucao_provincial
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_v35_ig_desgosto
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 6. Balaiada (Maranhao, 1838-1842)
+brz_v35_war.6 = {
+	type = country_event
+	placement = scope:maranhao_scope
+
+	title = brz_v35_war.6.t
+	desc = brz_v35_war.6.d
+	flavor = brz_v35_war.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_sertao_conflitos"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		OR = {
+			has_game_rule = brz_v35_revolts_historic
+			has_game_rule = brz_v35_revolts_armed
+		}
+		game_date >= 1838.1.1
+		game_date <= 1842.12.31
+		any_scope_state = {
+			state_region = s:STATE_MARANHAO
+		}
+		NOT = { has_variable = brz_v35_war_6_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_war_6_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_MARANHAO }
+			save_scope_as = maranhao_scope
+		}
+		ig:ig_landowners ?= { save_scope_as = landowners_ig }
+	}
+
+	option = {
+		name = brz_v35_war.6.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v35_mod_repressao_provincial
+			days = normal_modifier_time
+		}
+		add_modifier = {
+			name = brz_v35_mod_custo_campanha
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		if = {
+			limit = {
+				has_game_rule = brz_v35_revolts_armed
+				NOT = { exists = c:MRH }
+				is_diplomatic_play_committed_participant = no
+				aggressive_diplomatic_plays_permitted = yes
+				any_scope_state = {
+					state_region = s:STATE_MARANHAO
+					is_capital = no
+				}
+			}
+			random_scope_state = {
+				limit = {
+					state_region = s:STATE_MARANHAO
+					is_capital = no
+				}
+				save_scope_as = armed_rebel_state_scope
+			}
+			if = {
+				limit = { NOT = { has_claim = s:STATE_MARANHAO } }
+				s:STATE_MARANHAO = { add_claim = ROOT }
+			}
+			create_country = {
+				tag = MRH
+				origin = ROOT
+				state = scope:armed_rebel_state_scope
+				on_created = {
+					set_country_type = recognized
+				}
+			}
+			if = {
+				limit = {
+					exists = c:MRH
+					c:MRH = { is_diplomatic_play_committed_participant = no }
+				}
+				c:MRH = {
+					add_modifier = {
+						name = brz_v35_mod_rebeliao_armada
+						days = normal_modifier_time
+					}
+				}
+				change_relations = {
+					country = c:MRH
+					value = -100
+				}
+				if = {
+					limit = {
+						c:MRH = { country_rank <= rank_value:insignificant_power }
+					}
+					create_diplomatic_play = {
+						target_country = c:MRH
+						escalation = 75
+						type = dp_annex_war
+					}
+				}
+				else = {
+					create_diplomatic_play = {
+						target_country = c:MRH
+						target_state = scope:armed_rebel_state_scope
+						escalation = 75
+						type = dp_return_state
+					}
+				}
+				hidden_effect = {
+					change_infamy = -40
+				}
+			}
+		}
+		else = {
+			scope:maranhao_scope ?= {
+				add_devastation = 12
+				add_radicals_in_state = {
+					value = 0.12
+					strata = lower
+				}
+				add_modifier = {
+					name = brz_v35_mod_state_convulsao_revolta
+					days = normal_modifier_time
+				}
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_v35_ig_aprovacao
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = brz_v35_war.6.b
+		add_modifier = {
+			name = brz_v35_mod_anistia_provincial
+			days = normal_modifier_time
+		}
+		scope:maranhao_scope ?= {
+			add_loyalists_in_state = {
+				value = 0.09
+				strata = lower
+			}
+			add_modifier = {
+				name = brz_v35_mod_state_reconstrucao_provincial
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_v35_ig_desgosto
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 7. Republica Juliana (Santa Catarina, 1839-1842)
+brz_v35_war.7 = {
+	type = country_event
+	placement = scope:sc_scope
+
+	title = brz_v35_war.7.t
+	desc = brz_v35_war.7.d
+	flavor = brz_v35_war.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_pampas_farroupilha"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/naval_battle"
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		OR = {
+			has_game_rule = brz_v35_revolts_historic
+			has_game_rule = brz_v35_revolts_armed
+		}
+		game_date >= 1839.1.1
+		game_date <= 1842.12.31
+		any_scope_state = {
+			state_region = s:STATE_SANTA_CATARINA
+		}
+		NOT = { has_variable = brz_v35_war_7_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_war_7_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_SANTA_CATARINA }
+			save_scope_as = sc_scope
+		}
+		ig:ig_armed_forces ?= { save_scope_as = armed_forces_ig }
+	}
+
+	option = {
+		name = brz_v35_war.7.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v35_mod_repressao_provincial
+			days = normal_modifier_time
+		}
+		add_modifier = {
+			name = brz_v35_mod_custo_campanha
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		if = {
+			limit = {
+				has_game_rule = brz_v35_revolts_armed
+				NOT = { exists = c:CTR }
+				is_diplomatic_play_committed_participant = no
+				aggressive_diplomatic_plays_permitted = yes
+				any_scope_state = {
+					state_region = s:STATE_SANTA_CATARINA
+					is_capital = no
+				}
+			}
+			random_scope_state = {
+				limit = {
+					state_region = s:STATE_SANTA_CATARINA
+					is_capital = no
+				}
+				save_scope_as = armed_rebel_state_scope
+			}
+			if = {
+				limit = { NOT = { has_claim = s:STATE_SANTA_CATARINA } }
+				s:STATE_SANTA_CATARINA = { add_claim = ROOT }
+			}
+			create_country = {
+				tag = CTR
+				origin = ROOT
+				state = scope:armed_rebel_state_scope
+				on_created = {
+					set_country_type = recognized
+				}
+			}
+			if = {
+				limit = {
+					exists = c:CTR
+					c:CTR = { is_diplomatic_play_committed_participant = no }
+				}
+				c:CTR = {
+					add_modifier = {
+						name = brz_v35_mod_rebeliao_armada
+						days = normal_modifier_time
+					}
+				}
+				change_relations = {
+					country = c:CTR
+					value = -100
+				}
+				if = {
+					limit = {
+						c:CTR = { country_rank <= rank_value:insignificant_power }
+					}
+					create_diplomatic_play = {
+						target_country = c:CTR
+						escalation = 75
+						type = dp_annex_war
+					}
+				}
+				else = {
+					create_diplomatic_play = {
+						target_country = c:CTR
+						target_state = scope:armed_rebel_state_scope
+						escalation = 75
+						type = dp_return_state
+					}
+				}
+				hidden_effect = {
+					change_infamy = -40
+				}
+			}
+		}
+		else = {
+			scope:sc_scope ?= {
+				add_devastation = 10
+				add_radicals_in_state = {
+					value = 0.09
+					strata = lower
+				}
+				add_modifier = {
+					name = brz_v35_mod_state_convulsao_revolta
+					days = normal_modifier_time
+				}
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_v35_ig_aprovacao
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v35_war.7.b
+		add_modifier = {
+			name = brz_v35_mod_anistia_provincial
+			days = normal_modifier_time
+		}
+		scope:sc_scope ?= {
+			add_loyalists_in_state = {
+				value = 0.08
+				strata = middle
+			}
+			add_modifier = {
+				name = brz_v35_mod_state_reconstrucao_provincial
+				days = normal_modifier_time
+			}
+		}
+		cu:brazilian ?= {
+			add_fervor = 2
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 8. Revolucao Praieira (Pernambuco, 1848-1853)
+brz_v35_war.8 = {
+	type = country_event
+	placement = scope:pernambuco_scope
+
+	title = brz_v35_war.8.t
+	desc = brz_v35_war.8.d
+	flavor = brz_v35_war.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_revoltas_regionais"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		OR = {
+			has_game_rule = brz_v35_revolts_historic
+			has_game_rule = brz_v35_revolts_armed
+		}
+		game_date >= 1848.1.1
+		game_date <= 1853.12.31
+		any_scope_state = {
+			state_region = s:STATE_PERNAMBUCO
+		}
+		NOT = { has_variable = brz_v35_war_8_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_war_8_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_PERNAMBUCO }
+			save_scope_as = pernambuco_scope
+		}
+		ig:ig_landowners ?= { save_scope_as = landowners_ig }
+		ig:ig_intelligentsia ?= { save_scope_as = intelligentsia_ig }
+	}
+
+	option = {
+		name = brz_v35_war.8.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v35_mod_repressao_provincial
+			days = normal_modifier_time
+		}
+		if = {
+			limit = {
+				has_game_rule = brz_v35_revolts_armed
+				NOT = { exists = c:PRN }
+				is_diplomatic_play_committed_participant = no
+				aggressive_diplomatic_plays_permitted = yes
+				any_scope_state = {
+					state_region = s:STATE_PERNAMBUCO
+					is_capital = no
+				}
+			}
+			random_scope_state = {
+				limit = {
+					state_region = s:STATE_PERNAMBUCO
+					is_capital = no
+				}
+				save_scope_as = armed_rebel_state_scope
+			}
+			if = {
+				limit = { NOT = { has_claim = s:STATE_PERNAMBUCO } }
+				s:STATE_PERNAMBUCO = { add_claim = ROOT }
+			}
+			create_country = {
+				tag = PRN
+				origin = ROOT
+				state = scope:armed_rebel_state_scope
+				on_created = {
+					set_country_type = recognized
+				}
+			}
+			if = {
+				limit = {
+					exists = c:PRN
+					c:PRN = { is_diplomatic_play_committed_participant = no }
+				}
+				c:PRN = {
+					add_modifier = {
+						name = brz_v35_mod_rebeliao_armada
+						days = normal_modifier_time
+					}
+				}
+				change_relations = {
+					country = c:PRN
+					value = -100
+				}
+				if = {
+					limit = {
+						c:PRN = { country_rank <= rank_value:insignificant_power }
+					}
+					create_diplomatic_play = {
+						target_country = c:PRN
+						escalation = 75
+						type = dp_annex_war
+					}
+				}
+				else = {
+					create_diplomatic_play = {
+						target_country = c:PRN
+						target_state = scope:armed_rebel_state_scope
+						escalation = 75
+						type = dp_return_state
+					}
+				}
+				hidden_effect = {
+					change_infamy = -40
+				}
+			}
+		}
+		else = {
+			scope:pernambuco_scope ?= {
+				add_devastation = 8
+				add_radicals_in_state = {
+					value = 0.10
+					strata = middle
+				}
+				add_modifier = {
+					name = brz_v35_mod_state_convulsao_revolta
+					days = normal_modifier_time
+				}
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_v35_ig_aprovacao
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v35_war.8.b
+		add_modifier = {
+			name = brz_v35_mod_anistia_provincial
+			days = normal_modifier_time
+		}
+		scope:pernambuco_scope ?= {
+			add_loyalists_in_state = {
+				value = 0.08
+				strata = middle
+			}
+			add_modifier = {
+				name = brz_v35_mod_state_reconstrucao_provincial
+				days = normal_modifier_time
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = brz_v35_ig_aprovacao
+				days = short_modifier_time
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_v35_ig_desgosto
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 9. Os Sertoes & Crise de Canudos (Bahia, 1893-1900 — Repercussao Nacional)
+brz_v35_war.9 = {
+	type = country_event
+	placement = scope:bahia_scope
+
+	title = brz_v35_war.9.t
+	desc = brz_v35_war.9.d
+	flavor = brz_v35_war.9.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_canudos_contestado"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/vandalized_storefront"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		OR = {
+			has_game_rule = brz_v35_revolts_historic
+			has_game_rule = brz_v35_revolts_armed
+		}
+		game_date >= 1893.1.1
+		game_date <= 1900.12.31
+		any_scope_state = {
+			state_region = s:STATE_BAHIA
+		}
+		NOT = { has_variable = brz_v35_war_9_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_war_9_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_BAHIA }
+			save_scope_as = bahia_scope
+		}
+		ig:ig_armed_forces ?= { save_scope_as = armed_forces_ig }
+	}
+
+	option = {
+		name = brz_v35_war.9.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v35_mod_expedicao_canudos
+			days = long_modifier_time
+		}
+		add_modifier = {
+			name = brz_v35_mod_custo_campanha
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		scope:bahia_scope ?= {
+			add_devastation = 10
+			add_radicals_in_state = {
+				value = 0.08
+				strata = lower
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_v35_ig_aprovacao
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+
+	option = {
+		name = brz_v35_war.9.b
+		add_modifier = {
+			name = brz_v35_mod_reforma_sertaneja
+			days = very_long_modifier_time
+		}
+		add_modifier = {
+			name = brz_v35_mod_custo_campanha
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		scope:bahia_scope ?= {
+			add_loyalists_in_state = {
+				value = 0.10
+				strata = lower
+			}
+			add_modifier = {
+				name = brz_v35_mod_state_reconstrucao_provincial
+				days = long_modifier_time
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_v35_ig_desgosto
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 55 }
+	}
+}

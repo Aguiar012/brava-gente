@@ -1,0 +1,115 @@
+﻿# Formas de Governo historicas do Brasil (avaliadas antes dos genericos vanilla, sem sobrepor Reino Unido Brasil-Portugal)
+
+gov_brz_terceiro_reinado = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_EMPEROR"
+	female_ruler = "RULER_TITLE_EMPRESS"
+
+	male_heir = "RULER_TITLE_IMPERIAL_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+
+	possible = {
+		c:BRZ ?= this
+		has_law = law_type:law_monarchy
+		has_variable = brz_terceiro_reinado_parlamentar
+		country_has_voting_franchise = yes
+		has_gov_regency = no
+		country_is_not_united_kingdom_overlord = yes
+		country_is_not_united_kingdom_subject = yes
+		NOT = { is_subject_type = subject_type_crown_land }
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_brz_imperio_moderador = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_EMPEROR"
+	female_ruler = "RULER_TITLE_EMPRESS"
+
+	male_heir = "RULER_TITLE_IMPERIAL_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+
+	possible = {
+		c:BRZ ?= this
+		has_law = law_type:law_monarchy
+		has_law = law_type:law_brz_poder_moderador
+		NOT = { has_variable = brz_terceiro_reinado_parlamentar }
+		has_gov_regency = no
+		country_is_not_united_kingdom_overlord = yes
+		country_is_not_united_kingdom_subject = yes
+		NOT = { is_subject_type = subject_type_crown_land }
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_brz_republica_trabalhista = {
+	transfer_of_power = presidential_elective
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		c:BRZ ?= this
+		has_law_or_variant = law_type:law_presidential_republic
+		has_law = law_type:law_brz_desenvolvimentismo
+		has_law_or_variant = law_type:law_worker_protections
+		country_has_voting_franchise = yes
+		NOR = {
+			has_law_or_variant = law_type:law_single_party_state
+			has_law_or_variant = law_type:law_technocracy
+		}
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+gov_brz_republica_espada = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_BRZ_MARECHAL"
+	female_ruler = "RULER_TITLE_BRZ_MARECHAL"
+
+	possible = {
+		c:BRZ ?= this
+		has_law_or_variant = law_type:law_presidential_republic
+		OR = {
+			has_law_or_variant = law_type:law_autocracy
+			has_law_or_variant = law_type:law_oligarchy
+		}
+		ig:ig_armed_forces ?= {
+			is_in_government = yes
+		}
+		ruler ?= {
+			interest_group ?= {
+				is_interest_group_type = ig_armed_forces
+			}
+		}
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}

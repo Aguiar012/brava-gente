@@ -1,0 +1,88 @@
+﻿l_braz_por:
+ # Entrada de Diário & Tooltips (Crise Platina)
+ je_brz_v35_crise_platina: "Crise Platina & Guerra da Tríplice Aliança"
+ je_brz_v35_crise_platina_reason: "A disputa pela navegação nos rios Paraná e Paraguai, as lutas faccionais no Uruguai e a ascensão militar de Assunção colocam à prova a hegemonia de [ROOT.GetCountry.GetName] na Bacia do Prata. Das intervenções platinas ao pós-guerra, a campanha redefinirá as fronteiras do Cone Sul e o papel político do Exército brasileiro."
+ je_brz_v35_crise_platina_complete_tt: "Concluiu a cadeia histórica da Crise Platina e o desfecho do pós-guerra no Cone Sul."
+
+ # Decisão
+ brz_v35_intervencao_prata: "Intervenção Diplomática e Militar no Prata"
+ brz_v35_intervencao_prata_desc: "Diante da instabilidade crônica na Banda Oriental e das tensões fronteiriças nos rios da Bacia do Prata, o Brasil pode assumir papel ativo no equilíbrio platino."
+
+ # Modificadores
+ brz_v35_mod_custo_campanha: "Despesas de Campanha Militar"
+ brz_v35_ig_aprovacao: "Prestígio Cívico-Militar"
+ brz_v35_ig_desgosto: "Descontentamento Político-Militar"
+ brz_v35_mod_intervencao_prata: "Hegemonia Imperial no Prata"
+ brz_v35_mod_navegacao_prata: "Livre Navegação na Bacia do Prata"
+ brz_v35_mod_voluntarios_patria: "Voluntários da Pátria"
+ brz_v35_mod_mediacao_prata: "Mediação Diplomática no Prata"
+ brz_v35_ig_descontentamento_prata: "Frustração nos Quartéis com a Mediação"
+ brz_v35_mod_triunfo_riachuelo: "Triunfo do Riachuelo & Comando de Caxias"
+ brz_v35_mod_reforma_caxias: "Reorganização Militar de Caxias"
+ brz_v35_mod_pos_guerra_abolicao: "Oficiais Abolicionistas no Pós-Guerra"
+ brz_v35_mod_pos_guerra_conciliacao: "Reforma Castrense Gradual"
+ brz_v35_mod_hegemonia_cone_sul: "Potência Predominante do Cone Sul"
+ brz_v35_mod_repressao_provincial: "Pacificação Armada nas Províncias"
+ brz_v35_mod_anistia_provincial: "Anistia e Conciliação Provincial"
+ brz_v35_mod_state_convulsao_revolta: "Convulsão Regional"
+ brz_v35_mod_state_reconstrucao_provincial: "Reconstrução e Anistia Local"
+ brz_v35_mod_expedicao_canudos: "Expedições Punitivas ao Sertão"
+ brz_v35_mod_reforma_sertaneja: "Comissão de Reforma e Obras no Sertão"
+ brz_v35_mod_rebeliao_armada: "Rebelião Provincial Armada"
+
+ # Eventos — Crise Platina & Guerra da Tríplice Aliança (brz_v35_war.1 - .4)
+ brz_v35_war.1.t: "A Questão Oriental e a Intervenção no Uruguai"
+ brz_v35_war.1.d: "A guerra civil prolongada em [SCOPE.sCountry('uru_scope').GetName], agravada pela rivalidade com [SCOPE.sCountry('arg_scope').GetName] e pelas incursões na fronteira gaúcha, ameaça os estancieiros brasileiros e a livre navegação fluvial. Em meio à crise, o gabinete de [ROOT.GetCountry.GetName] debate se deve intervir com tropas no Prata ou firmar garantias mercantis."
+ brz_v35_war.1.f: "«Quem domina a foz do Prata controla o pulso estratégico e fluvial do interior sul-americano.»"
+ brz_v35_war.1.a: "Deslocar tropas imperiais e impor a influência brasileira no Uruguai"
+ brz_v35_war.1.b: "Firmar tratado de livre navegação e comércio na Bacia do Prata"
+
+ brz_v35_war.2.t: "O Aprisionamento do Marquês de Olinda"
+ brz_v35_war.2.d: "As águas do rio Paraguai fervilham: o vapor brasileiro Marquês de Olinda foi apresado por forças de [SCOPE.sCountry('prg_scope').GetName], levando o presidente da província de Mato Grosso ao cativeiro e rompendo a paz no Cone Sul. Enquanto a imprensa exige desagravo imediato, diplomatas buscam concertar [SCOPE.sCountry('arg_scope').GetName] e [SCOPE.sCountry('uru_scope').GetName] em torno de uma coalizão."
+ brz_v35_war.2.f: "«O apito do vapor interceptado em Assunção ecoou como toque de clarim nos quartéis do Império.»"
+ brz_v35_war.2.a: "Forjar a Tríplice Aliança e Marchar Sobre Assunção"
+ brz_v35_war.2.b: "Selar a Tríplice Aliança e Preparar a Fronteira"
+ brz_v35_war.2.c: "Mediação Diplomática no Prata"
+
+ brz_v35_war.3.t: "Batalha Naval do Riachuelo e o Comando de Caxias"
+ brz_v35_war.3.d: "Sob o comando firme do Almirante Barroso nas águas estreitas do Riachuelo e com a reorganização logística conduzida pelo Duque de Caxias nas marchas terrestres, [SCOPE.gsInterestGroup('armed_forces_ig').GetName] transforma uma campanha extenuante em demonstração de disciplina naval, engenharia militar e coesão nacional."
+ brz_v35_war.3.f: "«Sustentar o fogo que a vitória é nossa!» — Almirante Francisco Manuel Barroso, 1865"
+ brz_v35_war.3.a: "Consagrar a supremacia naval da Armada e a ofensiva de Caxias"
+ brz_v35_war.3.b: "Reestruturar os corpos de campanha e amparar os combatentes"
+
+ brz_v35_war.4.t: "O Pós-Guerra do Paraguai: Exército e Abolição"
+ brz_v35_war.4.d: "De volta das trincheiras onde homens livres, libertos e Voluntários da Pátria combateram lado a lado, oficiais de [SCOPE.gsInterestGroup('armed_forces_ig').GetName] passam a questionar abertamente a manutenção do cativeiro e a hegemonia política de [SCOPE.gsInterestGroup('landowners_ig').GetName]. O triunfo externo abre uma fenda profunda na ordem escravocrata."
+ brz_v35_war.4.f: "«Soldados que defenderam a pátria nos pântanos do Prata não mais aceitam caçar escravos fugidos.»"
+ brz_v35_war.4.a: "Acolher a oficialidade reformista e acelerar a pauta abolicionista"
+ brz_v35_war.4.b: "Conciliar a reforma militar gradual com moderação parlamentar"
+
+ # Eventos — 5 Revoltas Regionais Históricas (brz_v35_war.5 - .9)
+ brz_v35_war.5.t: "A Sabinada em Salvador"
+ brz_v35_war.5.d: "Em [SCOPE.sState('bahia_scope').GetName], oficiais dissidentes, médicos e setores médios urbanos liderados por Francisco Sabino proclamam um governo provisório republicano enquanto durar a menoridade imperial, denunciando o recrutamento forçado e o centralismo da Corte."
+ brz_v35_war.5.f: "«Enquanto o jovem monarca não alcançar o trono em pleno direito, a Bahia governará a si mesma.»"
+ brz_v35_war.5.a: "Cerrar o cerco terrestre e marítimo sobre Salvador"
+ brz_v35_war.5.b: "Negociar anistia provincial e conter a escalada em Salvador"
+
+ brz_v35_war.6.t: "A Balaiada no Sertão Maranhense"
+ brz_v35_war.6.d: "Vaqueiros, artesãos, sertanejos empobrecidos e quilombolas levantam-se em armas por todo o interior de [SCOPE.sState('maranhao_scope').GetName], tomando Caxias e desafiando os abusos policiais das oligarquias locais de [SCOPE.gsInterestGroup('landowners_ig').GetName]. A sublevação ameaça paralisar o Norte agrário."
+ brz_v35_war.6.f: "«Da serra ao vale do Itapecuru, o povo humilde ergueu suas armas contra a opressão dos potentados.»"
+ brz_v35_war.6.a: "Enviar coluna pacificadora militar e restabelecer a ordem"
+ brz_v35_war.6.b: "Conceder anistia aos sertanejos e aliviar as exações locais"
+
+ brz_v35_war.7.t: "A República Juliana em Laguna"
+ brz_v35_war.7.d: "Colunas farroupilhas e corsários liderados por David Canabarro e Giuseppe Garibaldi tomam o porto de Laguna em [SCOPE.sState('sc_scope').GetName], proclamando a República Juliana em aliança com os rebeldes gaúchos e ameaçando as comunicações marítimas do Império."
+ brz_v35_war.7.f: "«Nas águas da barra de Laguna, a bandeira tricolor desafia o domínio naval da Corte.»"
+ brz_v35_war.7.a: "Ordenar bloqueio naval imediato e retomar o porto à força"
+ brz_v35_war.7.b: "Propor mediação costeira e garantias fiscais à província"
+
+ brz_v35_war.8.t: "A Revolução Praieira em Pernambuco"
+ brz_v35_war.8.d: "No Recife e na Zona da Mata de [SCOPE.sState('pernambuco_scope').GetName], liberais radicais, jornalistas de [SCOPE.gsInterestGroup('intelligentsia_ig').GetName] e artesãos urbanos erguem o Manifesto ao Mundo contra o monopólio fundiário de [SCOPE.gsInterestGroup('landowners_ig').GetName] e o predomínio comercial estrangeiro, exigindo voto universal e reformas sociais."
+ brz_v35_war.8.f: "«Pão, imprensa livre e soberania do voto contra o jugo das oligarquias açucareiras.»"
+ brz_v35_war.8.a: "Reprimir os sublevados e reforçar a guarnição no Recife"
+ brz_v35_war.8.b: "Acolher pautas reformistas do Manifesto e conceder anistia"
+
+ brz_v35_war.9.t: "Os Sertões e a Crise Nacional de Canudos"
+ brz_v35_war.9.d: "As sucessivas derrotas das expedições enviadas contra Belo Monte, no interior de [SCOPE.sState('bahia_scope').GetName], convertem Canudos no maior escândalo político da República. Nas capitais, jornais inflamados acusam os sertanejos de conspiração monarquista, enquanto cronistas e reformadores denunciam o abandono secular do sertão."
+ brz_v35_war.9.f: "«A imprensa das capitais descobriu tarde demais que o sertão vivia à margem da própria República.»"
+ brz_v35_war.9.a: "Autorizar expedição punitiva implacável sob comando de ferro"
+ brz_v35_war.9.b: "Conter o cerco militar e instituir reforma hídrica e agrária sertaneja"

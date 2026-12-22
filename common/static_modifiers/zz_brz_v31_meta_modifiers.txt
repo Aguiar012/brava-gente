@@ -1,0 +1,134 @@
+﻿# V31: Modificadores de Economia, Infraestrutura, Mineracao, Comercio e Salvaguarda (Meta & QoL)
+
+# 1. Enxofre & Quimica (Paredao do Enxofre — Via Interna & Via Andina)
+brz_mod_v31_pirita_nacional_state = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_sulfur_mine_throughput_add = 0.35
+	building_chemical_plant_throughput_add = 0.20
+	building_explosives_factory_throughput_add = 0.15
+}
+
+brz_mod_v31_salitre_andino = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_chemical_plant_throughput_add = 0.20
+	building_explosives_factory_throughput_add = 0.15
+	building_munition_plant_throughput_add = 0.15
+	state_trade_advantage_mult = 0.10
+}
+
+brz_mod_v31_agroquimica_nacional = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	building_chemical_plant_throughput_add = 0.15
+	building_group_bg_agriculture_throughput_add = 0.08
+}
+
+brz_mod_v31_polvora_nacional = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_explosives_factory_throughput_add = 0.15
+	building_munition_plant_throughput_add = 0.15
+	building_group_bg_mining_throughput_add = 0.08
+}
+
+# 2. Garantia Imperial de Juros Ferroviarios (Decreto de 1852)
+brz_mod_v31_garantia_ferroviaria_state = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_railway_throughput_add = 0.35
+	state_infrastructure_add = 15
+	state_infrastructure_mult = 0.10
+}
+
+# 3. Fundo de Reconstrucao das Provincias Pacificadas (1836-1845)
+brz_mod_v31_reconstrucao_provincias = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_devastation_decay_mult = 1.0
+	state_construction_mult = 0.15
+	state_migration_pull_mult = 0.20
+}
+
+brz_mod_v31_mao_de_ferro_fiscal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_add = 75
+}
+
+# 4. Incorporacao Acelerada da Amazonia & Integracao Pacifista
+brz_mod_v31_frentes_civis_amazonia = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_incorporation_speed_mult = 0.75
+	state_assimilation_mult = 0.30
+	state_infrastructure_add = 10
+}
+
+brz_mod_v31_comercio_florestal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.15
+	state_infrastructure_add = 5
+}
+
+# 5. Pacto da Coroa Redentora — Salvaguarda Pre-1870
+brz_mod_v31_coroa_redentora_salvaguarda = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_loyalists_from_legitimacy_mult = 0.25
+	state_radicals_and_loyalists_from_sol_change_mult = -0.15
+	country_authority_add = 100
+}
+
+brz_mod_v31_ig_coroa_redentora = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_approval_add = 3
+}
+
+brz_mod_v31_ig_latifundio_amortecido = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_approval_add = 2
+}
+
+# 6. Polo Automotivo, Pracas do Comercio, Missao Gorceix & Imigracao
+brz_mod_v31_polo_automotivo_state = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_automotive_industry_throughput_add = 0.20
+	goods_output_automobiles_mult = 0.10
+}
+
+brz_mod_v31_estradas_automotivas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_infrastructure_from_automobiles_consumption_add = 0.15
+	building_automotive_industry_throughput_add = 0.10
+}
+
+brz_mod_v31_pracas_comercio = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_trade_center_throughput_add = 0.25
+	state_trade_advantage_mult = 0.20
+	state_trade_capacity_mult = 0.20
+	state_weekly_trades_add = 2
+}
+
+brz_mod_v31_credito_mercantil = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_loan_interest_rate_mult = -0.10
+	country_prestige_add = 4
+}
+
+brz_mod_v31_gorceix_ouro_ferro = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_gold_field_throughput_add = 0.20
+	building_gold_mine_throughput_add = 0.20
+	building_iron_mine_throughput_add = 0.15
+}
+
+brz_mod_v31_ferro_quadrilatero = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_iron_mine_throughput_add = 0.15
+	state_infrastructure_add = 10
+}
+
+brz_mod_v31_colonia_migratoria_state = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_migration_pull_mult = 0.35
+	state_assimilation_mult = 0.15
+}
+
+brz_mod_v31_recrutamento_migratorio = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_mass_migration_attraction_mult = 0.35
+}

@@ -1,0 +1,157 @@
+﻿# Traços regionais e geográficos históricos do Brasil (com ícones exclusivos)
+
+state_trait_guanabara_bay = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_guanabara.dds"
+
+	modifier = {
+		building_port_throughput_add = 0.25
+		building_shipyard_throughput_add = 0.15
+		state_trade_capacity_mult = 0.15
+	}
+}
+
+state_trait_porto_de_santos = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_porto_santos.dds"
+
+	modifier = {
+		building_port_throughput_add = 0.20
+		state_trade_capacity_mult = 0.25
+		building_coffee_plantation_throughput_add = 0.10
+	}
+}
+
+state_trait_quadrilatero_ferrifero = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_quadrilatero_ferrifero.dds"
+
+	modifier = {
+		building_iron_mine_throughput_add = 0.25
+		building_gold_mine_throughput_add = 0.15
+		building_group_bg_mining_throughput_add = 0.10
+	}
+}
+
+state_trait_sao_francisco_river = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_sao_francisco.dds"
+
+	modifier = {
+		state_infrastructure_add = 12
+		building_group_bg_agriculture_throughput_add = 0.10
+	}
+}
+
+state_trait_pinheirais_do_sul = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_pinheirais_sul.dds"
+
+	modifier = {
+		building_group_bg_logging_throughput_add = 0.20
+		goods_output_hardwood_mult = 0.15
+	}
+}
+
+state_trait_cataratas_iguacu = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_cataratas_iguacu.dds"
+
+	modifier = {
+		building_power_plant_throughput_add = 0.25
+		state_migration_pull_mult = 0.10
+	}
+}
+
+state_trait_seringais_amazonia = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_seringais_amazonia.dds"
+
+	modifier = {
+		building_rubber_plantation_throughput_add = 0.25
+		state_trade_capacity_mult = 0.10
+	}
+}
+
+state_trait_carvao_jacui = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_carvao_jacui.dds"
+
+	modifier = {
+		building_coal_mine_throughput_add = 0.20
+		building_group_bg_mining_throughput_add = 0.10
+	}
+}
+
+state_trait_zona_da_mata = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_zona_da_mata.dds"
+
+	modifier = {
+		building_sugar_plantation_throughput_add = 0.15
+		building_cotton_plantation_throughput_add = 0.15
+		building_port_throughput_add = 0.15
+		state_migration_pull_mult = 0.10
+	}
+}
+
+state_trait_costa_sol_ceara = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_costa_sol_ceara.dds"
+
+	modifier = {
+		building_cotton_plantation_throughput_add = 0.20
+		building_fishing_wharf_throughput_add = 0.15
+		building_port_throughput_add = 0.10
+	}
+}
+
+state_trait_planalto_central = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_planalto_central.dds"
+
+	modifier = {
+		building_group_bg_ranching_throughput_add = 0.15
+		building_group_bg_agriculture_throughput_add = 0.15
+		state_migration_pull_mult = 0.10
+	}
+}
+
+state_trait_baia_sao_marcos = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_baia_sao_marcos.dds"
+
+	modifier = {
+		building_port_throughput_add = 0.20
+		building_rice_farm_throughput_add = 0.15
+		goods_output_hardwood_mult = 0.15
+	}
+}
+
+state_trait_delta_parnaiba = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_delta_parnaiba.dds"
+
+	modifier = {
+		building_fishing_wharf_throughput_add = 0.20
+		building_group_bg_ranching_throughput_add = 0.15
+		state_infrastructure_add = 10
+	}
+}
+
+state_trait_vale_itajai = {
+	icon = "gfx/interface/icons/state_trait_icons/brz_trait_vale_itajai.dds"
+
+	modifier = {
+		building_textile_mill_throughput_add = 0.15
+		building_group_bg_agriculture_throughput_add = 0.10
+		state_migration_pull_mult = 0.15
+	}
+}
+
+# V34: Corredores historicos de infraestrutura (resolve gargalo inicial de Minas Gerais e Bahia em 1836)
+state_trait_brz_estrada_real = {
+	icon = "gfx/interface/icons/state_trait_icons/mountain.dds"
+
+	modifier = {
+		state_infrastructure_add = 12
+		building_group_bg_mining_throughput_add = 0.05
+	}
+}
+
+state_trait_brz_baia_todos_santos = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		state_infrastructure_add = 12
+		building_port_throughput_add = 0.10
+		state_market_access_price_impact = 0.03
+	}
+}

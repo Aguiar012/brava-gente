@@ -1,0 +1,127 @@
+﻿# Bens de Prestigio historicos brasileiros (14/14 com icones Paradox-kitbashados exclusivos — sem trava de DLC)
+
+prestige_good_brz_cafe_santos = {
+	possible = {
+		always = yes
+	}
+	base_good = coffee
+	prestige_bonus = 0.12
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_cafe_santos.dds"
+}
+
+prestige_good_brz_aco_itabira = {
+	possible = {
+		always = yes
+	}
+	base_good = steel
+	prestige_bonus = 0.12
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_aco_itabira.dds"
+}
+
+prestige_good_brz_fios_sertao = {
+	possible = {
+		always = yes
+	}
+	base_good = clothes
+	prestige_bonus = 0.10
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_fios_sertao.dds"
+}
+
+prestige_good_brz_frota_lloyd = {
+	possible = {
+		always = yes
+	}
+	base_good = merchant_marine
+	prestige_bonus = 0.10
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_frota_lloyd.dds"
+}
+
+prestige_good_brz_locomotivas_central = {
+	possible = {
+		always = yes
+	}
+	base_good = tools
+	prestige_bonus = 0.10
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_locomotivas_central.dds"
+}
+
+prestige_good_brz_petroleo_reconcavo = {
+	possible = {
+		always = yes
+	}
+	base_good = oil
+	prestige_bonus = 0.10
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_petroleo_reconcavo.dds"
+}
+
+prestige_good_brz_obras_classicas = {
+	possible = {
+		always = yes
+	}
+	base_good = fine_art
+	prestige_bonus = 0.12
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_obras_classicas.dds"
+}
+
+prestige_good_brz_malhas_hering = {
+	possible = {
+		always = yes
+	}
+	base_good = clothes
+	prestige_bonus = 0.12
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_malhas_hering.dds"
+}
+
+prestige_good_brz_cristais_esberard = {
+	possible = {
+		always = yes
+	}
+	base_good = glass
+	prestige_bonus = 0.12
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_cristais_esberard.dds"
+}
+
+prestige_good_brz_alimentos_matarazzo = {
+	possible = {
+		always = yes
+	}
+	base_good = sugar
+	prestige_bonus = 0.12
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_alimentos_matarazzo.dds"
+}
+
+prestige_good_brz_cerveja_antarctica = {
+	possible = {
+		always = yes
+	}
+	base_good = liquor
+	prestige_bonus = 0.12
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_cerveja_antarctica.dds"
+}
+
+prestige_good_brz_avioes_galeao = {
+	possible = {
+		always = yes
+	}
+	base_good = aeroplanes
+	prestige_bonus = 0.15
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_avioes_galeao.dds"
+}
+
+prestige_good_brz_radios_landell = {
+	possible = {
+		always = yes
+	}
+	base_good = telephones
+	prestige_bonus = 0.15
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_radios_landell.dds"
+}
+
+prestige_good_brz_borracha_amazonas = {
+	possible = {
+		always = yes
+	}
+	base_good = rubber
+	prestige_bonus = 0.14
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/brz_pg_borracha_amazonas.dds"
+}

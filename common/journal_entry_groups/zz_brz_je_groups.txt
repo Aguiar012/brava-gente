@@ -1,0 +1,25 @@
+﻿# Custom Brazilian Journal Entry Groups (Victoria 3 1.15.1)
+
+je_group_brz_progresso_industrial = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_brz_industria.dds"
+	themed = yes
+}
+
+je_group_brz_ciencia_cultura = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_brz_ciencia_cultura.dds"
+	themed = yes
+}
+
+je_group_brz_territorio_diplomacia = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_brz_fronteiras.dds"
+	themed = yes
+}
+
+je_group_brz_soberania_atlantica = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_brz_soberania.dds"
+	themed = yes
+}

@@ -1,0 +1,398 @@
+﻿# Ideologias historicas exclusivas de personagens do Brasil (V17)
+# Tenentismo, Trabalhismo Desenvolvimentista & Coronelismo Oligarquico
+
+ideology_brz_tenentista = {
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/brz_ideology_tenentista.dds"
+
+	character_ideology = yes
+
+	lawgroup_governance_principles = {
+		law_presidential_republic = strongly_approve
+		law_parliamentary_republic = approve
+		law_corporate_state = neutral
+		law_monarchy = strongly_disapprove
+		law_theocracy = strongly_disapprove
+		law_council_republic = disapprove
+	}
+
+	lawgroup_distribution_of_power = {
+		law_universal_suffrage = approve
+		law_census_voting = strongly_approve
+		law_technocracy = approve
+		law_wealth_voting = neutral
+		law_single_party_state = neutral
+		law_oligarchy = disapprove
+		law_autocracy = disapprove
+		law_landed_voting = strongly_disapprove
+		law_anarchy = strongly_disapprove
+	}
+
+	lawgroup_economic_system = {
+		law_brz_desenvolvimentismo = strongly_approve
+		law_interventionism = strongly_approve
+		law_command_economy = neutral
+		law_agrarianism = disapprove
+		law_laissez_faire = disapprove
+		law_traditionalism = strongly_disapprove
+		law_industry_banned = strongly_disapprove
+	}
+
+	lawgroup_trade_policy = {
+		law_brz_substituicao_importacoes = strongly_approve
+		law_protectionism = approve
+		law_mercantilism = neutral
+		law_free_trade = disapprove
+		law_isolationism = disapprove
+	}
+
+	lawgroup_education_system = {
+		law_brz_ensino_tecnico_industrial = strongly_approve
+		law_public_schools = strongly_approve
+		law_private_schools = neutral
+		law_religious_schools = disapprove
+		law_no_schools = strongly_disapprove
+	}
+
+	lawgroup_land_reform = {
+		law_peasant_proprietorship = approve
+		law_commercialized_agriculture = approve
+		law_tenant_farmers = disapprove
+		law_serfdom = strongly_disapprove
+	}
+
+	country_trigger = {
+		c:BRZ ?= this
+		OR = {
+			game_date >= 1915.1.1
+			has_technology_researched = general_staff
+		}
+	}
+
+	interest_group_leader_trigger = {
+		OR = {
+			is_interest_group_type = ig_armed_forces
+			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_petty_bourgeoisie
+		}
+	}
+
+	non_interest_group_leader_trigger = {
+		interest_group ?= {
+			OR = {
+				is_interest_group_type = ig_armed_forces
+				is_interest_group_type = ig_intelligentsia
+				is_interest_group_type = ig_petty_bourgeoisie
+			}
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = 55
+		if = {
+			limit = {
+				is_interest_group_type = ig_armed_forces
+			}
+			add = 65
+		}
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						has_law_or_variant = law_type:law_landed_voting
+						has_law_or_variant = law_type:law_oligarchy
+						has_law_or_variant = law_type:law_agrarianism
+					}
+				}
+			}
+			add = 45
+		}
+		if = {
+			limit = {
+				owner ?= { game_date >= 1922.1.1 }
+			}
+			add = 35
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 50
+		if = {
+			limit = {
+				OR = {
+					has_role_of_type = general
+					has_role_of_type = admiral
+				}
+			}
+			add = 60
+		}
+	}
+}
+
+ideology_brz_trabalhista = {
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/brz_ideology_trabalhista.dds"
+
+	character_ideology = yes
+
+	lawgroup_economic_system = {
+		law_brz_desenvolvimentismo = strongly_approve
+		law_interventionism = strongly_approve
+		law_cooperative_ownership = approve
+		law_command_economy = neutral
+		law_agrarianism = disapprove
+		law_laissez_faire = strongly_disapprove
+		law_traditionalism = strongly_disapprove
+		law_extraction_economy = strongly_disapprove
+	}
+
+	lawgroup_trade_policy = {
+		law_brz_substituicao_importacoes = strongly_approve
+		law_protectionism = approve
+		law_mercantilism = neutral
+		law_free_trade = disapprove
+		law_isolationism = disapprove
+	}
+
+	lawgroup_labor_rights = {
+		law_worker_protections = strongly_approve
+		law_regulatory_bodies = approve
+		law_no_workers_rights = strongly_disapprove
+	}
+
+	lawgroup_welfare = {
+		law_old_age_pension = strongly_approve
+		law_wage_subsidies = approve
+		law_poor_laws = neutral
+		law_no_social_security = strongly_disapprove
+	}
+
+	lawgroup_health_system = {
+		law_brz_sanitarismo_nacional = strongly_approve
+		law_public_health_insurance = strongly_approve
+		law_charitable_health_system = neutral
+		law_private_health_insurance = disapprove
+		law_no_health_system = strongly_disapprove
+	}
+
+	lawgroup_education_system = {
+		law_brz_cotas_educacionais = strongly_approve
+		law_brz_ensino_tecnico_industrial = strongly_approve
+		law_public_schools = approve
+		law_private_schools = disapprove
+		law_no_schools = strongly_disapprove
+	}
+
+	country_trigger = {
+		c:BRZ ?= this
+		OR = {
+			has_technology_researched = labor_movement
+			game_date >= 1915.1.1
+		}
+	}
+
+	interest_group_leader_trigger = {
+		OR = {
+			is_interest_group_type = ig_trade_unions
+			is_interest_group_type = ig_petty_bourgeoisie
+			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_industrialists
+		}
+	}
+
+	non_interest_group_leader_trigger = {
+		interest_group ?= {
+			OR = {
+				is_interest_group_type = ig_trade_unions
+				is_interest_group_type = ig_petty_bourgeoisie
+				is_interest_group_type = ig_intelligentsia
+			}
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = 50
+		if = {
+			limit = {
+				is_interest_group_type = ig_trade_unions
+			}
+			add = 70
+		}
+		if = {
+			limit = {
+				owner ?= { game_date >= 1928.1.1 }
+			}
+			add = 45
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 45
+	}
+}
+
+ideology_brz_coronelista = {
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/brz_ideology_coronelista.dds"
+
+	character_ideology = yes
+
+	lawgroup_distribution_of_power = {
+		law_landed_voting = strongly_approve
+		law_oligarchy = strongly_approve
+		law_wealth_voting = approve
+		law_brz_poder_moderador = approve
+		law_autocracy = neutral
+		law_census_voting = disapprove
+		law_universal_suffrage = strongly_disapprove
+		law_anarchy = strongly_disapprove
+	}
+
+	lawgroup_economic_system = {
+		law_agrarianism = strongly_approve
+		law_traditionalism = approve
+		law_interventionism = neutral
+		law_brz_desenvolvimentismo = disapprove
+		law_laissez_faire = disapprove
+		law_command_economy = strongly_disapprove
+		law_cooperative_ownership = strongly_disapprove
+	}
+
+	lawgroup_land_reform = {
+		law_tenant_farmers = strongly_approve
+		law_serfdom = approve
+		law_commercialized_agriculture = neutral
+		law_peasant_proprietorship = strongly_disapprove
+		law_collectivized_agriculture = strongly_disapprove
+	}
+
+	lawgroup_labor_rights = {
+		law_no_workers_rights = strongly_approve
+		law_regulatory_bodies = disapprove
+		law_worker_protections = strongly_disapprove
+	}
+
+	lawgroup_education_system = {
+		law_no_schools = approve
+		law_religious_schools = approve
+		law_private_schools = neutral
+		law_public_schools = disapprove
+		law_brz_cotas_educacionais = strongly_disapprove
+	}
+
+	country_trigger = {
+		c:BRZ ?= this
+	}
+
+	interest_group_leader_trigger = {
+		OR = {
+			is_interest_group_type = ig_landowners
+			is_interest_group_type = ig_rural_folk
+			is_interest_group_type = ig_devout
+		}
+	}
+
+	non_interest_group_leader_trigger = {
+		interest_group ?= {
+			OR = {
+				is_interest_group_type = ig_landowners
+				is_interest_group_type = ig_rural_folk
+			}
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = 50
+		if = {
+			limit = {
+				is_interest_group_type = ig_landowners
+			}
+			add = 65
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_presidential_republic
+					game_date >= 1889.1.1
+				}
+			}
+			add = 35
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 40
+	}
+}
+
+# V27: Ideologias de Movimentos Politicos Brasileiros (Tenentista & Trabalhista)
+ideology_brz_tenentista_movement = {
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/brz_ideology_tenentista.dds"
+
+	lawgroup_distribution_of_power = {
+		law_universal_suffrage = strongly_approve
+		law_census_voting = approve
+		law_wealth_voting = disapprove
+		law_landed_voting = strongly_disapprove
+		law_oligarchy = strongly_disapprove
+		law_autocracy = disapprove
+	}
+
+	lawgroup_education_system = {
+		law_brz_ensino_tecnico_industrial = strongly_approve
+		law_brz_cotas_educacionais = strongly_approve
+		law_public_schools = strongly_approve
+		law_private_schools = disapprove
+		law_no_schools = strongly_disapprove
+	}
+
+	lawgroup_bureaucracy = {
+		law_appointed_bureaucrats = strongly_approve
+		law_elected_bureaucrats = approve
+		law_hereditary_bureaucrats = strongly_disapprove
+	}
+
+	lawgroup_army_model = {
+		law_professional_army = strongly_approve
+		law_mass_conscription = approve
+		law_national_militia = neutral
+		law_peasant_levies = strongly_disapprove
+	}
+}
+
+ideology_brz_trabalhista_movement = {
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/brz_ideology_trabalhista.dds"
+
+	lawgroup_economic_system = {
+		law_brz_desenvolvimentismo = strongly_approve
+		law_interventionism = strongly_approve
+		law_cooperative_ownership = approve
+		law_agrarianism = disapprove
+		law_laissez_faire = strongly_disapprove
+		law_traditionalism = strongly_disapprove
+	}
+
+	lawgroup_trade_policy = {
+		law_brz_substituicao_importacoes = strongly_approve
+		law_protectionism = approve
+		law_mercantilism = neutral
+		law_free_trade = disapprove
+	}
+
+	lawgroup_labor_rights = {
+		law_worker_protections = strongly_approve
+		law_regulatory_bodies = approve
+		law_no_workers_rights = strongly_disapprove
+	}
+
+	lawgroup_health_system = {
+		law_brz_sanitarismo_nacional = strongly_approve
+		law_public_health_insurance = strongly_approve
+		law_charitable_health_system = neutral
+		law_no_health_system = strongly_disapprove
+	}
+
+	lawgroup_education_system = {
+		law_brz_ensino_tecnico_industrial = strongly_approve
+		law_brz_cotas_educacionais = strongly_approve
+		law_public_schools = approve
+		law_no_schools = strongly_disapprove
+	}
+}

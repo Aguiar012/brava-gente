@@ -1,0 +1,60 @@
+﻿# Brasoes & Bandeiras Alt-History V31 (URSAL & Coroa do Atlantico)
+
+BRZ_ursal = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	color2 = "yellow"
+	color3 = "green"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 1.0 0.16 } position = { 0.50 0.92 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { scale = { 1.0 0.08 } position = { 0.50 0.96 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_hammer_sickle_star_cogwheel.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.50 0.50 } position = { 0.50 0.43 } }
+	}
+}
+
+BRZ_coroa_atlantico = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	color2 = "blue"
+	color3 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.50 1.0 } position = { 0.25 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_armillary_sphere.dds"
+		color1 = "yellow"
+		color2 = "blue"
+		instance = { scale = { 0.66 0.66 } position = { 0.50 0.60 } }
+	}
+
+	textured_emblem = {
+		texture = "te_crown_cut.dds"
+		instance = { scale = { 0.60 0.60 } position = { 0.50 0.28 } }
+	}
+
+	textured_emblem = {
+		texture = "te_coa_portugal.dds"
+		instance = { scale = { 0.72 0.72 } position = { 0.50 0.60 } }
+	}
+}

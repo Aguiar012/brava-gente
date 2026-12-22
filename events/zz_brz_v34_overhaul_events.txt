@@ -1,0 +1,685 @@
+﻿namespace = brz_v34
+
+# ==============================================================================
+# 1. Tarifa Alves Branco (1844) & Soberania Alfandegaria
+# ==============================================================================
+brz_v34.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v34.1.t
+	desc = brz_v34.1.d
+	flavor = brz_v34.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_financas_comercio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	immediate = {
+		c:GBR ?= {
+			save_scope_as = gbr_scope
+		}
+	}
+
+	option = {
+		name = brz_v34.1.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = brz_v34_tratado_1827_inglaterra }
+			remove_modifier = brz_v34_tratado_1827_inglaterra
+		}
+		add_modifier = {
+			name = brz_v34_tarifa_protecionista_60
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		c:GBR ?= {
+			change_relations = {
+				country = ROOT
+				value = -15
+			}
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v34.1.b
+		if = {
+			limit = { has_modifier = brz_v34_tratado_1827_inglaterra }
+			remove_modifier = brz_v34_tratado_1827_inglaterra
+		}
+		add_modifier = {
+			name = brz_v34_reciprocidade_atlantica
+			days = very_long_modifier_time
+		}
+		c:GBR ?= {
+			change_relations = {
+				country = ROOT
+				value = 15
+			}
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ==============================================================================
+# 2. Lei do Ventre Livre — Transicao Abolicionista Gradual
+# ==============================================================================
+brz_v34.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v34.2.t
+	desc = brz_v34.2.d
+	flavor = brz_v34.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_lei_aurea_paco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	immediate = {
+		ig:ig_landowners ?= {
+			save_scope_as = landowners_ig
+		}
+		c:GBR ?= {
+			save_scope_as = gbr_scope
+		}
+	}
+
+	option = {
+		name = brz_v34.2.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v34_mod_ventre_livre
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v34.2.b
+		add_modifier = {
+			name = brz_v34_mod_alforria_gradual
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 4
+		}
+		c:GBR ?= {
+			change_relations = {
+				country = ROOT
+				value = 10
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ==============================================================================
+# 3. Fundo de Emancipacao Compensada
+# ==============================================================================
+brz_v34.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v34.3.t
+	desc = brz_v34.3.d
+	flavor = brz_v34.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_reforma_reboucas"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	immediate = {
+		ig:ig_landowners ?= {
+			save_scope_as = landowners_ig
+		}
+	}
+
+	option = {
+		name = brz_v34.3.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v34_mod_gasto_tesouro
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_modifier = brz_v34_mod_ventre_livre }
+				remove_modifier = brz_v34_mod_ventre_livre
+			}
+		}
+		add_modifier = {
+			name = brz_v34_mod_fundo_emancipacao
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v34.3.b
+		if = {
+			limit = {
+				NOT = { has_modifier = brz_v34_mod_ventre_livre }
+			}
+			add_modifier = {
+				name = brz_v34_mod_ventre_livre
+				days = very_long_modifier_time
+			}
+		}
+		cu:brazilian ?= {
+			add_fervor = 4
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ==============================================================================
+# 4. Reconstrucao da Amazonia (Pos-Cabanagem & Fervor Organico)
+# ==============================================================================
+brz_v34.4 = {
+	type = country_event
+	placement = scope:amazon_state_scope
+
+	title = brz_v34.4.t
+	desc = brz_v34.4.d
+	flavor = brz_v34.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_amazonia_rios"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/devastation"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PARA
+					state_region = s:STATE_AMAZONAS
+				}
+			}
+			save_scope_as = amazon_state_scope
+		}
+	}
+
+	option = {
+		name = brz_v34.4.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v34_mod_gasto_tesouro
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PARA
+					state_region = s:STATE_AMAZONAS
+				}
+			}
+			state_region = {
+				add_devastation = -25
+			}
+			add_modifier = {
+				name = brz_v34_mod_reconstrucao_amazonia_state
+				days = long_modifier_time
+			}
+		}
+		add_modifier = {
+			name = brz_v34_mod_unidade_amazonica_fervor
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 6
+		}
+		ai_chance = { base = 85 }
+	}
+
+	option = {
+		name = brz_v34.4.b
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PARA
+					state_region = s:STATE_AMAZONAS
+				}
+			}
+			state_region = {
+				add_devastation = -15
+			}
+			add_modifier = {
+				name = brz_v34_mod_reconstrucao_amazonia_state
+				days = normal_modifier_time
+			}
+		}
+		cu:brazilian ?= {
+			add_fervor = 4
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# ==============================================================================
+# 5. Soberania no Mar — Doutrina Atlantica da Armada
+# ==============================================================================
+brz_v34.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v34.5.t
+	desc = brz_v34.5.d
+	flavor = brz_v34.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_dreadnought_minas_geraes"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/naval_battle"
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+
+	option = {
+		name = brz_v34.5.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v34_mod_doutrina_atlantica_armada
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 4
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v34.5.b
+		add_modifier = {
+			name = brz_v34_mod_esquadra_mercante
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 4
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ==============================================================================
+# 6. Tratado de Petropolis (Compra Diplomatica do Acre)
+# ==============================================================================
+brz_v34.6 = {
+	type = country_event
+	placement = scope:acre_state
+
+	title = brz_v34.6.t
+	desc = brz_v34.6.d
+	flavor = brz_v34.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_barao_rio_branco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	immediate = {
+		s:STATE_ACRE = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						NOT = { this = ROOT }
+					}
+				}
+				save_scope_as = acre_state
+				owner = {
+					save_scope_as = acre_owner
+				}
+			}
+		}
+	}
+
+	option = {
+		name = brz_v34.6.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v34_mod_gasto_tesouro
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		scope:acre_owner ?= {
+			add_modifier = {
+				name = brz_v34_mod_receita_tratado
+				days = normal_modifier_time
+				multiplier = money_amount_multiplier_medium
+			}
+			change_relations = {
+				country = ROOT
+				value = 20
+			}
+		}
+		s:STATE_ACRE = {
+			add_claim = ROOT
+			every_scope_state = {
+				limit = {
+					owner = {
+						NOT = { this = ROOT }
+						is_player = no
+						NOT = { has_war_with = ROOT }
+					}
+				}
+				set_state_owner = ROOT
+			}
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		ai_chance = { base = 85 }
+	}
+
+	option = {
+		name = brz_v34.6.b
+		s:STATE_ACRE = {
+			add_claim = ROOT
+		}
+		scope:acre_owner ?= {
+			change_relations = {
+				country = ROOT
+				value = -25
+			}
+		}
+		cu:brazilian ?= {
+			add_fervor = 3
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# ==============================================================================
+# 7. Consorcio Financeiro do Cruzeiro do Sul (Charters Meta)
+# ==============================================================================
+brz_v34.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v34.7.t
+	desc = brz_v34.7.d
+	flavor = brz_v34.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_banco_maua"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	option = {
+		name = brz_v34.7.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v34_mod_consorcio_cruzeiro_sul
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v34.7.b
+		add_modifier = {
+			name = brz_v34_mod_camara_sul_americana
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ==============================================================================
+# 8. Primeiro Censo Geral do Imperio (1872)
+# ==============================================================================
+brz_v34.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v34.8.t
+	desc = brz_v34.8.d
+	flavor = brz_v34.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_censo_imperio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	option = {
+		name = brz_v34.8.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v34_mod_gasto_tesouro
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_v34_mod_censo_geral_1872
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# 9. Fomento ao Nordeste & Colonato Multi-Origem
+# ==============================================================================
+brz_v34.9 = {
+	type = country_event
+	placement = scope:ne_state_scope
+
+	title = brz_v34.9.t
+	desc = brz_v34.9.d
+	flavor = brz_v34.9.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_padre_cicero_cariri"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_BAHIA
+					state_region = s:STATE_PERNAMBUCO
+					state_region = s:STATE_CEARA
+				}
+			}
+			save_scope_as = ne_state_scope
+		}
+	}
+
+	option = {
+		name = brz_v34.9.a
+		default_option = yes
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_BAHIA
+					state_region = s:STATE_PERNAMBUCO
+					state_region = s:STATE_CEARA
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_RIO_GRANDE_DO_SUL
+					state_region = s:STATE_PARANA
+				}
+			}
+			add_modifier = {
+				name = brz_v34_mod_fomento_regional_state
+				days = very_long_modifier_time
+			}
+		}
+		cu:nordestino ?= {
+			add_fervor = 4
+		}
+		cu:brazilian ?= {
+			add_fervor = 3
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v34.9.b
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_BAHIA
+					state_region = s:STATE_PERNAMBUCO
+					state_region = s:STATE_CEARA
+				}
+			}
+			add_modifier = {
+				name = brz_v34_mod_nordeste_vivo_state
+				days = very_long_modifier_time
+			}
+		}
+		cu:nordestino ?= {
+			add_fervor = 6
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ==============================================================================
+# 10. Debate Monetario — Padrao-Ouro vs. Encilhamento
+# ==============================================================================
+brz_v34.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v34.10.t
+	desc = brz_v34.10.d
+	flavor = brz_v34.10.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_encilhamento_bolsa"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/factory_opening"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	option = {
+		name = brz_v34.10.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v34_mod_padrao_ouro
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_v34.10.b
+		add_modifier = {
+			name = brz_v34_mod_encilhamento_credito
+		}
+		add_modifier = {
+			name = brz_v34_mod_encilhamento_tensao
+			days = normal_modifier_time
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# ==============================================================================
+# 11. Convenio de Taubate — Defesa do Cafe & Exportacoes de Prestigio
+# ==============================================================================
+brz_v34.11 = {
+	type = country_event
+	placement = scope:sp_state_scope
+
+	title = brz_v34.11.t
+	desc = brz_v34.11.d
+	flavor = brz_v34.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_queima_cafe_1929"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_SAO_PAULO }
+			save_scope_as = sp_state_scope
+		}
+	}
+
+	option = {
+		name = brz_v34.11.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v34_mod_convenio_taubate
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v34.11.b
+		add_modifier = {
+			name = brz_v34_mod_diversificacao_cafe
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 40 }
+	}
+}

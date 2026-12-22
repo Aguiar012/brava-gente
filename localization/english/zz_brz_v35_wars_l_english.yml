@@ -1,0 +1,88 @@
+﻿l_english:
+ # Journal Entry & Tooltips (Platine Crisis)
+ je_brz_v35_crise_platina: "Platine Crisis & War of the Triple Alliance"
+ je_brz_v35_crise_platina_reason: "Contested navigation along the Paraná and Paraguay rivers, factional warfare in Uruguay, and the military buildup in Asunción put [ROOT.GetCountry.GetName]'s standing across the Río de la Plata to the test. From Platine interventions to the postwar reckoning, this struggle will reshape the Southern Cone and the political role of the Brazilian Army."
+ je_brz_v35_crise_platina_complete_tt: "Completed the Platine Crisis narrative and the postwar reckoning in the Southern Cone."
+
+ # Decision
+ brz_v35_intervencao_prata: "Diplomatic & Military Intervention in the Plata"
+ brz_v35_intervencao_prata_desc: "Facing chronic instability in the Banda Oriental and mounting border tensions along the Platine rivers, Brazil can assert an active hand in the Southern Cone balance of power."
+
+ # Modifiers
+ brz_v35_mod_custo_campanha: "Military Campaign Expenses"
+ brz_v35_ig_aprovacao: "Civic-Military Prestige"
+ brz_v35_ig_desgosto: "Political-Military Discontent"
+ brz_v35_mod_intervencao_prata: "Imperial Ascendancy in the Plata"
+ brz_v35_mod_navegacao_prata: "Free Navigation in the Platine Basin"
+ brz_v35_mod_voluntarios_patria: "Volunteers of the Fatherland"
+ brz_v35_mod_mediacao_prata: "Platine Diplomatic Mediation"
+ brz_v35_ig_descontentamento_prata: "Barracks Frustration over Mediation"
+ brz_v35_mod_triunfo_riachuelo: "Triumph of Riachuelo & Caxias's Command"
+ brz_v35_mod_reforma_caxias: "Caxias's Army Reorganization"
+ brz_v35_mod_pos_guerra_abolicao: "Postwar Abolitionist Officers"
+ brz_v35_mod_pos_guerra_conciliacao: "Gradual Military Reform"
+ brz_v35_mod_hegemonia_cone_sul: "Preeminent Power of the Southern Cone"
+ brz_v35_mod_repressao_provincial: "Armed Pacification of the Provinces"
+ brz_v35_mod_anistia_provincial: "Provincial Amnesty & Conciliation"
+ brz_v35_mod_state_convulsao_revolta: "Regional Upheaval"
+ brz_v35_mod_state_reconstrucao_provincial: "Local Reconstruction & Amnesty"
+ brz_v35_mod_expedicao_canudos: "Punitive Expeditions into the Sertão"
+ brz_v35_mod_reforma_sertaneja: "Sertão Waterworks & Reform Commission"
+ brz_v35_mod_rebeliao_armada: "Armed Provincial Rebellion"
+
+ # Events — Platine Crisis & War of the Triple Alliance (brz_v35_war.1 - .4)
+ brz_v35_war.1.t: "The Oriental Question & Intervention in Uruguay"
+ brz_v35_war.1.d: "Prolonged civil war in [SCOPE.sCountry('uru_scope').GetName], inflamed by rivalry with [SCOPE.sCountry('arg_scope').GetName] and cross-border raids into Rio Grande do Sul, threatens Brazilian ranchers and free river navigation. Facing a decisive crossroads, [ROOT.GetCountry.GetName]'s cabinet must choose between armed intervention or commercial guarantees."
+ brz_v35_war.1.f: "\"Whoever commands the mouth of the Río de la Plata holds the strategic pulse of South America's interior.\""
+ brz_v35_war.1.a: "Deploy imperial forces and secure Brazilian influence in Uruguay"
+ brz_v35_war.1.b: "Sign a treaty of free river navigation and Platine trade"
+
+ brz_v35_war.2.t: "Seizure of the Marquês de Olinda"
+ brz_v35_war.2.d: "Tensions along the Paraguay River erupt into open crisis: the Brazilian steamer Marquês de Olinda has been seized by forces of [SCOPE.sCountry('prg_scope').GetName], taking the provincial president of Mato Grosso captive. As the press demands swift retaliation, diplomats move to rally [SCOPE.sCountry('arg_scope').GetName] and [SCOPE.sCountry('uru_scope').GetName] into a coalition."
+ brz_v35_war.2.f: "\"The whistle of the intercepted steamer at Asunción echoed across every barracks of the Empire like a bugle call.\""
+ brz_v35_war.2.a: "Forge the Triple Alliance and March on Asunción"
+ brz_v35_war.2.b: "Seal the Triple Alliance and Fortify the Border"
+ brz_v35_war.2.c: "Diplomatic Mediation in the Plata"
+
+ brz_v35_war.3.t: "Battle of the Riachuelo & Caxias's Command"
+ brz_v35_war.3.d: "Under Admiral Barroso's resolute command in the narrow bends of the Riachuelo and the Duke of Caxias's logistical overhaul on land, [SCOPE.gsInterestGroup('armed_forces_ig').GetName] turns an exhausting campaign into a showcase of naval discipline, military engineering, and national cohesion."
+ brz_v35_war.3.f: "\"Keep up the fire, for victory is ours!\" — Admiral Francisco Manuel Barroso, 1865"
+ brz_v35_war.3.a: "Celebrate the Armada's riverine supremacy and Caxias's offensive"
+ brz_v35_war.3.b: "Reorganize the field corps and honor returning soldiers"
+
+ brz_v35_war.4.t: "Postwar Paraguay: The Army & Abolition"
+ brz_v35_war.4.d: "Returning from trenches where free citizens, freedmen, and Volunteers of the Fatherland fought side by side, officers of [SCOPE.gsInterestGroup('armed_forces_ig').GetName] openly question both slavery and the entrenched dominance of [SCOPE.gsInterestGroup('landowners_ig').GetName]. Victory abroad opens a decisive fracture in the slaver order at home."
+ brz_v35_war.4.f: "\"Soldiers who defended the homeland in the marshes of the Plata will no longer serve as slave-catchers.\""
+ brz_v35_war.4.a: "Back reformist officers and accelerate the abolitionist cause"
+ brz_v35_war.4.b: "Balance gradual military reform with parliamentary moderation"
+
+ # Events — 5 Historical Regional Revolts (brz_v35_war.5 - .9)
+ brz_v35_war.5.t: "The Sabinada in Salvador"
+ brz_v35_war.5.d: "In [SCOPE.sState('bahia_scope').GetName], mutinous officers, physicians, and urban middle classes led by Francisco Sabino proclaim a provisional republican government for the duration of the Emperor's minority, denouncing forced conscription and centralist rule from Rio de Janeiro."
+ brz_v35_war.5.f: "\"Until the young monarch claims the throne in his own right, Bahia shall govern itself.\""
+ brz_v35_war.5.a: "Tighten the land and sea siege around Salvador"
+ brz_v35_war.5.b: "Offer provincial amnesty and defuse tensions in Salvador"
+
+ brz_v35_war.6.t: "The Balaiada in the Maranhão Backlands"
+ brz_v35_war.6.d: "Herdsmen, artisans, impoverished backlanders, and escaped enslaved communities take up arms across [SCOPE.sState('maranhao_scope').GetName], seizing Caxias and defying police abuses backed by [SCOPE.gsInterestGroup('landowners_ig').GetName]. The uprising threatens to paralyze the agrarian North."
+ brz_v35_war.6.f: "\"From the hills to the Itapecuru valley, humble folk took up arms against local despots.\""
+ brz_v35_war.6.a: "Dispatch a pacification column and restore order by force"
+ brz_v35_war.6.b: "Grant backlands amnesty and ease local exactions"
+
+ brz_v35_war.7.t: "The Juliana Republic in Laguna"
+ brz_v35_war.7.d: "Farroupilha columns and privateers led by David Canabarro and Giuseppe Garibaldi capture the port of Laguna in [SCOPE.sState('sc_scope').GetName], proclaiming the Juliana Republic in league with Rio Grande rebels and threatening imperial maritime communications."
+ brz_v35_war.7.f: "\"Across the bar of Laguna, the tricolor banner defies the Empire's command of the coast.\""
+ brz_v35_war.7.a: "Order an immediate naval blockade and retake the port"
+ brz_v35_war.7.b: "Propose coastal mediation and provincial fiscal guarantees"
+
+ brz_v35_war.8.t: "The Praieira Revolution in Pernambuco"
+ brz_v35_war.8.d: "In Recife and the sugar belt of [SCOPE.sState('pernambuco_scope').GetName], radical liberals, journalists of [SCOPE.gsInterestGroup('intelligentsia_ig').GetName], and urban artisans issue the Manifesto to the World against the landed monopoly of [SCOPE.gsInterestGroup('landowners_ig').GetName] and foreign merchant privileges, demanding universal suffrage and social reform."
+ brz_v35_war.8.f: "\"Bread, a free press, and ballot sovereignty against the grip of sugar oligarchies.\""
+ brz_v35_war.8.a: "Crush the insurgents and reinforce the Recife garrison"
+ brz_v35_war.8.b: "Embrace the Manifesto's reformist planks and offer amnesty"
+
+ brz_v35_war.9.t: "Os Sertões & the National Canudos Crisis"
+ brz_v35_war.9.d: "Successive defeats suffered by expeditions sent against Belo Monte in the interior of [SCOPE.sState('bahia_scope').GetName] turn Canudos into the Republic's fiercest political storm. Capital newspapers denounce a monarchist plot while chroniclers and reformers expose centuries of state neglect across the backlands."
+ brz_v35_war.9.f: "\"The coastal press realized far too late that the sertão had been left outside the Republic itself.\""
+ brz_v35_war.9.a: "Authorize an uncompromising punitive expedition"
+ brz_v35_war.9.b: "Limit the siege and enact backlands water and land reform"

@@ -1,0 +1,1054 @@
+﻿# Companhias historicas brasileiras adicionais (livres de trava de DLC e com medalhoes exclusivos)
+
+# Casa Comissaria de Cafe de Santos
+company_brz_casa_santos = {
+	icon = "gfx/interface/icons/company_icons/brz_company_casa_santos.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_plantation.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_SAO_PAULO }
+
+	building_types = {
+		building_coffee_plantation
+	}
+
+	extension_building_types = {
+		building_port
+		building_sugar_plantation
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_cafe_santos
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				state_region = s:STATE_SAO_PAULO
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = banking
+		any_scope_state = {
+			state_region = s:STATE_SAO_PAULO
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_coffee_plantation
+				level >= 8
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_coffee_plantation_throughput_add = 0.15
+		state_trade_capacity_mult = 0.15
+	}
+
+	ai_will_do = {
+		has_technology_researched = banking
+		any_scope_state = {
+			state_region = s:STATE_SAO_PAULO
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_coffee_plantation = {
+			level = 8
+			state_trigger = {
+				state_region = s:STATE_SAO_PAULO
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+
+# Estrada de Ferro Central do Brasil (Dom Pedro II)
+company_brz_central_do_brasil = {
+	icon = "gfx/interface/icons/company_icons/brz_company_central_do_brasil.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_railways.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_RIO_DE_JANEIRO }
+
+	building_types = {
+		building_railway
+		building_motor_industry
+		building_tooling_workshop
+	}
+
+	extension_building_types = {
+		building_iron_mine
+		building_coal_mine
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_locomotivas_central
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_MINAS_GERAIS
+				}
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = railways
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			has_building = building_railway
+			count >= 2
+		}
+	}
+
+	prosperity_modifier = {
+		building_iron_mine_throughput_add = 0.10
+		state_infrastructure_mult = 0.10
+	}
+
+	ai_will_do = {
+		has_technology_researched = railways
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_railway = {
+			level = 5
+			state_trigger = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_MINAS_GERAIS
+				}
+				is_incorporated = yes
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+
+# Companhia Vale do Rio Doce
+company_brz_vale_itabira = {
+	icon = "gfx/interface/icons/company_icons/brz_company_vale_itabira.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_mining.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_MINAS_GERAIS }
+
+	building_types = {
+		building_iron_mine
+		building_steel_mill
+	}
+
+	extension_building_types = {
+		building_coal_mine
+		building_railway
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_aco_itabira
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				state_region = s:STATE_MINAS_GERAIS
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = railways
+		any_scope_state = {
+			state_region = s:STATE_MINAS_GERAIS
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_iron_mine
+				level >= 5
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_iron_mine_throughput_add = 0.15
+		building_steel_mill_throughput_add = 0.10
+	}
+
+	ai_will_do = {
+		has_technology_researched = railways
+		any_scope_state = {
+			state_region = s:STATE_MINAS_GERAIS
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_iron_mine = {
+			level = 5
+			state_trigger = {
+				state_region = s:STATE_MINAS_GERAIS
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+
+# Lloyd Brasileiro
+company_brz_lloyd_brasileiro = {
+	icon = "gfx/interface/icons/company_icons/brz_company_lloyd_brasileiro.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_harbor_shipbuilding.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_RIO_DE_JANEIRO }
+
+	building_types = {
+		building_port
+		building_shipyard
+	}
+
+	extension_building_types = {
+		building_logging_camp
+		building_coal_mine
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_frota_lloyd
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = gantry_cranes
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_port
+				level >= 3
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_port_throughput_add = 0.20
+		state_trade_advantage_mult = 0.10
+	}
+
+	ai_will_do = {
+		has_technology_researched = gantry_cranes
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_port = {
+			level = 3
+			state_trigger = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+
+# Fabrica da Pedra e Usina de Angiquinho (Delmiro Gouveia)
+company_brz_fabrica_da_pedra = {
+	icon = "gfx/interface/icons/company_icons/brz_company_angiquinho.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_PERNAMBUCO }
+
+	building_types = {
+		building_textile_mill
+		building_power_plant
+	}
+
+	extension_building_types = {
+		building_cotton_plantation
+		building_dye_plantation
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_fios_sertao
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				state_region = s:STATE_PERNAMBUCO
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = electrical_generation
+		any_scope_state = {
+			state_region = s:STATE_PERNAMBUCO
+			is_incorporated = yes
+			has_building = building_power_plant
+			any_scope_building = {
+				is_building_type = building_textile_mill
+				level >= 3
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_textile_mill_throughput_add = 0.15
+		building_power_plant_throughput_add = 0.15
+	}
+
+	ai_will_do = {
+		has_technology_researched = electrical_generation
+		any_scope_state = {
+			state_region = s:STATE_PERNAMBUCO
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_textile_mill = {
+			level = 3
+			state_trigger = {
+				state_region = s:STATE_PERNAMBUCO
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+
+# Conselho Nacional do Petroleo / Petrobras
+company_brz_petrobras = {
+	icon = "gfx/interface/icons/company_icons/brz_company_petrobras.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_oil_drills.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_BAHIA }
+
+	building_types = {
+		building_oil_rig
+	}
+
+	extension_building_types = {
+		building_chemical_plant
+		building_power_plant
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_petroleo_reconcavo
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				region = sr:region_brazil
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = pumpjacks
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_oil_rig
+				level >= 5
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_group_bg_oil_extraction_throughput_add = 0.15
+		state_infrastructure_mult = 0.05
+	}
+
+	ai_will_do = {
+		has_technology_researched = pumpjacks
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			has_potential_resource = building_oil_rig
+		}
+	}
+
+	ai_construction_targets = {
+		building_oil_rig = {
+			level = 5
+			state_trigger = {
+				region = sr:region_brazil
+				is_incorporated = yes
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+
+# Companhia Amazonica da Borracha & Quimica (V7)
+company_brz_borracha_amazonas = {
+	icon = "gfx/interface/icons/company_icons/brz_company_borracha_amazonas.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_plantation.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_AMAZONAS }
+
+	building_types = {
+		building_rubber_plantation
+		building_chemical_plant
+	}
+
+	extension_building_types = {
+		building_automotive_industry
+		building_electrics_industry
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_borracha_amazonas
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				OR = {
+					state_region = s:STATE_AMAZONAS
+					state_region = s:STATE_PARA
+				}
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = rubber_mastication
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_rubber_plantation
+				level >= 4
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_rubber_plantation_throughput_add = 0.20
+		state_trade_advantage_mult = 0.15
+	}
+
+	ai_will_do = {
+		has_technology_researched = rubber_mastication
+		any_scope_state = {
+			state_region = s:STATE_AMAZONAS
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_rubber_plantation = {
+			level = 4
+			state_trigger = {
+				state_region = s:STATE_AMAZONAS
+				is_incorporated = yes
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+# Livraria & Editora Garnier (Casa das Letras Brasileiras, fundada em 1844 no Rio de Janeiro — V14)
+company_brz_editora_garnier = {
+	icon = "gfx/interface/icons/company_icons/brz_company_editora_garnier.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_RIO_DE_JANEIRO }
+
+	building_types = {
+		building_art_academy
+		building_paper_mill
+	}
+
+	extension_building_types = {
+		building_logging_camp
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_obras_classicas
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = romanticism
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				OR = {
+					is_building_type = building_art_academy
+					is_building_type = building_paper_mill
+				}
+				level >= 3
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_art_academy_throughput_add = 0.15
+		country_society_tech_research_speed_mult = 0.10
+		country_prestige_mult = 0.02
+	}
+
+	ai_will_do = {
+		has_technology_researched = romanticism
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_art_academy = {
+			level = 3
+			state_trigger = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+# Cia. Hering (Blumenau / Santa Catarina — industria textil ligada a imigracao alema — V16)
+company_brz_hering = {
+	icon = "gfx/interface/icons/company_icons/brz_company_hering.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_SANTA_CATARINA }
+
+	building_types = {
+		building_textile_mill
+	}
+
+	extension_building_types = {
+		building_cotton_plantation
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_malhas_hering
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				state_region = s:STATE_SANTA_CATARINA
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = lathe
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_textile_mill
+				level >= 4
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_textile_mill_throughput_add = 0.15
+		state_migration_pull_mult = 0.10
+	}
+
+	ai_will_do = {
+		has_technology_researched = lathe
+		any_scope_state = {
+			state_region = s:STATE_SANTA_CATARINA
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_textile_mill = {
+			level = 4
+			state_trigger = {
+				state_region = s:STATE_SANTA_CATARINA
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+# Fabrica de Vidros e Cristais Esberard (Rio de Janeiro, 1882 — V16)
+company_brz_esberard = {
+	icon = "gfx/interface/icons/company_icons/brz_company_esberard.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_RIO_DE_JANEIRO }
+
+	building_types = {
+		building_glassworks
+	}
+
+	extension_building_types = {
+		building_lead_mine
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_cristais_esberard
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = crystal_glass
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_glassworks
+				level >= 4
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_glassworks_throughput_add = 0.15
+		state_standard_of_living_add = 0.4
+	}
+
+	ai_will_do = {
+		has_technology_researched = crystal_glass
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_glassworks = {
+			level = 4
+			state_trigger = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+# Industrias Reunidas Francisco Matarazzo — IRFM (Sao Paulo, 1890-1911 — V18)
+company_brz_matarazzo = {
+	icon = "gfx/interface/icons/company_icons/brz_company_matarazzo.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_SAO_PAULO }
+
+	building_types = {
+		building_food_industry
+		building_chemical_plant
+		building_sugar_plantation
+	}
+
+	extension_building_types = {
+		building_textile_mill
+		building_paper_mill
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_alimentos_matarazzo
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				state_region = s:STATE_SAO_PAULO
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = pasteurization
+		any_scope_state = {
+			state_region = s:STATE_SAO_PAULO
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_food_industry
+				level >= 4
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_food_industry_throughput_add = 0.15
+		building_chemical_plant_throughput_add = 0.10
+		state_construction_mult = 0.05
+	}
+
+	ai_will_do = {
+		has_technology_researched = pasteurization
+		any_scope_state = {
+			state_region = s:STATE_SAO_PAULO
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_food_industry = {
+			level = 4
+			state_trigger = {
+				state_region = s:STATE_SAO_PAULO
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 4
+	}
+}
+
+# Companhia Antarctica Paulista (Sao Paulo, 1885 — V18)
+company_brz_antarctica = {
+	icon = "gfx/interface/icons/company_icons/brz_company_antarctica.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_SAO_PAULO }
+
+	building_types = {
+		building_food_industry
+		building_glassworks
+	}
+
+	extension_building_types = {
+		building_sugar_plantation
+		building_wheat_farm
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_cerveja_antarctica
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				state_region = s:STATE_SAO_PAULO
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = pasteurization
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_food_industry
+				level >= 4
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_food_industry_throughput_add = 0.15
+		state_standard_of_living_add = 0.5
+	}
+
+	ai_will_do = {
+		has_technology_researched = pasteurization
+		any_scope_state = {
+			state_region = s:STATE_SAO_PAULO
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_food_industry = {
+			level = 4
+			state_trigger = {
+				state_region = s:STATE_SAO_PAULO
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+# Oficinas Aeronauticas do Galeao — Legado Santos-Dumont (Rio de Janeiro — V18)
+company_brz_aviacao_galeao = {
+	icon = "gfx/interface/icons/company_icons/brz_company_aviacao_galeao.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_RIO_DE_JANEIRO }
+
+	building_types = {
+		building_automotive_industry
+	}
+
+	extension_building_types = {
+		building_motor_industry
+		building_rubber_plantation
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_avioes_galeao
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = military_aviation
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_automotive_industry
+				level >= 3
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_automotive_industry_throughput_add = 0.15
+		country_military_tech_research_speed_mult = 0.10
+		country_prestige_mult = 0.02
+	}
+
+	ai_will_do = {
+		has_technology_researched = military_aviation
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_automotive_industry = {
+			level = 3
+			state_trigger = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 4
+	}
+}
+
+# Industrias Eletricas & Radio Nacional — Legado Landell & Roquette-Pinto (Rio de Janeiro — V18)
+company_brz_radio_nacional = {
+	icon = "gfx/interface/icons/company_icons/brz_company_radio_nacional.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_RIO_DE_JANEIRO }
+
+	building_types = {
+		building_electrics_industry
+	}
+
+	extension_building_types = {
+		building_power_plant
+	}
+
+	possible_prestige_goods = {
+		prestige_good_brz_radios_landell
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_brazil
+	}
+
+	attainable = {
+		hidden_trigger = {
+			any_scope_state = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = radio
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_electrics_industry
+				level >= 3
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_electrics_industry_throughput_add = 0.15
+		country_society_tech_research_speed_mult = 0.10
+		country_weekly_innovation_add = 5
+	}
+
+	ai_will_do = {
+		has_technology_researched = radio
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_electrics_industry = {
+			level = 3
+			state_trigger = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 4
+	}
+}

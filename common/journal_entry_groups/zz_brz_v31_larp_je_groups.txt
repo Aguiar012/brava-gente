@@ -1,0 +1,7 @@
+﻿# 5o Grupo de Entradas de Diario do Brasil (Hegemonia Continental V31)
+
+je_group_brz_hegemonia = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_brz_hegemonia.dds"
+	themed = yes
+}

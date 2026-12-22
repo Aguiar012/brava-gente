@@ -1,0 +1,29 @@
+﻿l_braz_por:
+ # Regras de Jogo V35-V36
+ rule_brz_v35_balance_mode: "Brasil: Modo de Balanceamento"
+ setting_brz_v35_balance_historic: "Histórico Equilibrado"
+ setting_brz_v35_balance_historic_desc: "Equilibra o Brasil exclusivamente pelos dados históricos reais do país em 1836–1936 (população, terras aráveis, recursos minerais e leis), sem aplicar penalidades negativas artificiais."
+ setting_brz_v35_balance_colossus: "Colosso do Sul — Modo Buffado"
+ setting_brz_v35_balance_colossus_desc: "Concede ao Brasil um impulso administrativo, financeiro e de construção desde 1836, liberando todo o potencial expansionista e industrial do mod."
+
+ rule_brz_v35_regional_revolts: "Brasil: Revoltas Regionais Históricas"
+ setting_brz_v35_revolts_historic: "Ativadas (Históricas)"
+ setting_brz_v35_revolts_historic_desc: "Habilita a cadeia de revoltas provinciais históricas do Brasil (Sabinada, Balaiada, República Juliana, Revolução Praieira e Canudos) com impacto político e agitação regional."
+ setting_brz_v35_revolts_armed: "Revoltas Armadas no Mapa"
+ setting_brz_v35_revolts_armed_desc: "Habilita a cadeia de revoltas provinciais históricas com possibilidade de secessão armada e guerra civil real no mapa caso o governo escolha a repressão dura."
+ setting_brz_v35_revolts_off: "Desativadas"
+ setting_brz_v35_revolts_off_desc: "Desativa os eventos de revoltas regionais históricas adicionais da versão V35, mantendo apenas os conflitos padrão do jogo e da Regência."
+
+ # Modificador de Balanceamento V35-V36
+ brz_v35_mod_colosso_buffado: "Colosso do Sul — Impulso Nacional"
+
+ # Monumentos Históricos V35
+ building_brz_ouro_preto: "Conjunto Histórico de Ouro Preto"
+ brz_ouro_preto_can_build_tt: "Libere pelo evento #bold Patrimônio Barroco de Ouro Preto#! ou após #v 1845#! com #bold Romantismo#! pesquisado"
+ pmg_base_building_brz_ouro_preto: "Patrimônio Barroco e Arcadismo Mineiro"
+ pm_base_building_brz_ouro_preto: "Santuário Barroco & Ateliês de Aleijadinho"
+
+ building_brz_bondinho_rio: "Bondinho do Pão de Açúcar"
+ brz_bondinho_rio_can_build_tt: "Libere pelo evento #bold Bondinho do Pão de Açúcar#! ou a partir de #v 1912#! com #bold Geração Elétrica#! pesquisada"
+ pmg_base_building_brz_bondinho_rio: "Teleférico da Urca e Pão de Açúcar"
+ pm_base_building_brz_bondinho_rio: "Cabines Elétricas Panorâmicas"

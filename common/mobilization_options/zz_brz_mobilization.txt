@@ -1,0 +1,141 @@
+﻿# Doutrinas de Mobilizacao Militares Exclusivas do Brasil (V17)
+
+mobilization_option_brz_voluntarios_patria = {
+	texture = "gfx/interface/icons/mobilization_options/luxurious_supplies.dds"
+
+	unlocking_technologies = {
+		nationalism
+	}
+
+	possible = {
+		c:BRZ ?= this
+		market ?= {
+			mg:sugar ?= {
+				has_potential_supply = yes
+			}
+		}
+	}
+
+	upkeep_modifier = {
+		goods_input_sugar_add = 1
+		goods_input_grain_add = 0.5
+	}
+
+	unit_modifier = {
+		unit_morale_recovery_mult = 0.12
+		military_formation_mobilization_speed_mult = 0.20
+	}
+
+	ai_weight = {
+		value = 2
+		if = {
+			limit = { c:BRZ ?= this }
+			add = 3
+		}
+	}
+
+	group = supplements
+}
+
+mobilization_option_brz_saude_oswaldo_cruz = {
+	texture = "gfx/interface/icons/mobilization_options/field_hospitals.dds"
+
+	unlocking_technologies = {
+		pharmaceuticals
+	}
+
+	possible = {
+		c:BRZ ?= this
+		NOT = { scope:military_formation = { has_mobilization_option = mobilization_option:mobilization_option_first_aid } }
+		NOT = { scope:military_formation = { has_mobilization_option = mobilization_option:mobilization_option_field_hospitals } }
+		market ?= {
+			mg:tools ?= {
+				has_potential_supply = yes
+			}
+		}
+	}
+
+	on_activate_while_mobilized = {
+		custom_tooltip = {
+			text = mobilization_option_it_hurts_organization_to_add_medic_support_tt
+			add_organization = {
+				value = organization
+				multiply = -0.20
+			}
+		}
+	}
+
+	on_deactivate = {
+		custom_tooltip = {
+			text = mobilization_option_it_hurts_morale_and_organization_when_you_remove_medic_support_tt
+			every_combat_unit = {
+				add_morale = {
+					value = morale
+					multiply = -0.4
+				}
+			}
+			add_organization = {
+				value = organization
+				multiply = -0.20
+			}
+		}
+	}
+
+	upkeep_modifier = {
+		goods_input_tools_add = 1
+		goods_input_paper_add = 1
+	}
+
+	unit_modifier = {
+		unit_recovery_rate_add = 0.25
+		military_formation_attrition_risk_mult = -0.25
+	}
+
+	ai_weight = {
+		value = 3
+		if = {
+			limit = { c:BRZ ?= this }
+			add = 5
+		}
+	}
+
+	group = medic_support
+}
+
+mobilization_option_brz_selva_fronteira = {
+	texture = "gfx/interface/icons/mobilization_options/forced_march.dds"
+
+	unlocking_technologies = {
+		general_staff
+	}
+
+	possible = {
+		c:BRZ ?= this
+		market ?= {
+			mg:small_arms ?= {
+				has_potential_supply = yes
+			}
+		}
+	}
+
+	upkeep_modifier = {
+		goods_input_small_arms_add = 0.5
+		goods_input_tobacco_add = 0.5
+	}
+
+	unit_modifier = {
+		unit_defense_mult = 0.08
+		unit_occupation_mult = 0.15
+		military_formation_attrition_risk_mult = -0.20
+	}
+
+	ai_weight = {
+		value = 2
+		if = {
+			limit = { c:BRZ ?= this }
+			add = 4
+		}
+	}
+
+	group = reconnaissance
+}

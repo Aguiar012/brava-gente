@@ -1,0 +1,34 @@
+﻿# Decisoes Culturais & Dinasticas V35 — Brasil
+
+brz_v35_pacto_dinastico_portugal = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v35_pacto_dinastico_done }
+		country_has_monarchy_law = yes
+		exists = c:POR
+	}
+
+	possible = {
+		country_has_monarchy_law = yes
+		is_at_war = no
+		bureaucracy >= 50
+		c:POR ?= {
+			country_has_monarchy_law = yes
+			relations:root >= 50
+			NOT = { has_war_with = root }
+			OR = {
+				is_subject = no
+				is_subject_of = root
+			}
+		}
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v35_pacto_dinastico_done value = yes }
+		trigger_event = { id = brz_v35_cult.8 popup = yes }
+	}
+
+	ai_chance = {
+		value = 35
+	}
+}

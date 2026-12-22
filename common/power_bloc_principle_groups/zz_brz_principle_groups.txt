@@ -1,0 +1,18 @@
+﻿# Grupo de Principio de Bloco de Poder exclusivo do Brasil: Liga Cientifica & Dreno de Cerebros (V14)
+
+principle_group_brz_liga_cientifica = {
+	levels = {
+		principle_brz_liga_cientifica_1
+		principle_brz_liga_cientifica_2
+		principle_brz_liga_cientifica_3
+	}
+}
+
+# V17: Pacto do Cone Sul & Integracao Continental (Pacto ABC / Rio Branco)
+principle_group_brz_pacto_abc = {
+	levels = {
+		principle_brz_pacto_abc_1
+		principle_brz_pacto_abc_2
+		principle_brz_pacto_abc_3
+	}
+}

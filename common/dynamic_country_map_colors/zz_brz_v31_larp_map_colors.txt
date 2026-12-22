@@ -1,0 +1,19 @@
+﻿brz_map_color_ursal = {
+	color = "brz_ursal_crimson"
+	possible = {
+		exists = c:BRZ
+		c:BRZ ?= THIS
+		has_variable = brz_v31_ursal_proclaimed
+		has_law_or_variant = law_type:law_council_republic
+	}
+}
+
+brz_map_color_coroa_atlantico = {
+	color = "brz_atlantic_royal_purple"
+	possible = {
+		exists = c:BRZ
+		c:BRZ ?= THIS
+		has_variable = brz_v31_coroa_atlantico
+		country_has_monarchy_law = yes
+	}
+}

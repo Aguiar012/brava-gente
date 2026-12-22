@@ -1,0 +1,653 @@
+﻿# Barras de progresso dos Diarios unificados do Brasil (sem erros de variante)
+
+brz_industrializacao_progress_bar = {
+	name = "brz_industrializacao_progress_bar"
+	desc = "brz_industrializacao_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = banking
+				}
+			}
+			add = {
+				desc = "brz_bar_banking_tt"
+				value = 0.30
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = railways
+				}
+			}
+			add = {
+				desc = "brz_bar_railways_tech_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					any_scope_state = {
+						OR = {
+							state_region = s:STATE_RIO_DE_JANEIRO
+							state_region = s:STATE_SAO_PAULO
+							state_region = s:STATE_MINAS_GERAIS
+						}
+						has_building = building_railway
+					}
+				}
+			}
+			add = {
+				desc = "brz_bar_core_railways_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					any_scope_state = {
+						region = sr:region_brazil
+						is_incorporated = yes
+						any_scope_building = {
+							OR = {
+								is_building_type = building_iron_mine
+								is_building_type = building_steel_mill
+								is_building_type = building_tooling_workshop
+							}
+							level >= 5
+						}
+						count >= 2
+					}
+				}
+			}
+			add = {
+				desc = "brz_bar_heavy_industry_tt"
+				value = 0.65
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_slavery_banned
+				}
+			}
+			add = {
+				desc = "brz_bar_free_labor_tt"
+				value = 0.60
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_law = law_type:law_brz_desenvolvimentismo
+				}
+			}
+			add = {
+				desc = "brz_bar_pib_desenvolvimentismo_tt"
+				value = 0.50
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					any_company = {
+						company_is_prosperous = yes
+					}
+				}
+			}
+			add = {
+				desc = "brz_bar_prosperous_company_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_slave_trade
+				}
+			}
+			subtract = {
+				desc = "brz_bar_slave_trade_drag_tt"
+				value = 0.25
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					in_default = yes
+				}
+			}
+			subtract = {
+				desc = "brz_bar_default_drag_tt"
+				value = 2.00
+			}
+		}
+	}
+
+	start_value = 5
+	min_value = 0
+	max_value = 100
+}
+
+brz_ensino_superior_progress_bar = {
+	name = "brz_ensino_superior_progress_bar"
+	desc = "brz_ensino_superior_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = empiricism
+				}
+			}
+			add = {
+				desc = "brz_bar_edu_empiricism_tt"
+				value = 0.30
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = dialectics
+				}
+			}
+			add = {
+				desc = "brz_bar_edu_dialectics_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = pharmaceuticals
+				}
+			}
+			add = {
+				desc = "brz_bar_edu_pharma_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					OR = {
+						has_law_or_variant = law_type:law_public_schools
+						has_law_or_variant = law_type:law_private_schools
+						has_law = law_type:law_brz_cotas_educacionais
+						has_law = law_type:law_brz_ensino_tecnico_industrial
+					}
+				}
+			}
+			add = {
+				desc = "brz_bar_edu_schools_law_tt"
+				value = 0.55
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					any_scope_state = {
+						region = sr:region_brazil
+						is_incorporated = yes
+						any_scope_building = {
+							is_building_type = building_university
+							level >= 2
+						}
+						count >= 3
+					}
+				}
+			}
+			add = {
+				desc = "brz_bar_edu_uni_network_tt"
+				value = 0.65
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					any_scope_state = {
+						state_region = s:STATE_SAO_PAULO
+						is_incorporated = yes
+						any_scope_building = {
+							is_building_type = building_university
+							level >= 5
+						}
+					}
+				}
+			}
+			add = {
+				desc = "brz_bar_edu_sp_hub_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_no_schools
+				}
+			}
+			subtract = {
+				desc = "brz_bar_edu_no_schools_drag_tt"
+				value = 0.25
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_slave_trade
+				}
+			}
+			subtract = {
+				desc = "brz_bar_edu_slave_drag_tt"
+				value = 0.30
+			}
+		}
+	}
+
+	start_value = 10
+	min_value = 0
+	max_value = 100
+}
+
+brz_integracao_progress_bar = {
+	name = "brz_integracao_progress_bar"
+	desc = "brz_integracao_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				owner = {
+					any_scope_state = {
+						state_region = s:STATE_AMAZONAS
+						is_incorporated = yes
+					}
+					any_scope_state = {
+						state_region = s:STATE_PARA
+						is_incorporated = yes
+					}
+				}
+			}
+			add = {
+				desc = "brz_bar_int_amazonas_para_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					any_scope_state = {
+						state_region = s:STATE_MATO_GROSSO
+						is_incorporated = yes
+					}
+					any_scope_state = {
+						state_region = s:STATE_GOIAS
+						is_incorporated = yes
+					}
+				}
+			}
+			add = {
+				desc = "brz_bar_int_centro_oeste_tt"
+				value = 0.40
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					any_scope_state = {
+						OR = {
+							state_region = s:STATE_AMAZONAS
+							state_region = s:STATE_PARA
+							state_region = s:STATE_MATO_GROSSO
+							state_region = s:STATE_GOIAS
+							state_region = s:STATE_BAHIA
+							state_region = s:STATE_PERNAMBUCO
+						}
+						is_incorporated = yes
+						has_building = building_railway
+						count >= 2
+					}
+				}
+			}
+			add = {
+				desc = "brz_bar_int_interior_rail_tt"
+				value = 0.50
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_variable = brz_navegacao_fluvial_done
+				}
+			}
+			add = {
+				desc = "brz_bar_int_navegacao_tt"
+				value = 0.40
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_variable = brz_comissao_rondon_done
+				}
+			}
+			add = {
+				desc = "brz_bar_int_rondon_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_variable = brz_angiquinho_done
+				}
+			}
+			add = {
+				desc = "brz_bar_int_angiquinho_tt"
+				value = 0.40
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_variable = brz_marcha_oeste_done
+				}
+			}
+			add = {
+				desc = "brz_bar_int_marcha_oeste_tt"
+				value = 0.50
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					in_default = yes
+				}
+			}
+			subtract = {
+				desc = "brz_bar_int_default_drag_tt"
+				value = 1.50
+			}
+		}
+	}
+
+	start_value = 5
+	min_value = 0
+	max_value = 100
+}
+
+# V19: Barra de Progresso — Diplomacia de Rio Branco & Fronteiras do Brasil
+brz_diplomacia_progress_bar = {
+	name = "brz_diplomacia_progress_bar"
+	desc = "brz_diplomacia_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = nationalism
+				}
+			}
+			add = {
+				desc = "brz_bar_dip_nationalism_tt"
+				value = 0.35
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = multilateral_alliances
+				}
+			}
+			add = {
+				desc = "brz_bar_dip_multilateral_tt"
+				value = 0.50
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					country_rank >= rank_value:major_power
+				}
+			}
+			add = {
+				desc = "brz_bar_dip_major_power_tt"
+				value = 0.55
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					navy_size >= 25
+				}
+			}
+			add = {
+				desc = "brz_bar_dip_navy_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_variable = brz_questao_palmas_done
+				}
+			}
+			add = {
+				desc = "brz_bar_dip_palmas_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_variable = brz_questao_amapa_done
+				}
+			}
+			add = {
+				desc = "brz_bar_dip_amapa_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_variable = brz_pacto_abc_done
+				}
+			}
+			add = {
+				desc = "brz_bar_dip_abc_tt"
+				value = 0.50
+			}
+		}
+	}
+
+	start_value = 5
+	min_value = 0
+	max_value = 100
+}
+
+# V19: Barra de Progresso — Alma do Brasil Moderno (Cultura, Radio, Futebol & Cidadania)
+brz_brasilidade_progress_bar = {
+	name = "brz_brasilidade_progress_bar"
+	desc = "brz_brasilidade_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = realism
+				}
+			}
+			add = {
+				desc = "brz_bar_cult_realism_tt"
+				value = 0.35
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = organized_sports
+				}
+			}
+			add = {
+				desc = "brz_bar_cult_sports_tt"
+				value = 0.35
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = radio
+				}
+			}
+			add = {
+				desc = "brz_bar_cult_radio_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = feminism
+				}
+			}
+			add = {
+				desc = "brz_bar_cult_feminism_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_slavery_banned
+				}
+			}
+			add = {
+				desc = "brz_bar_cult_free_citizens_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					any_scope_state = {
+						region = sr:region_brazil
+						is_incorporated = yes
+						any_scope_building = {
+							is_building_type = building_art_academy
+							level >= 3
+						}
+					}
+				}
+			}
+			add = {
+				desc = "brz_bar_cult_arts_hub_tt"
+				value = 0.50
+			}
+		}
+	}
+
+	start_value = 5
+	min_value = 0
+	max_value = 100
+}
+
+# V25: Barra de Progresso #6 — Soberania do Atlantico Sul (Armada & Exercito Moderno)
+brz_armada_progress_bar = {
+	name = "brz_armada_progress_bar"
+	desc = "brz_armada_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				owner = {
+					navy_size >= 25
+				}
+			}
+			add = {
+				desc = "brz_bar_mil_navy_size_tt"
+				value = 0.55
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					army_size >= 40
+				}
+			}
+			add = {
+				desc = "brz_bar_mil_army_size_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = ironclad_tech
+				}
+			}
+			add = {
+				desc = "brz_bar_mil_ironclads_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_technology_researched = dreadnought_tech
+				}
+			}
+			add = {
+				desc = "brz_bar_mil_dreadnought_tt"
+				value = 0.65
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_professional_army
+				}
+			}
+			add = {
+				desc = "brz_bar_mil_professional_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					any_scope_state = {
+						region = sr:region_brazil
+						is_incorporated = yes
+						any_scope_building = {
+							is_building_type = building_arms_industry
+							level >= 3
+						}
+					}
+				}
+			}
+			add = {
+				desc = "brz_bar_mil_arsenal_tt"
+				value = 0.50
+			}
+		}
+	}
+
+	start_value = 10
+	min_value = 0
+	max_value = 100
+}

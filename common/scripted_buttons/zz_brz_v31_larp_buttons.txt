@@ -1,0 +1,113 @@
+﻿# Botoes Scriptados V31 — Pacifico & Doutrina do Sul
+
+brz_btn_v31_marcha_pacifico = {
+	name = "brz_btn_v31_marcha_pacifico"
+	desc = "brz_btn_v31_marcha_pacifico_desc"
+
+	visible = {
+		NOT = { has_variable = brz_v31_marcha_pacifico_done }
+		OR = {
+			has_variable = brz_bioceanico_taken
+			has_variable = brz_cone_sul_claimed
+		}
+	}
+
+	possible = {
+		country_rank >= rank_value:major_power
+		bureaucracy >= 150
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_v31_marcha_pacifico_done
+			value = yes
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 12 name = brz_integracao_progress_bar }
+		}
+		trigger_event = { id = brz_v31_larp.9 popup = yes }
+	}
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_v31_patrulha_hemisferica = {
+	name = "brz_btn_v31_patrulha_hemisferica"
+	desc = "brz_btn_v31_patrulha_hemisferica_desc"
+
+	visible = {
+		NOT = { has_variable = brz_v31_patrulha_hemisferica_done }
+	}
+
+	possible = {
+		navy_size >= 30
+		bureaucracy >= 150
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_v31_patrulha_hemisferica_done
+			value = yes
+		}
+		add_modifier = {
+			name = brz_mod_v31_patrulha_hemisferica
+			days = long_modifier_time
+		}
+		je:je_brz_doutrina_do_sul ?= {
+			add_progress = { value = 15 name = brz_v31_doutrina_sul_bar }
+		}
+	}
+
+	ai_chance = {
+		value = 15
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_v31_farol_abolicionista = {
+	name = "brz_btn_v31_farol_abolicionista"
+	desc = "brz_btn_v31_farol_abolicionista_desc"
+
+	visible = {
+		NOT = { has_variable = brz_v31_farol_abolicionista_done }
+		has_law_or_variant = law_type:law_slavery_banned
+		exists = c:USA
+		c:USA = {
+			NOT = { has_law_or_variant = law_type:law_slavery_banned }
+		}
+	}
+
+	possible = {
+		has_law_or_variant = law_type:law_slavery_banned
+		bureaucracy >= 100
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_v31_farol_abolicionista_done
+			value = yes
+		}
+		if = {
+			limit = { NOT = { has_variable = brz_v31_larp_15_fired } }
+			trigger_event = { id = brz_v31_larp.15 popup = yes }
+		}
+		else = {
+			je:je_brz_doutrina_do_sul ?= {
+				add_progress = { value = 15 name = brz_v31_doutrina_sul_bar }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 20
+	}
+}

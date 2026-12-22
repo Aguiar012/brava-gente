@@ -1,0 +1,5 @@
+﻿colors = {
+	brz_imperial_gold = hsv360 { 42 78 74 }
+	brz_colosso_azure = hsv360 { 198 76 62 }
+	brz_steel_cobalt = hsv360 { 222 68 46 }
+}

@@ -1,0 +1,93 @@
+﻿# Barra de Progresso #7 — Doutrina do Sul vs. Doutrina Monroe (V31)
+
+brz_v31_doutrina_sul_bar = {
+	name = "brz_v31_doutrina_sul_bar"
+	desc = "brz_v31_doutrina_sul_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				owner = {
+					country_rank >= rank_value:great_power
+				}
+			}
+			add = {
+				desc = "brz_v31_bar_great_power_tt"
+				value = 0.65
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					exists = c:USA
+					prestige > c:USA.prestige
+				}
+			}
+			add = {
+				desc = "brz_v31_bar_prestige_usa_tt"
+				value = 0.85
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					navy_size >= 40
+				}
+			}
+			add = {
+				desc = "brz_v31_bar_navy_hemispheric_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_slavery_banned
+				}
+			}
+			add = {
+				desc = "brz_v31_bar_abolition_beacon_tt"
+				value = 0.40
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_variable = brz_v31_patrulha_hemisferica_done
+				}
+			}
+			add = {
+				desc = "brz_v31_bar_patrulha_tt"
+				value = 0.45
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_variable = brz_v31_farol_abolicionista_done
+				}
+			}
+			add = {
+				desc = "brz_v31_bar_farol_tt"
+				value = 0.50
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					in_default = yes
+				}
+			}
+			subtract = {
+				desc = "brz_v31_bar_default_drag_tt"
+				value = 1.50
+			}
+		}
+	}
+
+	start_value = 10
+	min_value = 0
+	max_value = 100
+}

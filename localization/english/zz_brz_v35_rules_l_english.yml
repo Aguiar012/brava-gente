@@ -1,0 +1,29 @@
+﻿l_english:
+ # Game Rules V35-V36
+ rule_brz_v35_balance_mode: "Brazil: Balance Mode"
+ setting_brz_v35_balance_historic: "Historic Balance"
+ setting_brz_v35_balance_historic_desc: "Balances Brazil purely through authentic 1836–1936 historical country data (population, arable land, mineral deposits, and laws), with zero artificial negative penalty modifiers."
+ setting_brz_v35_balance_colossus: "Colossus of the South — Buffed Mode"
+ setting_brz_v35_balance_colossus_desc: "Grants Brazil an administrative, financial, and construction boost from 1836 onward, unleashing the mod's full industrial and expansionist potential."
+
+ rule_brz_v35_regional_revolts: "Brazil: Historical Regional Revolts"
+ setting_brz_v35_revolts_historic: "Enabled (Historical)"
+ setting_brz_v35_revolts_historic_desc: "Enables Brazil's historical provincial revolts chain (Sabinada, Balaiada, Juliana Republic, Praieira Revolt, and Canudos) through political unrest and regional modifiers."
+ setting_brz_v35_revolts_armed: "Armed Revolts on the Map"
+ setting_brz_v35_revolts_armed_desc: "Enables Brazil's historical provincial revolts chain with real armed secession and civil war on the map if the government chooses harsh military suppression."
+ setting_brz_v35_revolts_off: "Disabled"
+ setting_brz_v35_revolts_off_desc: "Disables the additional V35 historical regional revolt events, keeping only vanilla and Regency-era conflicts."
+
+ # Balance Modifier V35-V36
+ brz_v35_mod_colosso_buffado: "Colossus of the South — National Surge"
+
+ # Historical Monuments V35
+ building_brz_ouro_preto: "Historic Ensemble of Ouro Preto"
+ brz_ouro_preto_can_build_tt: "Unlock via the #bold Baroque Heritage of Ouro Preto#! event or after #v 1845#! with #bold Romanticism#! researched"
+ pmg_base_building_brz_ouro_preto: "Baroque Heritage & Mineiro Arcadianism"
+ pm_base_building_brz_ouro_preto: "Baroque Sanctuary & Aleijadinho Workshops"
+
+ building_brz_bondinho_rio: "Sugarloaf Cable Car"
+ brz_bondinho_rio_can_build_tt: "Unlock via the #bold Sugarloaf Cable Car#! event or from #v 1912#! onward with #bold Electrical Generation#! researched"
+ pmg_base_building_brz_bondinho_rio: "Urca & Sugarloaf Aerial Tramway"
+ pm_base_building_brz_bondinho_rio: "Panoramic Electric Cable Cars"

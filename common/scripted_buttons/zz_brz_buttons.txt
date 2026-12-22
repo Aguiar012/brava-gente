@@ -1,0 +1,1334 @@
+﻿# Botoes interativos das Entradas de Diario brasileiras
+
+brz_btn_tarifa_alves_branco = {
+	name = "brz_btn_tarifa_alves_branco"
+	desc = "brz_btn_tarifa_alves_branco_desc"
+
+	visible = {
+		NOT = { has_variable = brz_tarifa_alves_branco_done }
+	}
+
+	possible = {
+		has_technology_researched = banking
+		bureaucracy >= 100
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_tarifa_alves_branco_done
+			value = yes
+		}
+		trigger_event = { id = brz_hist.1 popup = yes }
+	}
+
+	ai_chance = {
+		value = 15
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_ponta_da_areia = {
+	name = "brz_btn_ponta_da_areia"
+	desc = "brz_btn_ponta_da_areia_desc"
+
+	visible = {
+		NOT = { has_variable = brz_ponta_da_areia_done }
+	}
+
+	possible = {
+		has_technology_researched = railways
+		bureaucracy >= 150
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_ponta_da_areia_done
+			value = yes
+		}
+		trigger_event = { id = brz_hist.2 popup = yes }
+	}
+
+	ai_chance = {
+		value = 15
+		if = {
+			limit = {
+				OR = {
+					in_default = yes
+					is_at_war = yes
+				}
+			}
+			add = -50
+		}
+	}
+}
+
+brz_btn_escola_de_minas = {
+	name = "brz_btn_escola_de_minas"
+	desc = "brz_btn_escola_de_minas_desc"
+
+	visible = {
+		NOT = { has_variable = brz_escola_de_minas_done }
+	}
+
+	possible = {
+		has_technology_researched = atmospheric_engine
+		bureaucracy >= 150
+		any_scope_state = {
+			state_region = s:STATE_MINAS_GERAIS
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_escola_de_minas_done
+			value = yes
+		}
+		trigger_event = { id = brz_hist.3 popup = yes }
+	}
+
+	ai_chance = {
+		value = 15
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_navegacao_fluvial = {
+	name = "brz_btn_navegacao_fluvial"
+	desc = "brz_btn_navegacao_fluvial_desc"
+
+	visible = {
+		NOT = { has_variable = brz_navegacao_fluvial_done }
+	}
+
+	possible = {
+		has_technology_researched = paddle_steamer
+		bureaucracy >= 150
+		owns_entire_state_region = STATE_PARA
+		owns_entire_state_region = STATE_BAHIA
+		any_scope_state = {
+			state_region = s:STATE_AMAZONAS
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_navegacao_fluvial_done
+			value = yes
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 12 name = brz_integracao_progress_bar }
+		}
+		trigger_event = { id = brz_hist.13 popup = yes }
+	}
+
+	ai_chance = {
+		value = 15
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_comissao_rondon = {
+	name = "brz_btn_comissao_rondon"
+	desc = "brz_btn_comissao_rondon_desc"
+
+	visible = {
+		NOT = { has_variable = brz_comissao_rondon_done }
+	}
+
+	possible = {
+		has_technology_researched = electric_telegraph
+		has_technology_researched = railways
+		bureaucracy >= 150
+		any_scope_state = {
+			state_region = s:STATE_MATO_GROSSO
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_comissao_rondon_done
+			value = yes
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 12 name = brz_integracao_progress_bar }
+		}
+		trigger_event = { id = brz_hist.6 popup = yes }
+	}
+
+	ai_chance = {
+		value = 15
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_angiquinho = {
+	name = "brz_btn_angiquinho"
+	desc = "brz_btn_angiquinho_desc"
+
+	visible = {
+		NOT = { has_variable = brz_angiquinho_done }
+	}
+
+	possible = {
+		has_technology_researched = electrical_generation
+		bureaucracy >= 150
+		any_scope_state = {
+			state_region = s:STATE_PERNAMBUCO
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_angiquinho_done
+			value = yes
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 12 name = brz_integracao_progress_bar }
+		}
+		trigger_event = { id = brz_hist.7 popup = yes }
+	}
+
+	ai_chance = {
+		value = 15
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_marcha_oeste = {
+	name = "brz_btn_marcha_oeste"
+	desc = "brz_btn_marcha_oeste_desc"
+
+	visible = {
+		NOT = { has_variable = brz_marcha_oeste_done }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+		has_technology_researched = railways
+		bureaucracy >= 200
+		any_scope_state = {
+			state_region = s:STATE_GOIAS
+			is_incorporated = yes
+		}
+		any_scope_state = {
+			state_region = s:STATE_MATO_GROSSO
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_marcha_oeste_done
+			value = yes
+		}
+		je:je_brz_sertoes_fronteiras ?= {
+			add_progress = { value = 12 name = brz_integracao_progress_bar }
+		}
+		trigger_event = { id = brz_hist.11 popup = yes }
+	}
+
+	ai_chance = {
+		value = 15
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+# Botoes de Ensino Superior, Ciencia & USP
+brz_btn_academias_imperiais = {
+	name = "brz_btn_academias_imperiais"
+	desc = "brz_btn_academias_imperiais_desc"
+
+	visible = {
+		NOT = { has_variable = brz_academias_imperiais_done }
+	}
+
+	possible = {
+		has_technology_researched = empiricism
+		bureaucracy >= 100
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_academias_imperiais_done
+			value = yes
+		}
+		trigger_event = { id = brz_hist.14 popup = yes }
+	}
+
+	ai_chance = {
+		value = 15
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_manguinhos_butantan = {
+	name = "brz_btn_manguinhos_butantan"
+	desc = "brz_btn_manguinhos_butantan_desc"
+
+	visible = {
+		NOT = { has_variable = brz_manguinhos_done }
+	}
+
+	possible = {
+		OR = {
+			has_technology_researched = pharmaceuticals
+			has_technology_researched = modern_sewerage
+		}
+		bureaucracy >= 150
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+			has_building = building_university
+		}
+		any_scope_state = {
+			state_region = s:STATE_SAO_PAULO
+			is_incorporated = yes
+			has_building = building_university
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_manguinhos_done
+			value = yes
+		}
+		trigger_event = { id = brz_hist.15 popup = yes }
+	}
+
+	ai_chance = {
+		value = 15
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_universidade_rio = {
+	name = "brz_btn_universidade_rio"
+	desc = "brz_btn_universidade_rio_desc"
+
+	visible = {
+		NOT = { has_variable = brz_ufrj_done }
+	}
+
+	possible = {
+		has_technology_researched = dialectics
+		bureaucracy >= 150
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_university
+				level >= 3
+			}
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_ufrj_done
+			value = yes
+		}
+		trigger_event = { id = brz_hist.17 popup = yes }
+	}
+
+	ai_chance = {
+		value = 15
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_fundar_usp = {
+	name = "brz_btn_fundar_usp"
+	desc = "brz_btn_fundar_usp_desc"
+
+	visible = {
+		NOT = { has_variable = brz_usp_founded_done }
+	}
+
+	possible = {
+		has_technology_researched = dialectics
+		NOT = { has_law_or_variant = law_type:law_slave_trade }
+		bureaucracy >= 200
+		any_scope_state = {
+			state_region = s:STATE_SAO_PAULO
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_university
+				level >= 5
+			}
+		}
+		OR = {
+			has_technology_researched = philosophical_pragmatism
+			AND = {
+				has_variable = brz_academias_imperiais_done
+				has_variable = brz_manguinhos_done
+			}
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_usp_founded_done
+			value = yes
+		}
+		trigger_event = { id = brz_hist.18 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+# Botoes de LARP & Destino Continental (V4)
+brz_btn_reivindicar_cisplatina = {
+	name = "brz_btn_reivindicar_cisplatina"
+	desc = "brz_btn_reivindicar_cisplatina_desc"
+
+	visible = {
+		NOT = { has_variable = brz_cisplatina_claimed }
+	}
+
+	possible = {
+		army_size >= 15
+		bureaucracy >= 50
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_cisplatina_claimed
+			value = yes
+		}
+		s:STATE_URUGUAY = {
+			add_claim = root
+		}
+		add_modifier = {
+			name = brz_larp_marcha_prata
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:ARG }
+			change_relations = { country = c:ARG value = -30 }
+		}
+		if = {
+			limit = {
+				owns_entire_state_region = STATE_URUGUAY
+				exists = cu:uruguayan
+				NOT = { country_has_primary_culture = cu:uruguayan }
+			}
+			add_primary_culture = cu:uruguayan
+		}
+	}
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = { is_at_war = yes }
+			add = -20
+		}
+	}
+}
+
+brz_btn_reivindicar_cone_sul = {
+	name = "brz_btn_reivindicar_cone_sul"
+	desc = "brz_btn_reivindicar_cone_sul_desc"
+
+	visible = {
+		NOT = { has_variable = brz_cone_sul_claimed }
+		OR = {
+			has_variable = brz_cisplatina_claimed
+			country_rank >= rank_value:major_power
+		}
+	}
+
+	possible = {
+		OR = {
+			owns_entire_state_region = STATE_URUGUAY
+			country_rank >= rank_value:major_power
+		}
+		bureaucracy >= 100
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_cone_sul_claimed
+			value = yes
+		}
+		s:STATE_BAJO_PARAGUAY = { add_claim = root }
+		s:STATE_ALTO_PARAGUAY = { add_claim = root }
+		s:STATE_CORRIENTES = { add_claim = root }
+		s:STATE_CHACO = { add_claim = root }
+		s:STATE_SANTA_CRUZ = { add_claim = root }
+		s:STATE_GUAYANA = { add_claim = root }
+		add_modifier = {
+			name = brz_larp_doutrina_continental
+		}
+		if = {
+			limit = { exists = c:ARG }
+			change_relations = { country = c:ARG value = -35 }
+		}
+	}
+
+	ai_chance = {
+		value = 2
+	}
+}
+
+brz_btn_missao_cruls_capital = {
+	name = "brz_btn_missao_cruls_capital"
+	desc = "brz_btn_missao_cruls_capital_desc"
+
+	visible = {
+		NOT = { has_variable = brz_capital_planalto_moved }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+		has_technology_researched = railways
+		any_scope_state = {
+			state_region = s:STATE_GOIAS
+			is_incorporated = yes
+		}
+		bureaucracy >= 100
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_capital_planalto_moved
+			value = yes
+		}
+		trigger_event = { id = brz_hist.20 popup = yes }
+	}
+
+	ai_chance = {
+		value = 10
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_dreadnoughts_minas_geraes = {
+	name = "brz_btn_dreadnoughts_minas_geraes"
+	desc = "brz_btn_dreadnoughts_minas_geraes_desc"
+
+	visible = {
+		NOT = { has_variable = brz_dreadnoughts_commissioned }
+		OR = {
+			has_technology_researched = ironclad_tech
+			has_technology_researched = pre_dreadnought_tech
+			has_technology_researched = dreadnought_tech
+		}
+	}
+
+	possible = {
+		navy_size >= 20
+		OR = {
+			has_technology_researched = ironclad_tech
+			has_technology_researched = pre_dreadnought_tech
+			has_technology_researched = dreadnought_tech
+		}
+		bureaucracy >= 100
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_dreadnoughts_commissioned
+			value = yes
+		}
+		add_modifier = {
+			name = brz_larp_dreadnoughts
+		}
+		if = {
+			limit = { exists = c:ARG }
+			change_relations = { country = c:ARG value = -20 }
+		}
+	}
+
+	ai_chance = {
+		value = 20
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_teatro_amazonas = {
+	name = "brz_btn_teatro_amazonas"
+	desc = "brz_btn_teatro_amazonas_desc"
+
+	visible = {
+		NOT = { has_variable = brz_teatro_amazonas_unlocked }
+	}
+
+	possible = {
+		has_technology_researched = realism
+		any_scope_state = {
+			state_region = s:STATE_AMAZONAS
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_teatro_amazonas_unlocked
+			value = yes
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_AMAZONAS }
+			if = {
+				limit = { NOT = { has_building = building_teatro_amazonas } }
+				start_building_construction = building_teatro_amazonas
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 20
+		if = {
+			limit = { in_default = yes }
+			add = -50
+		}
+	}
+}
+
+brz_btn_proclamar_grande_brasil = {
+	name = "brz_btn_proclamar_grande_brasil"
+	desc = "brz_btn_proclamar_grande_brasil_desc"
+
+	visible = {
+		NOT = { has_variable = brz_identidade_proclamada }
+	}
+
+	possible = {
+		OR = {
+			country_rank >= rank_value:major_power
+			owns_entire_state_region = STATE_URUGUAY
+			AND = {
+				has_variable = brz_cisplatina_claimed
+				has_variable = brz_capital_planalto_moved
+			}
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_identidade_proclamada
+			value = yes
+		}
+		trigger_event = { id = brz_hist.21 popup = yes }
+	}
+
+	ai_chance = {
+		value = 15
+	}
+}
+
+brz_btn_poder_moderador = {
+	name = "brz_btn_poder_moderador"
+	desc = "brz_btn_poder_moderador_desc"
+
+	visible = {
+		country_has_monarchy_law = yes
+		NOT = { has_variable = brz_poder_moderador_usado }
+	}
+
+	possible = {
+		country_has_monarchy_law = yes
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_poder_moderador_usado
+			value = yes
+		}
+		trigger_event = { id = brz_hist.22 popup = yes }
+	}
+
+	ai_chance = {
+		value = 10
+	}
+}
+
+# Botoes da Expansao Economica Brasileira (integrados a Era Maua)
+brz_btn_banco_do_brasil = {
+	name = "brz_btn_banco_do_brasil"
+	desc = "brz_btn_banco_do_brasil_desc"
+
+	visible = {
+		NOT = { has_variable = brz_banco_do_brasil_done }
+	}
+
+	possible = {
+		has_technology_researched = banking
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_banco_do_brasil_done
+			value = yes
+		}
+		trigger_event = { id = brz_hist.26 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_btn_convenio_taubate = {
+	name = "brz_btn_convenio_taubate"
+	desc = "brz_btn_convenio_taubate_desc"
+
+	visible = {
+		NOT = { has_variable = brz_convenio_taubate_done }
+	}
+
+	possible = {
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_coffee_plantation
+				level >= 8
+			}
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_convenio_taubate_done
+			value = yes
+		}
+		trigger_event = { id = brz_hist.27 popup = yes }
+	}
+
+	ai_chance = {
+		value = 20
+	}
+}
+
+brz_btn_polo_borracha = {
+	name = "brz_btn_polo_borracha"
+	desc = "brz_btn_polo_borracha_desc"
+
+	visible = {
+		NOT = { has_variable = brz_polo_borracha_done }
+	}
+
+	possible = {
+		has_technology_researched = rubber_mastication
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_AMAZONAS
+				state_region = s:STATE_PARA
+			}
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_polo_borracha_done
+			value = yes
+		}
+		add_modifier = {
+			name = brz_mod_boom_borracha
+			days = very_long_modifier_time
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+	}
+
+	ai_chance = {
+		value = 20
+	}
+}
+
+brz_btn_fundar_csn = {
+	name = "brz_btn_fundar_csn"
+	desc = "brz_btn_fundar_csn_desc"
+
+	visible = {
+		NOT = { has_variable = brz_csn_unlocked }
+	}
+
+	possible = {
+		has_technology_researched = bessemer_process
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+		any_scope_state = {
+			region = sr:region_brazil
+			is_incorporated = yes
+			any_scope_building = {
+				OR = {
+					is_building_type = building_iron_mine
+					is_building_type = building_steel_mill
+				}
+				level >= 5
+			}
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_csn_unlocked
+			value = yes
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			if = {
+				limit = { NOT = { has_building = building_csn_volta_redonda } }
+				start_building_construction = building_csn_volta_redonda
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 12 name = brz_industrializacao_progress_bar }
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_btn_projeto_itaipu = {
+	name = "brz_btn_projeto_itaipu"
+	desc = "brz_btn_projeto_itaipu_desc"
+
+	visible = {
+		NOT = { has_variable = brz_itaipu_unlocked }
+	}
+
+	possible = {
+		has_technology_researched = electrical_generation
+		any_scope_state = {
+			state_region = s:STATE_PARANA
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = brz_itaipu_unlocked
+			value = yes
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_PARANA }
+			if = {
+				limit = { NOT = { has_building = building_itaipu } }
+				start_building_construction = building_itaipu
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 12 name = brz_industrializacao_progress_bar }
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+# V18: Botoes de Monumentos — Castelo Mourisco de Manguinhos & Estacao da Luz
+brz_btn_castelo_manguinhos = {
+	name = "brz_btn_castelo_manguinhos"
+	desc = "brz_btn_castelo_manguinhos_desc"
+
+	visible = {
+		has_variable = brz_manguinhos_done
+		NOT = { has_variable = brz_castelo_manguinhos_started }
+	}
+
+	possible = {
+		has_technology_researched = pharmaceuticals
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = { name = brz_manguinhos_unlocked value = yes }
+		set_variable = { name = brz_castelo_manguinhos_started value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			if = {
+				limit = { NOT = { has_building = building_manguinhos } }
+				start_building_construction = building_manguinhos
+			}
+		}
+		je:je_brz_ensino_superior ?= {
+			add_progress = { value = 10 name = brz_ensino_superior_progress_bar }
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_btn_estacao_da_luz = {
+	name = "brz_btn_estacao_da_luz"
+	desc = "brz_btn_estacao_da_luz_desc"
+
+	visible = {
+		has_variable = brz_ponta_da_areia_done
+		NOT = { has_variable = brz_estacao_luz_started }
+	}
+
+	possible = {
+		has_technology_researched = railways
+		any_scope_state = {
+			state_region = s:STATE_SAO_PAULO
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_railway
+				level >= 2
+			}
+		}
+	}
+
+	effect = {
+		set_variable = { name = brz_estacao_luz_unlocked value = yes }
+		set_variable = { name = brz_estacao_luz_started value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_SAO_PAULO }
+			if = {
+				limit = { NOT = { has_building = building_estacao_da_luz } }
+				start_building_construction = building_estacao_da_luz
+			}
+		}
+		je:je_brz_era_maua ?= {
+			add_progress = { value = 10 name = brz_industrializacao_progress_bar }
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+# V19: Botoes da Diplomacia de Rio Branco & Fronteiras do Brasil
+brz_btn_questao_palmas = {
+	name = "brz_btn_questao_palmas"
+	desc = "brz_btn_questao_palmas_desc"
+
+	visible = {
+		NOT = { has_variable = brz_questao_palmas_done }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+		bureaucracy >= 100
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_PARANA
+				state_region = s:STATE_SANTA_CATARINA
+			}
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = { name = brz_questao_palmas_done value = yes }
+		trigger_event = { id = brz_hist.66 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_btn_questao_amapa = {
+	name = "brz_btn_questao_amapa"
+	desc = "brz_btn_questao_amapa_desc"
+
+	visible = {
+		NOT = { has_variable = brz_questao_amapa_done }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+		bureaucracy >= 100
+		any_scope_state = {
+			state_region = s:STATE_PARA
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = { name = brz_questao_amapa_done value = yes }
+		trigger_event = { id = brz_hist.67 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_btn_madeira_mamore = {
+	name = "brz_btn_madeira_mamore"
+	desc = "brz_btn_madeira_mamore_desc"
+
+	visible = {
+		NOT = { has_variable = brz_madeira_mamore_done }
+	}
+
+	possible = {
+		has_technology_researched = railways
+		has_technology_researched = quinine
+		bureaucracy >= 150
+		any_scope_state = {
+			state_region = s:STATE_AMAZONAS
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = { name = brz_madeira_mamore_done value = yes }
+		trigger_event = { id = brz_hist.69 popup = yes }
+	}
+
+	ai_chance = {
+		value = 20
+	}
+}
+
+brz_btn_pacto_abc = {
+	name = "brz_btn_pacto_abc"
+	desc = "brz_btn_pacto_abc_desc"
+
+	visible = {
+		NOT = { has_variable = brz_pacto_abc_done }
+	}
+
+	possible = {
+		OR = {
+			has_technology_researched = multilateral_alliances
+			country_rank >= rank_value:major_power
+		}
+		bureaucracy >= 150
+	}
+
+	effect = {
+		set_variable = { name = brz_pacto_abc_done value = yes }
+		trigger_event = { id = brz_hist.70 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+# V19: Botoes da Alma do Brasil Moderno (Cultura, Radio, Futebol & Cidadania)
+brz_btn_fundar_abl = {
+	name = "brz_btn_fundar_abl"
+	desc = "brz_btn_fundar_abl_desc"
+
+	visible = {
+		NOT = { has_variable = brz_abl_done }
+	}
+
+	possible = {
+		has_technology_researched = realism
+		bureaucracy >= 100
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = { name = brz_abl_done value = yes }
+		trigger_event = { id = brz_hist.72 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+brz_btn_samba_patrimonio = {
+	name = "brz_btn_samba_patrimonio"
+	desc = "brz_btn_samba_patrimonio_desc"
+
+	visible = {
+		NOT = { has_variable = brz_samba_done }
+	}
+
+	possible = {
+		has_law_or_variant = law_type:law_slavery_banned
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
+	}
+
+	effect = {
+		set_variable = { name = brz_samba_done value = yes }
+		trigger_event = { id = brz_hist.74 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_btn_radio_sociedade = {
+	name = "brz_btn_radio_sociedade"
+	desc = "brz_btn_radio_sociedade_desc"
+
+	visible = {
+		NOT = { has_variable = brz_radio_sociedade_done }
+	}
+
+	possible = {
+		OR = {
+			has_technology_researched = radio
+			has_technology_researched = electrical_capacitors
+		}
+		bureaucracy >= 100
+	}
+
+	effect = {
+		set_variable = { name = brz_radio_sociedade_done value = yes }
+		trigger_event = { id = brz_hist.73 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+brz_btn_resposta_historica = {
+	name = "brz_btn_resposta_historica"
+	desc = "brz_btn_resposta_historica_desc"
+
+	visible = {
+		NOT = { has_variable = brz_resposta_historica_done }
+	}
+
+	possible = {
+		has_technology_researched = organized_sports
+		has_law_or_variant = law_type:law_slavery_banned
+	}
+
+	effect = {
+		set_variable = { name = brz_resposta_historica_done value = yes }
+		trigger_event = { id = brz_hist.75 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+brz_btn_sufragio_feminino = {
+	name = "brz_btn_sufragio_feminino"
+	desc = "brz_btn_sufragio_feminino_desc"
+
+	visible = {
+		NOT = { has_variable = brz_sufragio_feminino_done }
+	}
+
+	possible = {
+		has_technology_researched = feminism
+		bureaucracy >= 100
+	}
+
+	effect = {
+		set_variable = { name = brz_sufragio_feminino_done value = yes }
+		trigger_event = { id = brz_hist.76 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_btn_pioneiros_educacao = {
+	name = "brz_btn_pioneiros_educacao"
+	desc = "brz_btn_pioneiros_educacao_desc"
+
+	visible = {
+		NOT = { has_variable = brz_pioneiros_educacao_done }
+	}
+
+	possible = {
+		has_technology_researched = dialectics
+		bureaucracy >= 100
+	}
+
+	effect = {
+		set_variable = { name = brz_pioneiros_educacao_done value = yes }
+		trigger_event = { id = brz_hist.77 popup = yes }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+# V25: 5 Botoes do Diario #6 — Soberania do Atlantico Sul (Armada & Exercito Moderno)
+brz_btn_arsenal_marinha = {
+	name = "brz_btn_arsenal_marinha"
+	desc = "brz_btn_arsenal_marinha_desc"
+
+	visible = {
+		NOT = { has_variable = brz_arsenal_marinha_done }
+	}
+
+	possible = {
+		has_technology_researched = ironclad_tech
+		bureaucracy >= 100
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+			has_building = building_shipyard
+		}
+	}
+
+	effect = {
+		set_variable = { name = brz_arsenal_marinha_done value = yes }
+		trigger_event = { id = brz_hist.121 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+brz_btn_escola_praia_vermelha = {
+	name = "brz_btn_escola_praia_vermelha"
+	desc = "brz_btn_escola_praia_vermelha_desc"
+
+	visible = {
+		NOT = { has_variable = brz_praia_vermelha_done }
+	}
+
+	possible = {
+		has_technology_researched = general_staff
+		bureaucracy >= 100
+	}
+
+	effect = {
+		set_variable = { name = brz_praia_vermelha_done value = yes }
+		trigger_event = { id = brz_hist.122 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+brz_btn_programa_naval_1904 = {
+	name = "brz_btn_programa_naval_1904"
+	desc = "brz_btn_programa_naval_1904_desc"
+
+	visible = {
+		NOT = { has_variable = brz_programa_naval_1904_done }
+	}
+
+	possible = {
+		has_technology_researched = dreadnought_tech
+		navy_size >= 25
+		bureaucracy >= 150
+	}
+
+	effect = {
+		set_variable = { name = brz_programa_naval_1904_done value = yes }
+		trigger_event = { id = brz_hist.123 popup = yes }
+	}
+
+	ai_chance = {
+		value = 35
+	}
+}
+
+brz_btn_reforma_hermes_exercito = {
+	name = "brz_btn_reforma_hermes_exercito"
+	desc = "brz_btn_reforma_hermes_exercito_desc"
+
+	visible = {
+		NOT = { has_variable = brz_reforma_hermes_done }
+	}
+
+	possible = {
+		has_technology_researched = trench_works
+		bureaucracy >= 120
+	}
+
+	effect = {
+		set_variable = { name = brz_reforma_hermes_done value = yes }
+		trigger_event = { id = brz_hist.124 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}
+
+brz_btn_aviacao_naval_galeao = {
+	name = "brz_btn_aviacao_naval_galeao"
+	desc = "brz_btn_aviacao_naval_galeao_desc"
+
+	visible = {
+		NOT = { has_variable = brz_aviacao_naval_done }
+	}
+
+	possible = {
+		has_technology_researched = military_aviation
+		bureaucracy >= 120
+	}
+
+	effect = {
+		set_variable = { name = brz_aviacao_naval_done value = yes }
+		trigger_event = { id = brz_hist.125 popup = yes }
+	}
+
+	ai_chance = {
+		value = 30
+	}
+}

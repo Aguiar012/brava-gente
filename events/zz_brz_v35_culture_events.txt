@@ -1,0 +1,676 @@
+﻿namespace = brz_v35_cult
+
+# ==============================================================================
+# 1. A Bola de Charles Miller (1880-1894)
+# ==============================================================================
+brz_v35_cult.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v35_cult.1.t
+	desc = brz_v35_cult.1.d
+	flavor = brz_v35_cult.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_futebol_charles_miller"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v35_cult_1_fired }
+		OR = {
+			game_date >= 1880.1.1
+			has_technology_researched = organized_sports
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_cult_1_fired value = yes }
+		set_variable = { name = brz_v35_futebol_cooldown years = 4 }
+		if = {
+			limit = {
+				NOT = { has_journal_entry = je_brz_v35_futebol_brasileiro }
+				NOT = { has_variable = brz_v35_futebol_campeao_1919 }
+			}
+			add_journal_entry = {
+				type = je_brz_v35_futebol_brasileiro
+			}
+		}
+		ig:ig_industrialists ?= {
+			save_scope_as = industrialists_ig
+		}
+		ig:ig_landowners ?= {
+			save_scope_as = landowners_ig
+		}
+		c:GBR ?= {
+			save_scope_as = gbr_scope
+		}
+	}
+
+	option = {
+		name = brz_v35_cult.1.a
+		default_option = yes
+		cu:brazilian ?= {
+			add_fervor = 10
+		}
+		add_modifier = {
+			name = brz_v35_mod_futebol_varzea
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.05
+			strata = lower
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v35_cult.1.b
+		add_modifier = {
+			name = brz_v35_mod_clubes_britanicos
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = {
+				country = c:GBR
+				value = 15
+			}
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = short_modifier_time
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ==============================================================================
+# 2. Febre nos Estadios
+# ==============================================================================
+brz_v35_cult.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v35_cult.2.t
+	desc = brz_v35_cult.2.d
+	flavor = brz_v35_cult.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_metropole_urbanizacao"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_variable = brz_v35_cult_1_fired
+		NOT = { has_variable = brz_v35_futebol_cooldown }
+		NOT = { has_variable = brz_v35_cult_2_fired }
+		OR = {
+			game_date >= 1898.1.1
+			has_technology_researched = organized_sports
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_cult_2_fired value = yes }
+		set_variable = { name = brz_v35_futebol_cooldown years = 4 }
+	}
+
+	option = {
+		name = brz_v35_cult.2.a
+		default_option = yes
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		add_modifier = {
+			name = brz_v35_mod_febre_estadios
+			days = long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.03
+			strata = lower
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v35_cult.2.b
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		add_modifier = {
+			name = brz_v35_mod_febre_estadios
+			days = long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.03
+			strata = middle
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ==============================================================================
+# 3. Campeonato Sul-Americano de 1919 — O Pais do Futebol
+# ==============================================================================
+brz_v35_cult.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v35_cult.3.t
+	desc = brz_v35_cult.3.d
+	flavor = brz_v35_cult.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_futebol_charles_miller"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		has_variable = brz_v35_cult_2_fired
+		NOT = { has_variable = brz_v35_futebol_cooldown }
+		NOT = { has_variable = brz_v35_cult_3_fired }
+		OR = {
+			game_date >= 1919.1.1
+			AND = {
+				game_date >= 1910.1.1
+				has_technology_researched = organized_sports
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_cult_3_fired value = yes }
+		c:URU ?= {
+			save_scope_as = uru_scope
+		}
+	}
+
+	option = {
+		name = brz_v35_cult.3.a
+		default_option = yes
+		set_variable = { name = brz_v35_futebol_campeao_1919 value = yes }
+		cu:brazilian ?= {
+			add_fervor = 8
+		}
+		add_loyalists = {
+			value = 0.05
+		}
+		add_modifier = {
+			name = brz_v35_mod_pais_do_futebol
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v35_cult.3.b
+		set_variable = { name = brz_v35_futebol_campeao_1919 value = yes }
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		add_modifier = {
+			name = brz_v35_mod_pais_do_futebol
+		}
+		if = {
+			limit = { exists = c:URU }
+			change_relations = {
+				country = c:URU
+				value = 15
+			}
+		}
+		if = {
+			limit = { exists = c:ARG }
+			change_relations = {
+				country = c:ARG
+				value = 10
+			}
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ==============================================================================
+# 4. Patrimonio Barroco de Ouro Preto (1845+)
+# ==============================================================================
+brz_v35_cult.4 = {
+	type = country_event
+	placement = scope:minas_gerais_scope
+
+	title = brz_v35_cult.4.t
+	desc = brz_v35_cult.4.d
+	flavor = brz_v35_cult.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_ouro_preto_barroco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v35_cult_4_fired }
+		game_date >= 1845.1.1
+		any_scope_state = {
+			state_region = s:STATE_MINAS_GERAIS
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_cult_4_fired value = yes }
+		set_variable = { name = brz_v35_ouro_preto_unlocked value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_MINAS_GERAIS }
+			save_scope_as = minas_gerais_scope
+		}
+	}
+
+	option = {
+		name = brz_v35_cult.4.a
+		default_option = yes
+		cu:brazilian ?= {
+			add_fervor = 4
+		}
+		add_modifier = {
+			name = brz_v35_mod_barroco_ouro_preto
+			days = very_long_modifier_time
+		}
+		custom_tooltip = brz_v35_ouro_preto_unlocked_tt
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v35_cult.4.b
+		cu:brazilian ?= {
+			add_fervor = 4
+		}
+		add_modifier = {
+			name = brz_v35_mod_barroco_ouro_preto
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.03
+			strata = middle
+		}
+		custom_tooltip = brz_v35_ouro_preto_unlocked_tt
+		ai_chance = { base = 25 }
+	}
+}
+
+# ==============================================================================
+# 5. Opera O Guarani no Scala de Milao (1868+)
+# ==============================================================================
+brz_v35_cult.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v35_cult.5.t
+	desc = brz_v35_cult.5.d
+	flavor = brz_v35_cult.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_cultura_belle_epoque"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v35_cult_5_fired }
+		game_date >= 1868.1.1
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_cult_5_fired value = yes }
+		ig:ig_intelligentsia ?= {
+			save_scope_as = intelligentsia_ig
+		}
+	}
+
+	option = {
+		name = brz_v35_cult.5.a
+		default_option = yes
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		add_modifier = {
+			name = brz_v35_mod_opera_guarani
+			days = very_long_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = brz_ig_aprovacao_alta
+				days = short_modifier_time
+			}
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v35_cult.5.b
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		add_modifier = {
+			name = brz_v35_mod_opera_guarani
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:ITA }
+			change_relations = {
+				country = c:ITA
+				value = 15
+			}
+		}
+		else_if = {
+			limit = { exists = c:SAR }
+			change_relations = {
+				country = c:SAR
+				value = 15
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ==============================================================================
+# 6. O Voo do 14-Bis em Paris — Santos Dumont (1904+)
+# ==============================================================================
+brz_v35_cult.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v35_cult.6.t
+	desc = brz_v35_cult.6.d
+	flavor = brz_v35_cult.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_santos_dumont_14bis"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/airplane"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v35_cult_6_fired }
+		OR = {
+			game_date >= 1904.1.1
+			has_technology_researched = military_aviation
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_cult_6_fired value = yes }
+		c:FRA ?= {
+			save_scope_as = fra_scope
+		}
+	}
+
+	option = {
+		name = brz_v35_cult.6.a
+		default_option = yes
+		cu:brazilian ?= {
+			add_fervor = 4
+		}
+		add_modifier = {
+			name = brz_v35_mod_legado_14bis
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = {
+				NOT = { has_technology_researched = military_aviation }
+			}
+			add_technology_progress = {
+				progress = 2500
+				technology = military_aviation
+			}
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v35_cult.6.b
+		cu:brazilian ?= {
+			add_fervor = 3
+		}
+		add_modifier = {
+			name = brz_v35_mod_legado_14bis
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = {
+				country = c:FRA
+				value = 20
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ==============================================================================
+# 7. O Bondinho do Pao de Acucar (1910+)
+# ==============================================================================
+brz_v35_cult.7 = {
+	type = country_event
+	placement = scope:rio_scope
+
+	title = brz_v35_cult.7.t
+	desc = brz_v35_cult.7.d
+	flavor = brz_v35_cult.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_bondinho_rio"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_potencia_economica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_v35_cult_7_fired }
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+		}
+		OR = {
+			game_date >= 1910.1.1
+			has_technology_researched = electrical_generation
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_v35_cult_7_fired value = yes }
+		set_variable = { name = brz_v35_bondinho_unlocked value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_RIO_DE_JANEIRO }
+			save_scope_as = rio_scope
+		}
+	}
+
+	option = {
+		name = brz_v35_cult.7.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v35_mod_bondinho_pao_acucar
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 3
+		}
+		custom_tooltip = brz_v35_bondinho_unlocked_tt
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v35_cult.7.b
+		add_modifier = {
+			name = brz_v35_mod_bondinho_pao_acucar
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.03
+			strata = middle
+		}
+		custom_tooltip = brz_v35_bondinho_unlocked_tt
+		ai_chance = { base = 25 }
+	}
+}
+
+# ==============================================================================
+# 8. Pacto Dinastico Luso-Brasileiro (via decisao brz_v35_pacto_dinastico_portugal)
+# ==============================================================================
+brz_v35_cult.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v35_cult.8.t
+	desc = brz_v35_cult.8.d
+	flavor = brz_v35_cult.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_coroa_atlantico"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	immediate = {
+		c:POR ?= {
+			save_scope_as = por_scope
+		}
+	}
+
+	option = {
+		name = brz_v35_cult.8.a
+		default_option = yes
+		if = {
+			limit = {
+				exists = c:POR
+				NOT = { has_war_with = c:POR }
+			}
+			change_relations = {
+				country = c:POR
+				value = 25
+			}
+		}
+		if = {
+			limit = {
+				exists = c:POR
+				NOT = { has_war_with = c:POR }
+				c:POR = {
+					NOT = { has_subject_relation_with = root }
+				}
+				NOT = {
+					any_scope_treaty = {
+						binds = c:POR
+						any_scope_article = {
+							OR = {
+								has_type = alliance
+								has_type = defensive_pact
+							}
+						}
+					}
+				}
+			}
+			create_treaty = {
+				name = treaty_name_brz_amizade_lusofona
+				first_country = root
+				second_country = c:POR
+				is_draft = no
+				binding_period = { years = 25 }
+				articles_to_create = {
+					{
+						article = defensive_pact
+					}
+					{
+						article = trade_privilege
+						source_country = root
+						target_country = c:POR
+					}
+					{
+						article = trade_privilege
+						source_country = c:POR
+						target_country = root
+					}
+				}
+			}
+		}
+		add_modifier = {
+			name = brz_v35_mod_pacto_luso_brasileiro
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 4
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v35_cult.8.b
+		if = {
+			limit = {
+				exists = c:POR
+				NOT = { has_war_with = c:POR }
+			}
+			change_relations = {
+				country = c:POR
+				value = 30
+			}
+		}
+		add_modifier = {
+			name = brz_v35_mod_pacto_luso_brasileiro
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.04
+			strata = upper
+		}
+		cu:brazilian ?= {
+			add_fervor = 3
+		}
+		ai_chance = { base = 30 }
+	}
+}

@@ -1,0 +1,174 @@
+﻿# Glossario Historico-Literario do Brasil (verbetes clicaveis em eventos, emendas e na Enciclopedia)
+
+# Obras classicas da literatura lusofona e brasileira
+glossary_brz_opusculo_humanitario = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_nebulosas = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_memorias_de_martha = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_caminho_de_pedras = {
+	shown_in_encyclopedia = yes
+}
+
+# Conceitos-chave historicos e sociais do Brasil
+glossary_brz_industria_da_seca = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_racismo_ambiental = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_lei_de_terras = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_homem_cordial = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_antropofagia = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_coronelismo = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_branqueamento = {
+	shown_in_encyclopedia = yes
+}
+
+# V19: 10 novos verbetes de Historia do Brasil, Cultura & Cidadania (total 26)
+glossary_brz_tenentismo = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_trabalhismo = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_questao_religiosa = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_contestado = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_greve_1917 = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_pioneiros_educacao = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_sufragio_feminino = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_diplomacia_rio_branco = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_resposta_historica = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_era_radio_samba = {
+	shown_in_encyclopedia = yes
+}
+
+# V20: 4 verbetes finais de sintese historica (total 30)
+glossary_brz_questao_christie = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_pos_abolicao = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_terra_da_luz = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_indianismo_romantico = {
+	shown_in_encyclopedia = yes
+}
+
+# V23: 4 novos verbetes cientificos, culturais e arquitetonicos (total 34)
+glossary_brz_expedicao_rondon_roosevelt = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_instituto_butantan = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_canto_orfeonico = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_escola_carioca = {
+	shown_in_encyclopedia = yes
+}
+
+# V25: 4 novos verbetes militares, cientificos e ambientais (total 38)
+glossary_brz_programa_naval_1904 = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_positivismo_militar = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_antropologia_roquette = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_codigo_florestal_1934 = {
+	shown_in_encyclopedia = yes
+}
+
+# V26: 2 verbetes finais (total 40 verbetes clicaveis)
+glossary_brz_aguia_de_haia = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_revolta_quebra_quilos = {
+	shown_in_encyclopedia = yes
+}
+
+# V28: 4 verbetes das cadeias narrativas multi-etapas (total 44)
+glossary_brz_escandalo_petroleo = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_missao_francesa_usp = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_campo_santana_1889 = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_porto_manaus = {
+	shown_in_encyclopedia = yes
+}
+
+# V30: 2 verbetes finais (total 46 verbetes clicaveis)
+glossary_brz_revolta_vintem = {
+	shown_in_encyclopedia = yes
+}
+
+glossary_brz_fritz_muller_darwin = {
+	shown_in_encyclopedia = yes
+}

@@ -1,0 +1,19 @@
+﻿# V31: Pulsos mensais para eventos automaticos de Meta, Salvaguarda e Quimica/Mineracao
+
+on_monthly_pulse_country = {
+	on_actions = {
+		brz_v31_meta_monthly_action
+	}
+}
+
+brz_v31_meta_monthly_action = {
+	trigger = {
+		c:BRZ ?= this
+	}
+	events = {
+		brz_v31_meta.3
+		brz_v31_meta.7
+		brz_v31_meta.8
+		brz_v31_meta.10
+	}
+}

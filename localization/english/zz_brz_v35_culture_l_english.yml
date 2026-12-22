@@ -1,0 +1,73 @@
+﻿l_english:
+ # Journal Entry V35
+ je_brz_v35_futebol_brasileiro: "The Land of Football"
+ je_brz_v35_futebol_brasileiro_reason: "Brought to the pitches of São Paulo and Rio de Janeiro around the turn of the century, association football swiftly overflowed aristocratic clubs into factory yards, sandlots, and working-class neighborhoods. As stadiums rise and the national side claims continental glory in 1919, the game becomes a lasting pillar of shared identity and civic fervor in [ROOT.GetCountry.GetName]."
+ je_brz_v35_futebol_complete_tt: "Crown Brazil's triumph at the 1919 South American Championship"
+
+ # Decisions V35
+ brz_v35_pacto_dinastico_portugal: "Luso-Brazilian Dynastic Pact"
+ brz_v35_pacto_dinastico_portugal_desc: "With the sister crowns of Brazil and Portugal enjoying warm diplomatic harmony, our chancelleries can seal a peaceful dynastic pact of Atlantic cooperation, reciprocal commerce, and royal prestige."
+
+ # Modifiers V35
+ brz_v35_mod_futebol_varzea: "Grassroots & Working-Class Football"
+ brz_v35_mod_clubes_britanicos: "Anglo-Brazilian Aristocratic Clubs"
+ brz_v35_mod_febre_estadios: "Brazilian Stadium Fever"
+ brz_v35_mod_pais_do_futebol: "The Land of Football (South American Champions)"
+ brz_v35_mod_barroco_ouro_preto: "Baroque Heritage of Ouro Preto"
+ brz_v35_mod_opera_guarani: "Triumph of Il Guarany at La Scala"
+ brz_v35_mod_legado_14bis: "14-Bis Flight & Aeronautical Pioneering"
+ brz_v35_mod_bondinho_pao_acucar: "Sugarloaf Mountain Cable Car"
+ brz_v35_mod_pacto_luso_brasileiro: "Luso-Brazilian Dynastic Pact"
+
+ # Monument Unlock Tooltips
+ brz_v35_ouro_preto_unlocked_tt: "Unlocks construction of the #bold Baroque Heritage of Ouro Preto#! monument in [SCOPE.sState('minas_gerais_scope').GetName]."
+ brz_v35_bondinho_unlocked_tt: "Unlocks construction of the #bold Sugarloaf Mountain Cable Car#! monument in [SCOPE.sState('rio_scope').GetName]."
+
+ # Cultural & Sporting Events (brz_v35_cult.1 - brz_v35_cult.8)
+ brz_v35_cult.1.t: "Charles Miller's Football"
+ brz_v35_cult.1.d: "Returning from England with two leather footballs, boots, and the Football Association rulebook, Charles Miller organizes the first matches in São Paulo while sailors and dockworkers spread the game across Rio de Janeiro's waterfront. [ROOT.GetCountry.GetName] must choose whether the new pastime remains confined to the exclusive salons of [SCOPE.gsInterestGroup('industrialists_ig').GetName] and [SCOPE.gsInterestGroup('landowners_ig').GetName], warming ties with [SCOPE.sCountry('gbr_scope').GetName], or sweeps through factory yards and sandlots."
+ brz_v35_cult.1.f: "«All it took was a single leather ball rolling across the Várzea do Carmo for youth to trade quiet afternoons for feverish devotion.»"
+ brz_v35_cult.1.a: "Popularize football across dirt fields, factories, and working-class districts."
+ brz_v35_cult.1.b: "Confine the sport to aristocratic British-inspired athletic clubs."
+
+ brz_v35_cult.2.t: "Stadium Fever"
+ brz_v35_cult.2.d: "From north to south across [ROOT.GetCountry.GetName], municipal leagues, sports columnists, and roaring Sunday crowds pack timber grandstands and suburban pitches. Football has outgrown foreign novelty to become a common language uniting neighborhoods, workshops, and provincial capitals."
+ brz_v35_cult.2.f: "«On sunlit Sundays, the entire city draws breath in unison before the opening whistle.»"
+ brz_v35_cult.2.a: "Open the grandstands to the masses and neighborhood leagues."
+ brz_v35_cult.2.b: "Erect monumental stadiums under urban federation patronage."
+
+ brz_v35_cult.3.t: "1919 South American Championship: The Land of Football"
+ brz_v35_cult.3.d: "Inside the newly inaugurated Estádio das Laranjeiras before tens of thousands of rapturous spectators, the national squad of [ROOT.GetCountry.GetName] defeats [SCOPE.sCountry('uru_scope').GetName] in extra time on a decisive strike by Arthur Friedenreich, claiming its first continental crown and ushering in the Land of Football."
+ brz_v35_cult.3.f: "«On that May afternoon, all of Brazil discovered itself united around a single passion.»"
+ brz_v35_cult.3.a: "Consecrate football as the enduring popular passion of the Brazilian people."
+ brz_v35_cult.3.b: "Celebrate the continental trophy as a bond of South American fellowship."
+
+ brz_v35_cult.4.t: "Baroque Heritage of Ouro Preto"
+ brz_v35_cult.4.d: "Raised among the mountains of [SCOPE.sState('minas_gerais_scope').GetName] at the height of the gold rush, the churches of São Francisco de Assis, Pilar, and Carmo—adorned by Mestre Ataíde's painted ceilings and the soapstone sculptures of Antônio Francisco Lisboa, Aleijadinho—inspire a renewed artistic and historical awakening across [ROOT.GetCountry.GetName]."
+ brz_v35_cult.4.f: "«In the soapstone prophets and gilded vaults lives the earliest original synthesis of the Brazilian soul.»"
+ brz_v35_cult.4.a: "Preserve the colonial churches and Aleijadinho's artistry as a national treasure."
+ brz_v35_cult.4.b: "Weave Minas Gerais's Baroque heritage into our fine arts academies."
+
+ brz_v35_cult.5.t: "Il Guarany Premieres at La Scala"
+ brz_v35_cult.5.d: "Drawn from José de Alencar's romantic novel, Campinas-born composer Antônio Carlos Gomes conducts the premiere of «Il Guarany» upon the famed stage of Teatro alla Scala in Milan. Met with standing ovations from European critics, the score elevates [ROOT.GetCountry.GetName] on the grand operatic stage and delights [SCOPE.gsInterestGroup('intelligentsia_ig').GetName]."
+ brz_v35_cult.5.f: "«The symphony of Brazilian forests and rivers echoed beneath Milan's chandeliers as the voice of a sovereign nation.»"
+ brz_v35_cult.5.a: "Hail Carlos Gomes as a herald of Brazilian high culture."
+ brz_v35_cult.5.b: "Deepen lyrical exchanges between Brazilian and Italian opera houses."
+
+ brz_v35_cult.6.t: "Flight of the 14-Bis in Paris"
+ brz_v35_cult.6.d: "Before cheering crowds and Aero-Club judges at Bagatelle near Paris, Minas Gerais inventor Alberto Santos Dumont pilots the heavier-than-air 14-Bis into sustained powered flight, ushering in the age of aviation and lifting the scientific renown of [ROOT.GetCountry.GetName] before [SCOPE.sCountry('fra_scope').GetName] and the great powers."
+ brz_v35_cult.6.f: "«For the first time in human memory, a heavier-than-air machine rose from the earth under its own power.»"
+ brz_v35_cult.6.a: "Sponsor domestic aviation research and leave the invention open to humanity."
+ brz_v35_cult.6.b: "Turn the Paris flight into diplomatic prestige and scientific cooperation."
+
+ brz_v35_cult.7.t: "The Sugarloaf Mountain Cable Car"
+ brz_v35_cult.7.d: "Designed by engineer Augusto Ferreira Ramos, a daring steel-cable aerial tramway links Praia Vermelha to Morro da Urca and the granite summit of Sugarloaf Mountain above Guanabara Bay. The feat reshapes the skyline of [SCOPE.sState('rio_scope').GetName] as a proud emblem of modern engineering in [ROOT.GetCountry.GetName]."
+ brz_v35_cult.7.f: "«Suspended between sea and granite, the aerial car reveals the capital in all its Atlantic grandeur.»"
+ brz_v35_cult.7.a: "Inaugurate the Urca cableway as a showcase of Rio engineering."
+ brz_v35_cult.7.b: "Make Sugarloaf Mountain a cosmopolitan beacon for the capital."
+
+ brz_v35_cult.8.t: "Luso-Brazilian Dynastic Pact"
+ brz_v35_cult.8.d: "Bound by the shared lineage of the House of Braganza and deep historical ties across the ocean, the crowns of [ROOT.GetCountry.GetName] and [SCOPE.sCountry('por_scope').GetName] conclude a solemn accord of enduring friendship, mutual maritime security, and peaceful Atlantic commerce."
+ brz_v35_cult.8.f: "«Divided into two sovereign thrones, Lisbon and Rio de Janeiro reunite as sister guardians of the Atlantic.»"
+ brz_v35_cult.8.a: "Seal the Dynastic Pact with mutual defense and Atlantic trade privileges."
+ brz_v35_cult.8.b: "Affirm dynastic concord and cultural unity between the two sister crowns."

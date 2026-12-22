@@ -1,0 +1,42 @@
+﻿# Decisoes V38 — Batismo da Capital no Planalto & Toponimia / Novas Cidades do Brasil
+
+brz_decision_v38_batizar_capital_planalto = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		capital ?= { state_region = s:STATE_GOIAS }
+		NOT = { has_variable = brz_v38_planalto_renamed }
+	}
+
+	possible = {
+		always = yes
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v38_planalto_renamed value = yes }
+		trigger_event = { id = brz_v38.17 popup = yes }
+	}
+
+	ai_chance = {
+		value = 100
+	}
+}
+
+brz_decision_v38_toponimia_brasileira = {
+	is_shown = {
+		c:BRZ ?= ROOT
+		NOT = { has_variable = brz_v38_toponimia_done }
+	}
+
+	possible = {
+		is_at_war = no
+	}
+
+	when_taken = {
+		set_variable = { name = brz_v38_toponimia_done value = yes }
+		trigger_event = { id = brz_v38.18 popup = yes }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

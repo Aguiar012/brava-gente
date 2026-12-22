@@ -1,0 +1,87 @@
+﻿# V35-V36: Aplicacao automatica do modo de balanceamento da Game Rule brz_v35_balance_mode (somente Brasil)
+
+on_game_started = {
+	on_actions = {
+		brz_v35_balance_start_action
+	}
+}
+
+on_game_started_after_lobby = {
+	on_actions = {
+		brz_v35_balance_start_action
+	}
+}
+
+on_yearly_pulse_country = {
+	on_actions = {
+		brz_v35_balance_yearly_action
+	}
+}
+
+# Root = none (game start)
+brz_v35_balance_start_action = {
+	trigger = {
+		exists = c:BRZ
+	}
+	effect = {
+		c:BRZ ?= {
+			if = {
+				limit = {
+					has_game_rule = brz_v35_balance_historic
+				}
+				if = {
+					limit = {
+						has_modifier = brz_v35_mod_colosso_buffado
+					}
+					remove_modifier = brz_v35_mod_colosso_buffado
+				}
+			}
+			else_if = {
+				limit = {
+					has_game_rule = brz_v35_balance_colossus
+				}
+				if = {
+					limit = {
+						NOT = { has_modifier = brz_v35_mod_colosso_buffado }
+					}
+					add_modifier = {
+						name = brz_v35_mod_colosso_buffado
+					}
+				}
+			}
+		}
+	}
+}
+
+# Root = Country
+brz_v35_balance_yearly_action = {
+	trigger = {
+		c:BRZ ?= this
+	}
+	effect = {
+		if = {
+			limit = {
+				has_game_rule = brz_v35_balance_historic
+			}
+			if = {
+				limit = {
+					has_modifier = brz_v35_mod_colosso_buffado
+				}
+				remove_modifier = brz_v35_mod_colosso_buffado
+			}
+		}
+		else_if = {
+			limit = {
+				has_game_rule = brz_v35_balance_colossus
+			}
+			if = {
+				limit = {
+					NOT = { has_modifier = brz_v35_mod_colosso_buffado }
+				}
+				add_modifier = {
+					name = brz_v35_mod_colosso_buffado
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,368 @@
+﻿# Movimentos Politicos Brasileiros Organicos (Victoria 3 1.15 — V27)
+
+movement_brz_tenentista = {
+	category = movement_category_ideological
+
+	active_law_radicalism_multiplier = 0.5
+
+	ideology = ideology_brz_tenentista_movement
+	character_ideologies = {
+		ideology_brz_tenentista
+		ideology_reformer
+	}
+
+	disband_trigger = {
+		OR = {
+			NOT = { c:BRZ ?= this }
+			has_council_republic_law = yes
+		}
+	}
+
+	creation_trigger = {
+		c:BRZ ?= this
+		OR = {
+			game_date >= 1890.1.1
+			has_technology_researched = nationalism
+		}
+		OR = {
+			NOT = { has_law_or_variant = law_type:law_universal_suffrage }
+			NOT = { has_law_or_variant = law_type:law_public_schools }
+		}
+	}
+
+	creation_weight = {
+		value = 120
+		if = {
+			limit = {
+				game_date >= 1915.1.1
+			}
+			multiply = { value = 2 }
+		}
+	}
+
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_brz_tenentista
+			AND = {
+				interest_group ?= {
+					OR = {
+						is_interest_group_type = ig_armed_forces
+						is_interest_group_type = ig_intelligentsia
+					}
+				}
+				has_reactionary_ideology = no
+				has_conservative_ideology = no
+			}
+		}
+	}
+
+	character_support_weight = {
+		value = 180
+		if = {
+			limit = {
+				has_ideology = ideology:ideology_brz_tenentista
+			}
+			multiply = { value = 5 }
+		}
+	}
+
+	pop_support_trigger = {
+		OR = {
+			is_pop_type = officers
+			is_pop_type = soldiers
+			is_pop_type = academics
+			is_pop_type = bureaucrats
+			is_pop_type = clerks
+			is_pop_type = engineers
+		}
+	}
+
+	pop_support_factors = {
+		movement_support_officers
+		movement_support_soldiers
+		movement_support_academics
+		movement_support_bureaucrats
+		movement_support_clerks
+		movement_support_engineers
+		movement_support_high_literacy
+		movement_support_high_urbanization
+	}
+
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = { is_being_suppressed = yes }
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
+		add = {
+			value = 1
+			desc = "POP_BASE_SUPPORT"
+		}
+
+		if = {
+			limit = { is_pop_type = officers }
+			add = { desc = "POP_OFFICERS" value = 12 }
+		}
+		else_if = {
+			limit = { is_pop_type = academics }
+			add = { desc = "POP_ACADEMICS" value = 8 }
+		}
+		else_if = {
+			limit = { is_pop_type = engineers }
+			add = { desc = "POP_ENGINEERS" value = 6 }
+		}
+		else_if = {
+			limit = { is_pop_type = bureaucrats }
+			add = { desc = "POP_BUREAUCRATS" value = 5 }
+		}
+		else_if = {
+			limit = { is_pop_type = soldiers }
+			add = { desc = "POP_SOLDIERS" value = 4 }
+		}
+		else_if = {
+			limit = { is_pop_type = clerks }
+			add = { desc = "POP_CLERKS" value = 4 }
+		}
+
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.15
+		}
+	}
+
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = { value = 100 }
+		state_weight = { value = 1 }
+	}
+
+	secession = {
+		possible = {
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = { value = 1000 }
+		state_weight = { value = 1 }
+	}
+
+	additional_radicalism_factors = {
+		add = movement_radicalism_schools_funding
+	}
+}
+
+movement_brz_trabalhista = {
+	category = movement_category_ideological
+
+	active_law_radicalism_multiplier = 0.5
+
+	ideology = ideology_brz_trabalhista_movement
+	character_ideologies = {
+		ideology_brz_trabalhista
+		ideology_reformer
+	}
+
+	disband_trigger = {
+		NOT = { c:BRZ ?= this }
+	}
+
+	creation_trigger = {
+		c:BRZ ?= this
+		OR = {
+			has_technology_researched = labor_movement
+			game_date >= 1905.1.1
+		}
+	}
+
+	creation_weight = {
+		value = 140
+		if = {
+			limit = {
+				game_date >= 1925.1.1
+			}
+			multiply = { value = 2 }
+		}
+	}
+
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_brz_trabalhista
+			AND = {
+				interest_group ?= {
+					OR = {
+						is_interest_group_type = ig_trade_unions
+						is_interest_group_type = ig_petty_bourgeoisie
+						is_interest_group_type = ig_intelligentsia
+					}
+				}
+				has_reactionary_ideology = no
+			}
+		}
+	}
+
+	character_support_weight = {
+		value = 180
+		if = {
+			limit = {
+				has_ideology = ideology:ideology_brz_trabalhista
+			}
+			multiply = { value = 5 }
+		}
+	}
+
+	pop_support_trigger = {
+		OR = {
+			is_pop_type = machinists
+			is_pop_type = engineers
+			is_pop_type = laborers
+			is_pop_type = clerks
+			is_pop_type = shopkeepers
+			is_pop_type = academics
+		}
+	}
+
+	pop_support_factors = {
+		movement_support_machinists
+		movement_support_engineers
+		movement_support_laborers
+		movement_support_clerks
+		movement_support_shopkeepers
+		movement_support_academics
+		movement_support_high_urbanization
+		movement_support_below_expected_sol
+	}
+
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = { is_being_suppressed = yes }
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
+		add = {
+			value = 1
+			desc = "POP_BASE_SUPPORT"
+		}
+
+		if = {
+			limit = { is_pop_type = machinists }
+			add = { desc = "POP_MACHINISTS" value = 12 }
+		}
+		else_if = {
+			limit = { is_pop_type = engineers }
+			add = { desc = "POP_ENGINEERS" value = 8 }
+		}
+		else_if = {
+			limit = { is_pop_type = laborers }
+			add = { desc = "POP_LABORERS" value = 7 }
+		}
+		else_if = {
+			limit = { is_pop_type = clerks }
+			add = { desc = "POP_CLERKS" value = 6 }
+		}
+		else_if = {
+			limit = { is_pop_type = shopkeepers }
+			add = { desc = "POP_SHOPKEEPERS" value = 4 }
+		}
+		else_if = {
+			limit = { is_pop_type = academics }
+			add = { desc = "POP_ACADEMICS" value = 4 }
+		}
+
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.20
+		}
+	}
+
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = { value = 100 }
+		state_weight = { value = 1 }
+	}
+
+	secession = {
+		possible = {
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = { value = 1000 }
+		state_weight = { value = 1 }
+	}
+
+	additional_radicalism_factors = {
+		add = movement_radicalism_schools_funding
+	}
+}

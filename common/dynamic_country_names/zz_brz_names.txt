@@ -1,0 +1,125 @@
+﻿BRZ = {
+	dynamic_country_name = {
+		name = brz_dyn_imperio_cruzeiro
+		adjective = brz_dyn_imperio_cruzeiro_adj
+		is_main_tag_only = yes
+		priority = 50
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				has_variable = brz_larp_path_cruzeiro
+			}
+		}
+	}
+
+	dynamic_country_name = {
+		name = brz_dyn_colosso_sul
+		adjective = brz_dyn_colosso_sul_adj
+		is_main_tag_only = yes
+		priority = 50
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				has_variable = brz_larp_path_colosso
+			}
+		}
+	}
+
+	dynamic_country_name = {
+		name = brz_dyn_estado_supremo
+		adjective = brz_dyn_estado_supremo_adj
+		is_main_tag_only = yes
+		priority = 50
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				has_variable = brz_larp_path_supremo
+			}
+		}
+	}
+
+	dynamic_country_name = {
+		name = brz_dyn_terceiro_reinado
+		adjective = brz_dyn_terceiro_reinado_adj
+		is_main_tag_only = yes
+		priority = 25
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				country_has_monarchy_law = yes
+				has_variable = brz_terceiro_reinado_parlamentar
+			}
+		}
+	}
+
+	dynamic_country_name = {
+		name = brz_dyn_republica_trabalhista
+		adjective = brz_dyn_republica_trabalhista_adj
+		is_main_tag_only = yes
+		priority = 25
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				has_law_or_variant = law_type:law_presidential_republic
+				has_law = law_type:law_brz_desenvolvimentismo
+				has_law_or_variant = law_type:law_worker_protections
+			}
+		}
+	}
+
+	dynamic_country_name = {
+		name = brz_dyn_ursal
+		adjective = brz_dyn_ursal_adj
+		is_main_tag_only = yes
+		priority = 160
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				has_variable = brz_v31_ursal_proclaimed
+				has_law_or_variant = law_type:law_council_republic
+			}
+		}
+	}
+
+	dynamic_country_name = {
+		name = brz_dyn_coroa_atlantico
+		adjective = brz_dyn_coroa_atlantico_adj
+		is_main_tag_only = yes
+		priority = 180
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				has_variable = brz_v31_coroa_atlantico
+				country_has_monarchy_law = yes
+			}
+		}
+	}
+
+	dynamic_country_name = {
+		name = brz_dyn_republica_lusobrasileira
+		adjective = brz_dyn_republica_lusobrasileira_adj
+		is_main_tag_only = yes
+		priority = 175
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				has_variable = brz_v38_republica_lusobrasileira
+				NOT = { country_has_monarchy_law = yes }
+			}
+		}
+	}
+
+	dynamic_country_name = {
+		name = brz_dyn_terra_santa_cruz
+		adjective = brz_dyn_terra_santa_cruz_adj
+		is_main_tag_only = yes
+		priority = 170
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				has_variable = brz_v38_terra_santa_cruz
+				has_law_or_variant = law_type:law_theocracy
+			}
+		}
+	}
+}

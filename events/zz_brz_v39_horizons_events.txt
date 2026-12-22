@@ -1,0 +1,955 @@
+﻿namespace = brz_v39
+
+# ==============================================================================
+# V39 — HORIZONTES DO CRUZEIRO: EXPEDICOES, NOBEL, POS-ABOLICAO & REATIVIDADE
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Expedicao Paleontologica de Lagoa Santa (Peter Lund)
+# ------------------------------------------------------------------------------
+brz_v39.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.1.t
+	desc = brz_v39.1.d
+	flavor = brz_v39.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_museu_nacional"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/university_lecture"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	option = {
+		name = brz_v39.1.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_very_small
+		}
+		add_modifier = {
+			name = brz_v39_mod_museu_paleontologia
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v39.1.b
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		add_modifier = {
+			name = brz_v39_mod_museu_paleontologia
+			days = long_modifier_time
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 2. Expedicao ao Xingu e a Serra da Capivara
+# ------------------------------------------------------------------------------
+brz_v39.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.2.t
+	desc = brz_v39.2.d
+	flavor = brz_v39.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_comissao_rondon"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/amazon_exploitation"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	option = {
+		name = brz_v39.2.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_very_small
+		}
+		add_modifier = {
+			name = brz_v39_mod_etnografia_xingu
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v39.2.b
+		add_loyalists = {
+			value = 0.04
+			strata = middle
+		}
+		add_modifier = {
+			name = brz_v39_mod_etnografia_xingu
+			days = long_modifier_time
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 3. A Expedicao Brasileira a Antartida
+# ------------------------------------------------------------------------------
+brz_v39.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.3.t
+	desc = brz_v39.3.d
+	flavor = brz_v39.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_navio_patrulha"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	option = {
+		name = brz_v39.3.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_v39_mod_estacao_antartica
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v39.3.b
+		add_modifier = {
+			name = brz_v39_mod_estacao_antartica
+			days = long_modifier_time
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 4. O Primeiro Premio Nobel do Brasil (Carlos Chagas / Oswaldo Cruz)
+# ------------------------------------------------------------------------------
+brz_v39.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.4.t
+	desc = brz_v39.4.d
+	flavor = brz_v39.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_instituto_butantan"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_ensino_superior.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1901.1.1
+		literacy_rate >= 0.60
+		OR = {
+			has_technology_researched = malaria_prevention
+			has_technology_researched = pharmaceuticals
+			has_technology_researched = antibiotics
+		}
+		NOT = { has_variable = brz_v39_4_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v39_4_fired value = yes }
+	}
+
+	option = {
+		name = brz_v39.4.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v39_mod_premio_nobel
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v39.4.b
+		add_modifier = {
+			name = brz_v39_mod_premio_nobel
+			days = long_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = normal_modifier_time }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 5. Ouro Olimpico na Antuerpia (1920)
+# ------------------------------------------------------------------------------
+brz_v39.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.5.t
+	desc = brz_v39.5.d
+	flavor = brz_v39.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_futebol_charles_miller"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1920.1.1
+		country_rank >= rank_value:major_power
+		NOT = { has_variable = brz_v39_5_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v39_5_fired value = yes }
+	}
+
+	option = {
+		name = brz_v39.5.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v39_mod_ouro_olimpico
+			days = long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v39.5.b
+		add_modifier = {
+			name = brz_v39_mod_ouro_olimpico
+			days = long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.04
+			strata = lower
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 6. A Primeira Copa do Mundo (1930 — Reativa a Cisplatina)
+# ------------------------------------------------------------------------------
+brz_v39.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.6.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = brz_v39.6.d_cisplatina
+				trigger = {
+					owns_entire_state_region = STATE_URUGUAY
+				}
+			}
+			triggered_desc = {
+				desc = brz_v39.6.d
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+	flavor = brz_v39.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v35_futebol_charles_miller"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/world_fair"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		game_date >= 1930.1.1
+		NOT = { has_variable = brz_v39_6_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v39_6_fired value = yes }
+	}
+
+	option = {
+		name = brz_v39.6.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v39_mod_copa_1930
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { owns_entire_state_region = STATE_URUGUAY }
+			cu:brazilian ?= { add_fervor = 6 }
+			random_scope_state = {
+				limit = { state_region = s:STATE_URUGUAY }
+				add_loyalists_in_state = { value = 0.12 }
+			}
+		}
+		else = {
+			cu:brazilian ?= { add_fervor = 4 }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v39.6.b
+		add_modifier = {
+			name = brz_v39_mod_copa_1930
+			days = long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.04
+			strata = middle
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 7. Oficinas e Escolas para os Libertos (Botao Pos-Abolicao)
+# ------------------------------------------------------------------------------
+brz_v39.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.7.t
+	desc = brz_v39.7.d
+	flavor = brz_v39.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_reforma_reboucas"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/university_lecture"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	option = {
+		name = brz_v39.7.a
+		default_option = yes
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = brz_v39_mod_escolas_libertos
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = brz_v39.7.b
+		add_modifier = {
+			name = brz_v39_mod_escolas_libertos
+			days = long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.05
+			strata = lower
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 8. A Imprensa e a Frente Negra Brasileira (Botao Pos-Abolicao)
+# ------------------------------------------------------------------------------
+brz_v39.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.8.t
+	desc = brz_v39.8.d
+	flavor = brz_v39.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_bertha_lutz"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/printing_press"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	option = {
+		name = brz_v39.8.a
+		default_option = yes
+		create_character = {
+			is_agitator = yes
+			culture = cu:afro_brazilian
+			interest_group = ig_intelligentsia
+			ideology = ideology_reformer
+			traits = {
+				persistent
+				charismatic
+				literary
+			}
+		}
+		add_modifier = {
+			name = brz_v39_mod_frente_negra
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v39.8.b
+		add_modifier = {
+			name = brz_v39_mod_frente_negra
+			days = long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.06
+			strata = lower
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 9. O Novo Brasil Livre: Balanco da Pos-Abolicao (Conclusao JE V39)
+# ------------------------------------------------------------------------------
+brz_v39.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.9.t
+	desc = brz_v39.9.d
+	flavor = brz_v39.9.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_lei_aurea_paco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/slaves_breaking_their_chains"
+	icon = "gfx/interface/icons/event_icons/brz_je_brasilidade.dds"
+
+	option = {
+		name = brz_v39.9.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v39_mod_reconstrucao_livre
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v39.9.b
+		add_modifier = {
+			name = brz_v39_mod_reconstrucao_livre
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.08
+			strata = lower
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 10. O Estado da India sob o Cruzeiro do Sul (Goa / Macau / Timor)
+# ------------------------------------------------------------------------------
+brz_v39.10 = {
+	type = country_event
+	placement = scope:asia_scope
+
+	title = brz_v39.10.t
+	desc = brz_v39.10.d
+	flavor = brz_v39.10.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_arsenal_ilha_cobras"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/steam_ship"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_BOMBAY
+				state_region = s:STATE_GUANGDONG
+				state_region = s:STATE_SUNDA_ISLANDS
+			}
+		}
+		NOT = { has_variable = brz_v39_10_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v39_10_fired value = yes }
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_BOMBAY
+					state_region = s:STATE_GUANGDONG
+					state_region = s:STATE_SUNDA_ISLANDS
+				}
+			}
+			save_scope_as = asia_scope
+		}
+	}
+
+	option = {
+		name = brz_v39.10.a
+		default_option = yes
+		scope:asia_scope = {
+			create_pop = {
+				pop_type = clerks
+				culture = portuguese
+				religion = catholic
+				size = 4000
+			}
+			add_modifier = {
+				name = brz_v39_mod_estado_india_cruzeiro
+				days = very_long_modifier_time
+			}
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v39.10.b
+		scope:asia_scope = {
+			add_modifier = {
+				name = brz_v39_mod_estado_india_cruzeiro
+				days = very_long_modifier_time
+			}
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 11. A Doutrina Monroe Invertida
+# ------------------------------------------------------------------------------
+brz_v39.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.11.t
+	desc = brz_v39.11.d
+	flavor = brz_v39.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_palacio_monroe_haia"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+	icon = "gfx/interface/icons/event_icons/brz_je_doutrina_sul.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		OR = {
+			any_scope_state = {
+				OR = {
+					region = sr:region_dixie
+					region = sr:region_new_england
+					region = sr:region_caribbean
+					region = sr:region_mexico
+				}
+			}
+			AND = {
+				exists = c:USA
+				country_rank >= rank_value:great_power
+				gdp > c:USA.gdp
+			}
+		}
+		NOT = { has_variable = brz_v39_11_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v39_11_fired value = yes }
+	}
+
+	option = {
+		name = brz_v39.11.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v39_mod_monroe_invertida
+			days = very_long_modifier_time
+		}
+		cu:brazilian ?= {
+			add_fervor = 5
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v39.11.b
+		add_modifier = {
+			name = brz_v39_mod_monroe_invertida
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 25 }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 12. A Imperatriz e o Voto das Mulheres
+# ------------------------------------------------------------------------------
+brz_v39.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.12.t
+	desc = brz_v39.12.d
+	flavor = brz_v39.12.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_bertha_lutz"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/election"
+	icon = "gfx/interface/icons/event_icons/brz_je_destino_imperial.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		country_has_monarchy_law = yes
+		ruler ?= { is_female = yes }
+		has_law_or_variant = law_type:law_womens_suffrage
+		NOT = { has_variable = brz_v39_12_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v39_12_fired value = yes }
+	}
+
+	option = {
+		name = brz_v39.12.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v39_mod_imperatriz_sufragio
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.06
+			strata = middle
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v39.12.b
+		add_modifier = {
+			name = brz_v39_mod_imperatriz_sufragio
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.06
+			strata = lower
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 13. A Oficina do Hemisferio Sul (#1 produtor de aco, motores ou automoveis)
+# ------------------------------------------------------------------------------
+brz_v39.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.13.t
+	desc = brz_v39.13.d
+	flavor = brz_v39.13.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_matarazzo_fabrica"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/factory_opening"
+	icon = "gfx/interface/icons/event_icons/brz_je_era_maua.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		OR = {
+			leading_producer_of = g:steel
+			leading_producer_of = g:engines
+			leading_producer_of = g:automobiles
+		}
+		NOT = { has_variable = brz_v39_13_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v39_13_fired value = yes }
+	}
+
+	option = {
+		name = brz_v39.13.a
+		default_option = yes
+		add_modifier = {
+			name = brz_v39_mod_oficina_hemisferio_sul
+			days = very_long_modifier_time
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = brz_ig_impulso_modernizador days = normal_modifier_time }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = brz_v39.13.b
+		add_modifier = {
+			name = brz_v39_mod_oficina_hemisferio_sul
+			days = very_long_modifier_time
+		}
+		add_loyalists = {
+			value = 0.06
+			strata = lower
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 14. O Vice-Reino do Prata Brasileiro (Buenos Aires sob controle direto)
+# ------------------------------------------------------------------------------
+brz_v39.14 = {
+	type = country_event
+	placement = scope:ba_scope
+
+	title = brz_v39.14.t
+	desc = brz_v39.14.d
+	flavor = brz_v39.14.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_barao_rio_branco"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/southamerica/brazilian_city"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		owns_entire_state_region = STATE_BUENOS_AIRES
+		NOT = { has_variable = brz_v39_14_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v39_14_fired value = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_BUENOS_AIRES }
+			save_scope_as = ba_scope
+		}
+	}
+
+	option = {
+		name = brz_v39.14.a
+		default_option = yes
+		scope:ba_scope = {
+			add_modifier = {
+				name = brz_v39_mod_vice_reino_prata
+				days = very_long_modifier_time
+			}
+			add_loyalists_in_state = { value = 0.08 }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = brz_v39.14.b
+		scope:ba_scope = {
+			add_modifier = {
+				name = brz_v39_mod_vice_reino_prata
+				days = long_modifier_time
+			}
+			create_pop = {
+				culture = brazilian
+				religion = catholic
+				size = 10000
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 15. O Apelo de Lisboa: Federacao Voluntaria do Atlantico (Lado de Portugal)
+# ------------------------------------------------------------------------------
+brz_v39.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = brz_v39.15.t
+	desc = brz_v39.15.d
+	flavor = brz_v39.15.f
+
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_coroa_atlantico"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/signed_contract"
+	icon = "gfx/interface/icons/event_icons/brz_je_soberania_atlantica.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		country_rank >= rank_value:great_power
+		game_date >= 1875.1.1
+		is_at_war = no
+		exists = c:POR
+		c:POR ?= {
+			is_subject = no
+			is_at_war = no
+			NOT = { has_war_with = root }
+			relations:root >= 60
+			country_rank < rank_value:major_power
+		}
+		OR = {
+			AND = {
+				country_has_monarchy_law = yes
+				c:POR = { country_has_monarchy_law = yes }
+			}
+			AND = {
+				NOT = { country_has_monarchy_law = yes }
+				c:POR = { NOT = { country_has_monarchy_law = yes } }
+			}
+		}
+		NOT = { has_variable = brz_v39_15_fired }
+	}
+
+	immediate = {
+		set_variable = { name = brz_v39_15_fired value = yes }
+		c:POR ?= { save_scope_as = por_scope }
+	}
+
+	option = {
+		name = brz_v39.15.a
+		default_option = yes
+		create_diplomatic_pact = {
+			country = c:POR
+			type = protectorate
+		}
+		add_modifier = {
+			name = brz_v39_mod_federacao_atlantica
+			days = very_long_modifier_time
+		}
+		capital = {
+			create_pop = {
+				culture = portuguese
+				religion = catholic
+				size = 15000
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_v39.15.b
+		create_treaty = {
+			first_country = root
+			second_country = c:POR
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{
+					article = alliance
+				}
+			}
+		}
+		add_modifier = {
+			name = brz_v39_mod_federacao_atlantica
+			days = very_long_modifier_time
+		}
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = brz_v39.15.c
+		if = {
+			limit = { exists = c:POR }
+			change_relations = { country = c:POR value = 30 }
+		}
+		add_modifier = {
+			name = brz_v39_mod_federacao_atlantica
+			days = long_modifier_time
+		}
+		ai_chance = { base = 15 }
+	}
+}

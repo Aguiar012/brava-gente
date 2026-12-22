@@ -1,0 +1,368 @@
+﻿# Monumento unico da Universidade de Sao Paulo (USP)
+
+building_usp = {
+	building_group = bg_monuments
+
+	icon = "gfx/interface/icons/building_icons/brz_building_usp.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	city_type = city
+	levels_per_mesh = 1
+	ignore_stateregion_max_level = yes
+	expandable = no
+	downsizeable = no
+	unique = yes
+
+	production_method_groups = {
+		pmg_base_building_usp
+		pmg_brz_linha_cientifica
+	}
+
+	required_construction = construction_cost_monument
+
+	unlocking_technologies = {
+		dialectics
+	}
+
+	potential = {
+		state_region = s:STATE_SAO_PAULO
+	}
+
+	can_build_government = {
+		custom_tooltip = {
+			text = brz_usp_can_build_tt
+			owner ?= {
+				has_variable = brz_usp_chartered
+			}
+		}
+	}
+
+	can_build_private = {
+		always = no
+	}
+
+	ai_value = 10000
+}
+
+# Monumento unico da Belle Epoque em Manaus: Teatro Amazonas
+building_teatro_amazonas = {
+	building_group = bg_monuments
+
+	icon = "gfx/interface/icons/building_icons/brz_building_teatro_amazonas.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	city_type = city
+	levels_per_mesh = 1
+	ignore_stateregion_max_level = yes
+	expandable = no
+	downsizeable = no
+	unique = yes
+
+	production_method_groups = {
+		pmg_base_building_teatro_amazonas
+	}
+
+	required_construction = construction_cost_monument
+
+	unlocking_technologies = {
+		realism
+	}
+
+	potential = {
+		state_region = s:STATE_AMAZONAS
+	}
+
+	can_build_government = {
+		custom_tooltip = {
+			text = brz_teatro_amazonas_can_build_tt
+			owner ?= {
+				has_variable = brz_teatro_amazonas_unlocked
+			}
+		}
+	}
+
+	can_build_private = {
+		always = no
+	}
+
+	ai_value = 10000
+}
+
+# Injecao compativel (sem sobrescrever vanilla) para adicionar a catedra pedagogica brasileira nas Universidades
+TRY_INJECT:building_university = {
+	production_method_groups = {
+		pmg_brz_linha_cientifica
+	}
+}
+
+# Complexo Siderurgico Nacional de Volta Redonda (V7)
+building_csn_volta_redonda = {
+	building_group = bg_monuments
+
+	icon = "gfx/interface/icons/building_icons/brz_building_csn.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	city_type = city
+	levels_per_mesh = 1
+	ignore_stateregion_max_level = yes
+	expandable = no
+	downsizeable = no
+	unique = yes
+
+	production_method_groups = {
+		pmg_base_building_csn
+	}
+
+	required_construction = construction_cost_monument
+
+	unlocking_technologies = {
+		steelworking
+	}
+
+	potential = {
+		state_region = s:STATE_RIO_DE_JANEIRO
+	}
+
+	can_build_government = {
+		custom_tooltip = {
+			text = brz_csn_can_build_tt
+			owner ?= {
+				has_variable = brz_csn_unlocked
+			}
+		}
+	}
+
+	can_build_private = {
+		always = no
+	}
+
+	ai_value = 10000
+}
+
+# Usina Hidreletrica de Itaipu / Sete Quedas (V7)
+building_itaipu = {
+	building_group = bg_monuments
+
+	icon = "gfx/interface/icons/building_icons/brz_building_itaipu.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	city_type = city
+	levels_per_mesh = 1
+	ignore_stateregion_max_level = yes
+	expandable = no
+	downsizeable = no
+	unique = yes
+
+	production_method_groups = {
+		pmg_base_building_itaipu
+	}
+
+	required_construction = construction_cost_monument
+
+	unlocking_technologies = {
+		electrical_generation
+	}
+
+	potential = {
+		state_region = s:STATE_PARANA
+	}
+
+	can_build_government = {
+		custom_tooltip = {
+			text = brz_itaipu_can_build_tt
+			owner ?= {
+				has_variable = brz_itaipu_unlocked
+			}
+		}
+	}
+
+	can_build_private = {
+		always = no
+	}
+
+	ai_value = 10000
+}
+
+# Castelo Mourisco de Manguinhos — Instituto Oswaldo Cruz / Fiocruz (V18)
+building_manguinhos = {
+	building_group = bg_monuments
+
+	icon = "gfx/interface/icons/building_icons/brz_building_manguinhos.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	city_type = city
+	levels_per_mesh = 1
+	ignore_stateregion_max_level = yes
+	expandable = no
+	downsizeable = no
+	unique = yes
+
+	production_method_groups = {
+		pmg_base_building_manguinhos
+	}
+
+	required_construction = construction_cost_monument
+
+	unlocking_technologies = {
+		pharmaceuticals
+	}
+
+	potential = {
+		state_region = s:STATE_RIO_DE_JANEIRO
+	}
+
+	can_build_government = {
+		custom_tooltip = {
+			text = brz_manguinhos_can_build_tt
+			owner ?= {
+				OR = {
+					has_variable = brz_manguinhos_unlocked
+					has_variable = brz_manguinhos_done
+				}
+			}
+		}
+	}
+
+	can_build_private = {
+		always = no
+	}
+
+	ai_value = 10000
+}
+
+# Estacao da Luz — Sao Paulo (V18)
+building_estacao_da_luz = {
+	building_group = bg_monuments
+
+	icon = "gfx/interface/icons/building_icons/brz_building_estacao_da_luz.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	city_type = city
+	levels_per_mesh = 1
+	ignore_stateregion_max_level = yes
+	expandable = no
+	downsizeable = no
+	unique = yes
+
+	production_method_groups = {
+		pmg_base_building_estacao_da_luz
+	}
+
+	required_construction = construction_cost_monument
+
+	unlocking_technologies = {
+		railways
+	}
+
+	potential = {
+		state_region = s:STATE_SAO_PAULO
+	}
+
+	can_build_government = {
+		custom_tooltip = {
+			text = brz_estacao_luz_can_build_tt
+			owner ?= {
+				OR = {
+					has_variable = brz_estacao_luz_unlocked
+					has_technology_researched = electric_railway
+					has_variable = brz_ponta_da_areia_done
+				}
+			}
+		}
+	}
+
+	can_build_private = {
+		always = no
+	}
+
+	ai_value = 10000
+}
+
+# Elevador Lacerda & Mercado Modelo — Salvador, Bahia (V21 — Monumento do Nordeste)
+building_elevador_lacerda = {
+	building_group = bg_monuments
+
+	icon = "gfx/interface/icons/building_icons/brz_building_elevador_lacerda.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	city_type = city
+	levels_per_mesh = 1
+	ignore_stateregion_max_level = yes
+	expandable = no
+	downsizeable = no
+	unique = yes
+
+	production_method_groups = {
+		pmg_base_building_elevador_lacerda
+	}
+
+	required_construction = construction_cost_monument
+
+	unlocking_technologies = {
+		steelworking
+	}
+
+	potential = {
+		state_region = s:STATE_BAHIA
+	}
+
+	can_build_government = {
+		custom_tooltip = {
+			text = brz_lacerda_can_build_tt
+			owner ?= {
+				c:BRZ ?= this
+				has_technology_researched = steelworking
+			}
+		}
+	}
+
+	can_build_private = {
+		always = no
+	}
+
+	ai_value = 10000
+}
+
+# Palacio do Planalto — Missao Cruls, Goias (V21 — Monumento do Centro-Oeste)
+building_planalto_brasilia = {
+	building_group = bg_monuments
+
+	icon = "gfx/interface/icons/building_icons/brz_building_planalto_brasilia.dds"
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	city_type = city
+	levels_per_mesh = 1
+	ignore_stateregion_max_level = yes
+	expandable = no
+	downsizeable = no
+	unique = yes
+
+	production_method_groups = {
+		pmg_base_building_planalto_brasilia
+	}
+
+	required_construction = construction_cost_monument
+
+	unlocking_technologies = {
+		urban_planning
+	}
+
+	potential = {
+		state_region = s:STATE_GOIAS
+	}
+
+	can_build_government = {
+		custom_tooltip = {
+			text = brz_planalto_can_build_tt
+			owner ?= {
+				has_variable = brz_capital_planalto_moved
+			}
+		}
+	}
+
+	can_build_private = {
+		always = no
+	}
+
+	ai_value = 10000
+}

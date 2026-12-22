@@ -1,0 +1,271 @@
+﻿BRZ_imperio_cruzeiro = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+	color2 = "yellow"
+	color3 = "blue"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 1.0 0.24 } position = { 0.50 0.50 } }
+		instance = { scale = { 0.16 1.0 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 1.0 0.14 } position = { 0.50 0.50 } }
+		instance = { scale = { 0.095 1.0 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.44 0.44 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.37 0.37 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_southern_cross_brazil_tilted.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.25 0.25 } position = { 0.50 0.50 } }
+	}
+
+	textured_emblem = {
+		texture = "te_crown_imperial_brazil.dds"
+		instance = { scale = { 0.26 0.26 } position = { 0.50 0.21 } }
+	}
+}
+
+BRZ_colosso_sul = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	color2 = "green"
+	color3 = "blue"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 1.0 0.334 } position = { 0.50 0.167 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { scale = { 1.0 0.334 } position = { 0.50 0.833 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_laurel_circled.dds"
+		color1 = "yellow_dark"
+		color2 = "yellow_dark"
+		instance = { scale = { 0.62 0.62 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.39 0.39 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_southern_cross_brazil_tilted.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.27 0.27 } position = { 0.50 0.50 } }
+	}
+}
+
+BRZ_estado_supremo = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+	color2 = "yellow"
+	color3 = "red_dark"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 1.0 0.44 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 1.0 0.34 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_shield_iberian.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.46 0.46 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_shield_iberian.dds"
+		color1 = "red_dark"
+		color2 = "red_dark"
+		instance = { scale = { 0.39 0.39 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_southern_cross_brazil.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.22 0.22 } position = { 0.50 0.47 } }
+	}
+}
+
+# V29: Bandeiras Historicas Dinamicas (Terceiro Reinado & Republica Trabalhista)
+BRZ_terceiro_reinado = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+	color2 = "yellow"
+	color3 = "blue"
+
+	colored_emblem = {
+		texture = "ce_rhombus.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.84 0.84 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_laurel.dds"
+		color1 = "green"
+		color2 = "yellow"
+		instance = { scale = { 0.52 0.52 } position = { 0.50 0.57 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.33 0.33 } position = { 0.50 0.54 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_southern_cross_brazil_tilted.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.22 0.22 } position = { 0.50 0.54 } }
+	}
+
+	textured_emblem = {
+		texture = "te_crown_imperial_brazil.dds"
+		instance = { scale = { 0.25 0.25 } position = { 0.50 0.24 } }
+	}
+}
+
+BRZ_republica_trabalhista = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	color2 = "green"
+	color3 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { scale = { 1.0 0.334 } position = { 0.50 0.167 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 1.0 0.334 } position = { 0.50 0.833 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.50 0.50 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_star_and_gear.dds"
+		color1 = "yellow"
+		color2 = "blue"
+		color3 = "yellow_dark"
+		instance = { scale = { 0.43 0.43 } position = { 0.50 0.50 } }
+	}
+}
+
+BRZ_republica_lusobrasileira = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	color2 = "green"
+	color3 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { scale = { 0.42 1.0 } position = { 0.21 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_armillary_sphere.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.62 0.62 } position = { 0.42 0.50 } }
+	}
+
+	textured_emblem = {
+		texture = "te_coa_portuguese_republic.dds"
+		instance = { scale = { 0.45 0.45 } position = { 0.42 0.50 } }
+	}
+}
+
+BRZ_terra_santa_cruz = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	color2 = "red"
+	color3 = "green"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { scale = { 1.0 0.10 } position = { 0.50 0.05 } }
+		instance = { scale = { 1.0 0.10 } position = { 0.50 0.95 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_cross_order_christ.dds"
+		color1 = "red"
+		color2 = "white"
+		instance = { scale = { 0.64 0.64 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.21 0.21 } position = { 0.50 0.50 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_southern_cross_brazil.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.14 0.14 } position = { 0.50 0.50 } }
+	}
+}
