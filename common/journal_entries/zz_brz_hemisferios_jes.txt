@@ -34,7 +34,7 @@ je_brz_entre_dois_hemisferios = {
 		if = {
 			limit = { NOT = { has_variable = brz_hemisferios_abertura_fired } }
 			set_variable = { name = brz_hemisferios_abertura_fired value = yes }
-			trigger_event = { id = brz_hemisferios.0 days = 1 popup = yes }
+			trigger_event = { id = brz_hemisferios.11 days = 1 popup = yes }
 		}
 	}
 

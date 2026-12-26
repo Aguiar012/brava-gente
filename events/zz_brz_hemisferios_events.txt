@@ -3,12 +3,12 @@
 # ------------------------------------------------------------------------------
 # 0. Abertura — Entre Dois Hemisferios
 # ------------------------------------------------------------------------------
-brz_hemisferios.0 = {
+brz_hemisferios.11 = {
 	type = country_event
 	placement = ROOT
-	title = brz_hemisferios.0.t
-	desc = brz_hemisferios.0.d
-	flavor = brz_hemisferios.0.f
+	title = brz_hemisferios.11.t
+	desc = brz_hemisferios.11.d
+	flavor = brz_hemisferios.11.f
 	duration = 3
 
 	event_image = {
@@ -18,7 +18,7 @@ brz_hemisferios.0 = {
 	icon = "gfx/interface/icons/event_icons/brz_je_doutrina_sul.dds"
 
 	option = {
-		name = brz_hemisferios.0.a
+		name = brz_hemisferios.11.a
 		default_option = yes
 		ai_chance = { base = 100 }
 	}
