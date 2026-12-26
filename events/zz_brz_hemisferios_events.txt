@@ -1,0 +1,553 @@
+﻿namespace = brz_hemisferios
+
+# ------------------------------------------------------------------------------
+# 0. Abertura — Entre Dois Hemisferios
+# ------------------------------------------------------------------------------
+brz_hemisferios.0 = {
+	type = country_event
+	placement = ROOT
+	title = brz_hemisferios.0.t
+	desc = brz_hemisferios.0.d
+	flavor = brz_hemisferios.0.f
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_doutrina_sul_eua"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/brz_je_doutrina_sul.dds"
+
+	option = {
+		name = brz_hemisferios.0.a
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 1. EUA 1 — Capital Ianque nos Portos Nacionais
+# ------------------------------------------------------------------------------
+brz_hemisferios.1 = {
+	type = country_event
+	placement = ROOT
+	title = brz_hemisferios.1.t
+	desc = brz_hemisferios.1.d
+	flavor = brz_hemisferios.1.f
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_portos_comercio"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		exists = c:USA
+		NOT = { has_variable = brz_hem_1_fired }
+		any_scope_treaty = {
+			binds = c:USA
+			any_scope_article = {
+				OR = {
+					has_type = trade_privilege
+					has_type = foreign_investment_rights
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_hem_1_fired value = yes }
+	}
+
+	option = {
+		name = brz_hemisferios.1.a
+		default_option = yes
+		add_modifier = { name = brz_mod_hem_capital_ianque days = normal_modifier_time }
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = -14 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hemisferios.1.b
+		change_relations = { country = c:USA value = -10 }
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = -7 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 2. EUA 2 — A Solidao no Cruzeiro do Sul
+# ------------------------------------------------------------------------------
+brz_hemisferios.2 = {
+	type = country_event
+	placement = ROOT
+	title = brz_hemisferios.2.t
+	desc = brz_hemisferios.2.d
+	flavor = brz_hemisferios.2.f
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_corte_parlamento"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		exists = c:USA
+		game_date >= 1840.1.1
+		NOT = { has_variable = brz_hem_2_fired }
+		NOT = {
+			AND = {
+				is_power_bloc_leader = yes
+				power_bloc ?= { has_identity = identity:identity_military_treaty_organization }
+			}
+		}
+		num_defensive_pacts <= 2
+	}
+
+	immediate = {
+		set_variable = { name = brz_hem_2_fired value = yes }
+	}
+
+	option = {
+		name = brz_hemisferios.2.a
+		default_option = yes
+		add_modifier = { name = brz_mod_hem_solidao_sul days = normal_modifier_time }
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = -14 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = brz_hemisferios.2.b
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_very_small
+		}
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = -6 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 3. EUA 3 — A Revolucao de Hampton Roads
+# ------------------------------------------------------------------------------
+brz_hemisferios.3 = {
+	type = country_event
+	placement = ROOT
+	title = brz_hemisferios.3.t
+	desc = brz_hemisferios.3.d
+	flavor = brz_hemisferios.3.f
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_marinha_armada"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		exists = c:USA
+		game_date >= 1862.4.1 # Hampton Roads: marco de 1862
+		NOT = { has_variable = brz_hem_3_fired }
+		NOT = { has_variable = brz_hem_7_fired }
+		c:USA = {
+			OR = {
+				has_technology_researched = ironclad_tech
+				has_technology_researched = monitor_tech
+			}
+		}
+		NOR = {
+			has_technology_researched = ironclad_tech
+			has_technology_researched = monitor_tech
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_hem_3_fired value = yes }
+	}
+
+	option = {
+		name = brz_hemisferios.3.a
+		default_option = yes
+		add_modifier = { name = brz_mod_hem_hampton_roads_atraso days = normal_modifier_time }
+		add_modifier = {
+			name = brz_modifier_expedition_cost
+			days = short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = -15 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hemisferios.3.b
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = -12 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 4. EUA 4 — A Esquadra Americana no Prata (1858-1859)
+# ------------------------------------------------------------------------------
+brz_hemisferios.4 = {
+	type = country_event
+	placement = ROOT
+	title = brz_hemisferios.4.t
+	desc = brz_hemisferios.4.d
+	flavor = brz_hemisferios.4.f
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_navio_patrulha"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		exists = c:USA
+		game_date >= 1858.12.30 # a esquadra de Shubrick sobe o Prata
+		exists = c:PRG
+		NOT = { has_variable = brz_hem_4_fired }
+		navy_size < c:USA.navy_size
+	}
+
+	immediate = {
+		set_variable = { name = brz_hem_4_fired value = yes }
+	}
+
+	option = {
+		name = brz_hemisferios.4.a
+		default_option = yes
+		add_modifier = { name = brz_mod_hem_frota_branca_pressao days = normal_modifier_time }
+		change_relations = { country = c:USA value = 10 }
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = -15 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = brz_hemisferios.4.b
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = -10 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+# ------------------------------------------------------------------------------
+# 5. BRASIL 1 — Portas Fechadas aos Mercadores de Washington
+# ------------------------------------------------------------------------------
+brz_hemisferios.5 = {
+	type = country_event
+	placement = ROOT
+	title = brz_hemisferios.5.t
+	desc = brz_hemisferios.5.d
+	flavor = brz_hemisferios.5.f
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_gabinete_imperial"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		exists = c:USA
+		game_date >= 1841.12.12 # fim do tratado de comercio de 1828
+		NOT = { has_variable = brz_hem_5_fired }
+		c:USA = { relations:root < 20 }
+		NOT = {
+			any_scope_treaty = {
+				binds = c:USA
+				any_scope_article = {
+					OR = {
+						has_type = trade_privilege
+						has_type = foreign_investment_rights
+					}
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_hem_5_fired value = yes }
+	}
+
+	option = {
+		name = brz_hemisferios.5.a
+		default_option = yes
+		add_modifier = { name = brz_mod_hem_portas_fechadas days = normal_modifier_time }
+		change_relations = { country = c:USA value = -10 }
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = 14 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hemisferios.5.b
+		ig:ig_industrialists ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = 10 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 6. BRASIL 2 — A Liga da Cruz do Sul
+# ------------------------------------------------------------------------------
+brz_hemisferios.6 = {
+	type = country_event
+	placement = ROOT
+	title = brz_hemisferios.6.t
+	desc = brz_hemisferios.6.d
+	flavor = brz_hemisferios.6.f
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_pampas_farroupilha"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/brz_je_diplomacia_rio_branco.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		NOT = { has_variable = brz_hem_6_fired }
+		OR = {
+			AND = {
+				is_power_bloc_leader = yes
+				power_bloc ?= { has_identity = identity:identity_military_treaty_organization }
+			}
+			num_defensive_pacts >= 3
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_hem_6_fired value = yes }
+	}
+
+	option = {
+		name = brz_hemisferios.6.a
+		default_option = yes
+		add_modifier = { name = brz_mod_hem_liga_cruz_sul days = normal_modifier_time }
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = 15 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hemisferios.6.b
+		cu:brazilian ?= { add_fervor = 4 }
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = 12 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 7. BRASIL 3 — O Leviata de Aco do Sul
+# ------------------------------------------------------------------------------
+brz_hemisferios.7 = {
+	type = country_event
+	placement = ROOT
+	title = brz_hemisferios.7.t
+	desc = brz_hemisferios.7.d
+	flavor = brz_hemisferios.7.f
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_v37_arsenal_ilha_cobras"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		exists = c:USA
+		NOT = { has_variable = brz_hem_7_fired }
+		NOT = { has_variable = brz_hem_3_fired }
+		OR = {
+			has_technology_researched = ironclad_tech
+			has_technology_researched = monitor_tech
+		}
+		c:USA = {
+			NOR = {
+				has_technology_researched = ironclad_tech
+				has_technology_researched = monitor_tech
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = brz_hem_7_fired value = yes }
+	}
+
+	option = {
+		name = brz_hemisferios.7.a
+		default_option = yes
+		add_modifier = { name = brz_mod_hem_leviata_aco_sul days = normal_modifier_time }
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = 15 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hemisferios.7.b
+		change_relations = { country = c:USA value = -15 }
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = 15 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 8. BRASIL 4 — A Supremacia da Esquadra de Guanabara
+# ------------------------------------------------------------------------------
+brz_hemisferios.8 = {
+	type = country_event
+	placement = ROOT
+	title = brz_hemisferios.8.t
+	desc = brz_hemisferios.8.d
+	flavor = brz_hemisferios.8.f
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_marinha_armada"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		c:BRZ ?= this
+		exists = c:USA
+		game_date >= 1848.1.1
+		NOT = { has_variable = brz_hem_8_fired }
+		navy_size > c:USA.navy_size
+		navy_size >= 25
+	}
+
+	immediate = {
+		set_variable = { name = brz_hem_8_fired value = yes }
+	}
+
+	option = {
+		name = brz_hemisferios.8.a
+		default_option = yes
+		add_modifier = { name = brz_mod_hem_esquadra_guanabara days = normal_modifier_time }
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = 15 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hemisferios.8.b
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = brz_ig_aprovacao_alta days = short_modifier_time }
+		}
+		je:je_brz_entre_dois_hemisferios ?= {
+			add_progress = { value = 12 name = brz_hemisferios_bar }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 9. DESFECHO FRACASSO (Doutrina Monroe) — America para os americanos... do Norte
+# ------------------------------------------------------------------------------
+brz_hemisferios.9 = {
+	type = country_event
+	placement = ROOT
+	title = brz_hemisferios.9.t
+	desc = brz_hemisferios.9.d
+	flavor = brz_hemisferios.9.f
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_doutrina_sul_eua"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/brz_je_doutrina_sul.dds"
+
+	option = {
+		name = brz_hemisferios.9.a
+		default_option = yes
+		add_modifier = { name = brz_mod_hem_desfecho_monroe days = long_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hemisferios.9.b
+		add_modifier = { name = brz_mod_hem_desfecho_monroe days = normal_modifier_time }
+		cu:brazilian ?= { add_fervor = 5 }
+		ai_chance = { base = 40 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 10. DESFECHO SUCESSO (Doutrina Austral) — America e um Continente
+# ------------------------------------------------------------------------------
+brz_hemisferios.10 = {
+	type = country_event
+	placement = ROOT
+	title = brz_hemisferios.10.t
+	desc = brz_hemisferios.10.d
+	flavor = brz_hemisferios.10.f
+	duration = 3
+
+	event_image = {
+		video = "brz_evt_coroa_atlantico"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/brz_je_doutrina_sul.dds"
+
+	option = {
+		name = brz_hemisferios.10.a
+		default_option = yes
+		add_modifier = { name = brz_mod_hem_desfecho_austral days = long_modifier_time }
+		cu:brazilian ?= { add_fervor = 6 }
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = brz_hemisferios.10.b
+		add_modifier = { name = brz_mod_hem_desfecho_austral days = long_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		ai_chance = { base = 40 }
+	}
+}

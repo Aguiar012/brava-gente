@@ -24,6 +24,11 @@ je_brz_doutrina_do_sul = {
 		c:BRZ ?= THIS
 		country_rank >= rank_value:major_power
 		exists = c:USA
+		# continua a disputa de Entre Dois Hemisferios: espera ela acabar (no maximo ate 1870)
+		OR = {
+			NOT = { has_journal_entry = je_brz_entre_dois_hemisferios }
+			game_date >= 1870.1.1
+		}
 		OR = {
 			country_rank >= rank_value:great_power
 			has_diplomatic_pact = { who = c:USA type = rivalry }

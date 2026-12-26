@@ -1,0 +1,108 @@
+﻿# ==============================================================================
+# Diario Dinamico Bidirecional — Entre Dois Hemisferios (Fase 1: 1836-1864)
+# ==============================================================================
+je_brz_entre_dois_hemisferios = {
+	icon = "gfx/interface/icons/event_icons/brz_je_doutrina_sul.dds"
+
+	group = je_group_brz_soberania_atlantica
+
+	activation_description = {
+		always = yes
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+
+	is_shown_in_lobby = {
+		c:BRZ ?= THIS
+	}
+
+	is_shown_when_inactive = {
+		c:BRZ ?= THIS
+		NOT = { has_variable = brz_hemisferios_concluido }
+	}
+
+	possible = {
+		c:BRZ ?= THIS
+		exists = c:USA
+		game_date >= 1836.1.1
+		game_date <= 1864.12.31
+		NOT = { has_variable = brz_hemisferios_concluido }
+	}
+
+	immediate = {
+		c:USA ?= { save_scope_as = usa_scope }
+		if = {
+			limit = { NOT = { has_variable = brz_hemisferios_abertura_fired } }
+			set_variable = { name = brz_hemisferios_abertura_fired value = yes }
+			trigger_event = { id = brz_hemisferios.0 days = 1 popup = yes }
+		}
+	}
+
+	scripted_progress_bar = brz_hemisferios_bar
+
+	on_monthly_pulse = {
+		events = {
+			brz_hemisferios.1
+			brz_hemisferios.2
+			brz_hemisferios.3
+			brz_hemisferios.4
+			brz_hemisferios.5
+			brz_hemisferios.6
+			brz_hemisferios.7
+			brz_hemisferios.8
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = brz_hemisferios_austral_100_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(brz_hemisferios_bar)" >= 100
+				}
+			}
+		}
+		effect = {
+			set_variable = { name = brz_hemisferios_concluido value = yes }
+			set_variable = { name = brz_hemisferios_vitoria_austral value = yes }
+			trigger_event = { id = brz_hemisferios.10 popup = yes }
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = brz_hemisferios_monroe_0_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(brz_hemisferios_bar)" <= 0
+				}
+			}
+		}
+		effect = {
+			set_variable = { name = brz_hemisferios_concluido value = yes }
+			set_variable = { name = brz_hemisferios_vitoria_monroe value = yes }
+			trigger_event = { id = brz_hemisferios.9 popup = yes }
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			NOT = { exists = c:USA }
+		}
+		effect = {
+			set_variable = { name = brz_hemisferios_concluido value = yes }
+		}
+	}
+
+	weight = 90
+}
