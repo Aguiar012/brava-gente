@@ -6,6 +6,7 @@ A parte da versão nova vira a nota de mudanças na Steam. Escreva em português
 
 *Ainda não foi para a Steam.*
 
+- Novo diário **Entre Dois Hemisférios**, escrito pelo Ticolouro: o Brasil disputa com os Estados Unidos quem fala pela América do Sul. Traz eventos com cenas animadas próprias e se liga à Doutrina do Sul, que só começa depois que essa disputa termina (ou em 1870).
 - Os eventos do Brasil na África e na América do Norte e Central agora reconhecem todas as regiões. Antes quase todas eram ignoradas.
 - Consertados mais de 50 textos históricos que davam erro ao abrir.
 - A Crise Platina não trava mais. Se o Brasil anexar o Paraguai antes do caso do Marquês de Olinda, o diário termina com a hegemonia no Prata; se outro país ficar com ele, o diário se encerra. A decisão de intervir some quando não há mais Uruguai.
@@ -20,6 +21,7 @@ A parte da versão nova vira a nota de mudanças na Steam. Escreva em português
 
 *English*
 
+- New journal entry **Between Two Hemispheres**, written by Ticolouro: Brazil and the United States compete over who speaks for South America. It has events with their own animated scenes and leads into the Southern Doctrine, which only starts once this dispute is over (or in 1870).
 - The events about Brazil in Africa and in North and Central America now recognize every region there. Most were being ignored.
 - Fixed over 50 historical texts that caused errors when opened.
 - The Platine Crisis no longer gets stuck. If Brazil annexes Paraguay before the Marquês de Olinda affair, the journal entry ends with hegemony in the Plata; if another country takes it, the entry closes. The intervention decision disappears once Uruguay is gone.

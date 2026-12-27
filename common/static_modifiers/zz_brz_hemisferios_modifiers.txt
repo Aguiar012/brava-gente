@@ -1,0 +1,65 @@
+﻿# ==============================================================================
+# Modificadores — Entre Dois Hemisferios (Prazos 5 e 10 anos, sem permanentes)
+# ==============================================================================
+brz_mod_hem_capital_ianque = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_infrastructure_mult = 0.08
+	building_port_throughput_add = 0.08
+	country_prestige_mult = -0.05
+}
+
+brz_mod_hem_solidao_sul = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_influence_mult = -0.10
+	country_diplomatic_reputation_add = -1
+}
+
+brz_mod_hem_hampton_roads_atraso = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	country_prestige_from_navy_power_projection_mult = -0.10
+	country_military_tech_research_speed_mult = 0.08
+}
+
+brz_mod_hem_frota_branca_pressao = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_add = -5
+	country_influence_mult = -0.08
+}
+
+brz_mod_hem_portas_fechadas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.05
+	state_trade_advantage_mult = 0.08
+}
+
+brz_mod_hem_liga_cruz_sul = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.12
+	country_diplomatic_reputation_add = 2
+}
+
+brz_mod_hem_leviata_aco_sul = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_from_navy_power_projection_mult = 0.12
+	building_shipyard_throughput_add = 0.10
+}
+
+brz_mod_hem_esquadra_guanabara = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 8
+	country_prestige_from_navy_power_projection_mult = 0.15
+}
+
+brz_mod_hem_desfecho_monroe = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_prestige_mult = -0.10
+	country_influence_mult = -0.15
+	state_trade_capacity_mult = 0.10
+}
+
+brz_mod_hem_desfecho_austral = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 12
+	country_influence_mult = 0.15
+	country_prestige_from_navy_power_projection_mult = 0.15
+}

@@ -448,3 +448,23 @@ brz_evt_v37_universidade_usp = {
 	video = "gfx/event_pictures/evt_brz_v37_universidade_usp.bk2"
 	audio = "event:/SFX/Events/europenorthamerica/university_lecture"
 }
+
+brz_evt_hemisferios_continente = {
+	video = "gfx/event_pictures/evt_brz_hemisferios_continente.bk2"
+	audio = "event:/SFX/Events/southamerica/aristocrats"
+}
+
+brz_evt_hemisferios_monroe = {
+	video = "gfx/event_pictures/evt_brz_hemisferios_monroe.bk2"
+	audio = "event:/SFX/Events/unspecific/signed_contract"
+}
+
+brz_evt_hemisferios_esquadra_prata = {
+	video = "gfx/event_pictures/evt_brz_hemisferios_esquadra_prata.bk2"
+	audio = "event:/SFX/Events/unspecific/steam_ship"
+}
+
+brz_evt_hemisferios_couracado = {
+	video = "gfx/event_pictures/evt_brz_hemisferios_couracado.bk2"
+	audio = "event:/SFX/Events/unspecific/gears_pistons"
+}

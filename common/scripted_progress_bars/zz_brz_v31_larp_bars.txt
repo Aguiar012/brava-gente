@@ -10,6 +10,28 @@ brz_v31_doutrina_sul_bar = {
 		progress_condition = {
 			limit = {
 				owner = {
+					has_variable = brz_hemisferios_vitoria_austral
+				}
+			}
+			add = {
+				desc = "brz_hemisferios_heranca_austral_tt"
+				value = 0.30
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					has_variable = brz_hemisferios_vitoria_monroe
+				}
+			}
+			subtract = {
+				desc = "brz_hemisferios_heranca_monroe_tt"
+				value = 0.25
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
 					country_rank >= rank_value:great_power
 				}
 			}
