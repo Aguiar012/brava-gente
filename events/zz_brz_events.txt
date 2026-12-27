@@ -628,7 +628,11 @@ brz_hist.9 = {
 
 	trigger = {
 		NOT = { has_variable = brz_santos_dumont_fired }
-		game_date >= 1905.1.1
+		game_date >= 1906.11.12
+		OR = {
+			has_variable = brz_v23_115_fired # primeiro o voo de outubro, depois o recorde
+			game_date >= 1908.1.1
+		}
 		OR = {
 			has_technology_researched = military_aviation
 			has_technology_researched = electrical_capacitors
@@ -1007,7 +1011,7 @@ brz_hist.16 = {
 	trigger = {
 		NOT = { has_variable = brz_medalha_berlim_fired }
 		has_variable = brz_manguinhos_done
-		game_date >= 1906.1.1
+		game_date >= 1907.9.23
 		any_scope_state = {
 			state_region = s:STATE_RIO_DE_JANEIRO
 			is_incorporated = yes
@@ -3004,7 +3008,7 @@ brz_hist.62 = {
 
 	trigger = {
 		c:BRZ ?= this
-		game_date >= 1894.1.1
+		game_date >= 1898.11.15
 		NOT = { has_variable = brz_v16_62_fired }
 	}
 
@@ -3146,7 +3150,7 @@ brz_hist.64 = {
 
 	trigger = {
 		c:BRZ ?= this
-		game_date >= 1848.1.1
+		game_date >= 1848.11.7
 		NOT = { has_variable = brz_v16_64_fired }
 	}
 
@@ -4041,6 +4045,11 @@ brz_hist.79 = {
 		c:BRZ ?= this
 		game_date >= 1865.1.1
 		NOT = { has_variable = brz_v19_79_fired }
+		# a Crise Platina ja conta o Riachuelo (brz_v35_war.3): aqui so em outra guerra depois dela
+		exists = c:PRG
+		has_war_with = c:PRG
+		has_variable = brz_v35_crise_platina_done
+		NOT = { has_variable = brz_v35_war_3_fired }
 	}
 
 	immediate = {
@@ -4616,7 +4625,7 @@ brz_hist.88 = {
 
 	trigger = {
 		c:BRZ ?= this
-		game_date >= 1929.10.1
+		game_date >= 1929.10.24
 		NOT = { has_variable = brz_v19_88_fired }
 	}
 
@@ -4701,7 +4710,7 @@ brz_hist.89 = {
 
 	trigger = {
 		c:BRZ ?= this
-		game_date >= 1930.1.1
+		game_date >= 1931.6.12
 		NOT = { has_variable = brz_v19_89_fired }
 	}
 
@@ -6176,7 +6185,7 @@ brz_hist.115 = {
 
 	trigger = {
 		c:BRZ ?= this
-		game_date >= 1906.1.1
+		game_date >= 1906.10.23
 		has_technology_researched = combustion_engine
 		NOT = { has_variable = brz_v23_115_fired }
 	}

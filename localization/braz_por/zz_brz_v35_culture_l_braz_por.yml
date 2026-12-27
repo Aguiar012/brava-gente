@@ -54,11 +54,11 @@
  brz_v35_cult.5.a: "Aplaudir Carlos Gomes como arauto da alta cultura brasileira."
  brz_v35_cult.5.b: "Estreitar o intercâmbio lírico entre os teatros do Brasil e da Itália."
 
- brz_v35_cult.6.t: "O Voo do 14-Bis em Paris"
- brz_v35_cult.6.d: "Diante da multidão e dos comissários do Aeroclube em Bagatelle, próximo a Paris, o inventor mineiro Alberto Santos Dumont faz decolar pelos próprios meios o aeroplano mais pesado que o ar, o 14-Bis, inaugurando a era da aviação mundial e elevando o prestígio científico de [ROOT.GetCountry.GetName] perante [SCOPE.sCountry('fra_scope').GetName] e todas as potências."
- brz_v35_cult.6.f: "«Pela primeira vez na história humana, um aparelho mais pesado que o ar ergueu-se do solo por força própria.»"
+ brz_v35_cult.6.t: "Santos-Dumont Constrói o 14-Bis"
+ brz_v35_cult.6.d: "Depois de contornar a Torre Eiffel em um dirigível, em 1901, o inventor mineiro Alberto Santos-Dumont prepara em Paris um aparelho mais pesado que o ar. Os primeiros ensaios serão feitos com o aeroplano preso ao seu balão número 14, e daí vem o nome: 14-Bis. O apoio de [ROOT.GetCountry.GetName] pode pesar na corrida pelo primeiro voo."
+ brz_v35_cult.6.f: "«Falta provar, diante de todos, que uma máquina mais pesada que o ar sobe por força própria.»"
  brz_v35_cult.6.a: "Apoiar os ensaios aeronáuticos e franquear o invento à humanidade."
- brz_v35_cult.6.b: "Converter a proeza aérea de Paris em prestígio diplomático e científico."
+ brz_v35_cult.6.b: "Transformar os ensaios de Paris em prestígio diplomático e científico."
 
  brz_v35_cult.7.t: "O Bondinho do Pão de Açúcar"
  brz_v35_cult.7.d: "Concebido pelo engenheiro Augusto Ferreira Ramos, o audacioso teleférico suspenso por cabos de aço liga a Praia Vermelha ao Morro da Urca e ao cume do Pão de Açúcar sobre a Baía de Guanabara. A obra transforma a paisagem de [SCOPE.sState('rio_scope').GetName] em emblema da modernidade técnica de [ROOT.GetCountry.GetName]."

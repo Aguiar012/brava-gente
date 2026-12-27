@@ -10,7 +10,7 @@
  brz_v31_doutrina_sul_usa_surpassed_tt:0 "Os #bold Estados Unidos#! foram superados em prestígio pelo Brasil, subjugados ou deixaram de existir"
 
  brz_v31_doutrina_sul_bar:0 "Ascensão da Doutrina do Sul"
- brz_v31_doutrina_sul_bar_desc:0 "Mede o peso naval, diplomático e moral do Brasil na disputa pela liderança das Américas diante da Doutrina Monroe."
+ brz_v31_doutrina_sul_bar_desc:0 "Doutrina do Sul: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#!"
  brz_v31_bar_great_power_tt:0 "O Brasil é uma #bold Grande Potência#!"
  brz_v31_bar_prestige_usa_tt:0 "O prestígio brasileiro supera o dos #bold Estados Unidos#!"
  brz_v31_bar_navy_hemispheric_tt:0 "A Armada Brasileira conta com pelo menos quarenta flotilhas"

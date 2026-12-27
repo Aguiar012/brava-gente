@@ -26,6 +26,7 @@ brz_v35_war.1 = {
 	trigger = {
 		c:BRZ ?= this
 		NOT = { has_variable = brz_v35_war_1_fired }
+		NOT = { has_variable = brz_v35_crise_platina_done }
 		OR = {
 			has_variable = brz_v35_intervencao_prata_taken
 			AND = {
@@ -175,7 +176,9 @@ brz_v35_war.2 = {
 	trigger = {
 		c:BRZ ?= this
 		NOT = { has_variable = brz_v35_war_2_fired }
+		NOT = { has_variable = brz_v35_crise_platina_done }
 		exists = c:PRG
+		NOT = { c:PRG = { is_subject_of = ROOT } }
 		OR = {
 			has_war_with = c:PRG
 			game_date >= 1864.1.1
@@ -333,98 +336,8 @@ brz_v35_war.2 = {
 			}
 		}
 		if = {
-			limit = {
-				exists = c:PRG
-				NOT = { has_war_with = c:PRG }
-				NOT = { has_truce_with = c:PRG }
-				is_diplomatic_play_committed_participant = no
-				aggressive_diplomatic_plays_permitted = yes
-				c:PRG = {
-					is_diplomatic_play_committed_participant = no
-					NOT = { is_subject_of = ROOT }
-					NOT = { is_country_type = decentralized }
-				}
-			}
-			c:PRG = {
-				if = {
-					limit = {
-						any_scope_state = { state_region = s:STATE_MATO_GROSSO }
-					}
-					random_scope_state = {
-						limit = { state_region = s:STATE_MATO_GROSSO }
-						save_scope_as = prg_target_state
-					}
-				}
-				else_if = {
-					limit = {
-						any_scope_state = { state_region = s:STATE_BAJO_PARAGUAY }
-					}
-					random_scope_state = {
-						limit = { state_region = s:STATE_BAJO_PARAGUAY }
-						save_scope_as = prg_target_state
-					}
-				}
-				else = {
-					random_scope_state = {
-						save_scope_as = prg_target_state
-					}
-				}
-			}
-			if = {
-				limit = { exists = scope:prg_target_state }
-				if = {
-					limit = { NOT = { has_claim = scope:prg_target_state.state_region } }
-					scope:prg_target_state.state_region = {
-						add_claim = ROOT
-					}
-				}
-				create_diplomatic_play = {
-					target_country = c:PRG
-					target_state = scope:prg_target_state
-					escalation = 60
-					type = dp_return_state
-				}
-				hidden_effect = {
-					change_infamy = -6
-				}
-				random_diplomatic_play = {
-					limit = {
-						initiator = ROOT
-						target = c:PRG
-						is_war = no
-					}
-					if = {
-						limit = {
-							exists = c:ARG
-							c:ARG = {
-								is_diplomatic_play_committed_participant = no
-								aggressive_diplomatic_plays_permitted = yes
-								NOT = { has_war_with = ROOT }
-								NOT = { has_war_with = c:PRG }
-								NOT = { has_truce_with = c:PRG }
-								NOT = { is_subject_of = c:PRG }
-								has_interest_marker_in_region = sr:region_la_plata
-							}
-						}
-						add_initiator_backers = { c:ARG }
-					}
-					if = {
-						limit = {
-							exists = c:URU
-							c:URU = {
-								is_diplomatic_play_committed_participant = no
-								aggressive_diplomatic_plays_permitted = yes
-								NOT = { has_war_with = ROOT }
-								NOT = { has_war_with = c:PRG }
-								NOT = { has_truce_with = c:PRG }
-								NOT = { is_subject_of = c:PRG }
-								has_interest_marker_in_region = sr:region_la_plata
-							}
-						}
-						add_initiator_backers = { c:URU }
-					}
-				}
-			}
+			limit = { brz_v35_pode_dar_ultimato = yes }
+			brz_v35_dar_ultimato_paraguai = yes
 		}
 		else = {
 			change_infamy = 5
@@ -564,6 +477,7 @@ brz_v35_war.2 = {
 
 	option = {
 		name = brz_v35_war.2.c
+		set_variable = { name = brz_v35_crise_encerrada value = yes }
 		add_modifier = {
 			name = brz_v35_mod_mediacao_prata
 			days = long_modifier_time
@@ -665,15 +579,10 @@ brz_v35_war.3 = {
 		c:BRZ ?= this
 		NOT = { has_variable = brz_v35_war_3_fired }
 		has_variable = brz_v35_war_2_fired
-		OR = {
-			has_war_with = c:PRG
-			has_war_with = c:ARG
-			AND = {
-				has_variable = brz_v35_alianca_forjada
-				game_date >= 1865.6.1
-			}
-			game_date >= 1866.6.1
-		}
+		NOT = { has_variable = brz_v35_crise_platina_done }
+		# so com guerra de verdade contra o Paraguai
+		exists = c:PRG
+		has_war_with = c:PRG
 	}
 
 	immediate = {
@@ -743,9 +652,10 @@ brz_v35_war.4 = {
 		c:BRZ ?= this
 		NOT = { has_variable = brz_v35_war_4_fired }
 		has_variable = brz_v35_war_3_fired
+		# o pos-guerra espera a paz com o Paraguai
 		OR = {
-			is_at_war = no
-			game_date >= 1871.1.1
+			NOT = { exists = c:PRG }
+			NOT = { has_war_with = c:PRG }
 		}
 	}
 

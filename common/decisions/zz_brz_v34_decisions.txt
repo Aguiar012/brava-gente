@@ -191,6 +191,7 @@ brz_v34_tratado_petropolis = {
 			any_scope_state = {
 				owner = {
 					NOT = { this = ROOT }
+					is_player = no
 				}
 			}
 		}

@@ -1,0 +1,60 @@
+﻿# Crise Platina: o ultimato ao Paraguai espera a tregua acabar
+
+brz_btn_v35_insistir_ultimato = {
+	name = "brz_btn_v35_insistir_ultimato"
+	desc = "brz_btn_v35_insistir_ultimato_desc"
+
+	visible = {
+		brz_v35_ultimato_pendente = yes
+	}
+
+	possible = {
+		brz_v35_pode_dar_ultimato = yes
+	}
+
+	effect = {
+		brz_v35_dar_ultimato_paraguai = yes
+	}
+
+	ai_chance = {
+		value = 15
+		if = {
+			limit = {
+				OR = {
+					in_default = yes
+					is_at_war = yes
+				}
+			}
+			add = -50
+		}
+	}
+}
+
+brz_btn_v35_retirar_ultimato = {
+	name = "brz_btn_v35_retirar_ultimato"
+	desc = "brz_btn_v35_retirar_ultimato_desc"
+
+	visible = {
+		brz_v35_ultimato_pendente = yes
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		set_variable = { name = brz_v35_crise_encerrada value = yes }
+		change_infamy = -2
+		change_relations = { country = c:PRG value = 15 }
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = brz_v35_ig_descontentamento_prata
+				days = normal_modifier_time
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 5
+	}
+}

@@ -2,7 +2,15 @@
  # Entrada de Diário & Tooltips (Crise Platina)
  je_brz_v35_crise_platina: "Crise Platina & Guerra da Tríplice Aliança"
  je_brz_v35_crise_platina_reason: "A disputa pela navegação nos rios Paraná e Paraguai, as lutas faccionais no Uruguai e a ascensão militar de Assunção colocam à prova a hegemonia de [ROOT.GetCountry.GetName] na Bacia do Prata. Das intervenções platinas ao pós-guerra, a campanha redefinirá as fronteiras do Cone Sul e o papel político do Exército brasileiro."
- je_brz_v35_crise_platina_complete_tt: "Concluiu a cadeia histórica da Crise Platina e o desfecho do pós-guerra no Cone Sul."
+ je_brz_v35_crise_platina_complete_tt: "A Crise Platina chegou ao pós-guerra, ou o Brasil passou a controlar o Paraguai"
+ je_brz_v35_crise_platina_fail_tt: "Outro país ficou com o Paraguai"
+ je_brz_v35_crise_platina_paz_header: "Paz negociada"
+ je_brz_v35_crise_platina_paz_tt: "O Brasil escolheu a mediação, retirou o ultimato, ou a disputa com o Paraguai acabou sem guerra"
+ je_brz_v35_crise_platina_paz_conclusion_desc: "A crise no Prata acabou na mesa de negociação. Não houve Riachuelo, nem pós-guerra."
+ brz_btn_v35_insistir_ultimato: "Insistir no ultimato ao Paraguai"
+ brz_btn_v35_insistir_ultimato_desc: "O caso do Marquês de Olinda continua sem resposta. Exigir reparação de Assunção assim que a trégua ou outra disputa não impedir."
+ brz_btn_v35_retirar_ultimato: "Retirar o ultimato"
+ brz_btn_v35_retirar_ultimato_desc: "Encerrar a crise com o Paraguai sem guerra. O Exército não vai gostar."
 
  # Decisão
  brz_v35_intervencao_prata: "Intervenção Diplomática e Militar no Prata"
@@ -44,8 +52,8 @@
  brz_v35_war.2.b: "Selar a Tríplice Aliança e Preparar a Fronteira"
  brz_v35_war.2.c: "Mediação Diplomática no Prata"
 
- brz_v35_war.3.t: "Batalha Naval do Riachuelo e o Comando de Caxias"
- brz_v35_war.3.d: "Sob o comando firme do Almirante Barroso nas águas estreitas do Riachuelo e com a reorganização logística conduzida pelo Duque de Caxias nas marchas terrestres, [SCOPE.gsInterestGroup('armed_forces_ig').GetName] transforma uma campanha extenuante em demonstração de disciplina naval, engenharia militar e coesão nacional."
+ brz_v35_war.3.t: "A Vitória de Barroso no Riachuelo e o Comando de Caxias (1865–1866)"
+ brz_v35_war.3.d: "Nas águas estreitas do Riachuelo, a esquadra do Almirante Barroso vence a batalha que decide o controle dos rios. No ano seguinte, em terra, o Marquês de Caxias assume o comando das tropas e reorganiza a campanha. [SCOPE.gsInterestGroup('armed_forces_ig').GetName] sai da guerra com disciplina, prestígio e ambição política."
  brz_v35_war.3.f: "«Sustentar o fogo que a vitória é nossa!» — Almirante Francisco Manuel Barroso, 1865"
  brz_v35_war.3.a: "Consagrar a supremacia naval da Armada e a ofensiva de Caxias"
  brz_v35_war.3.b: "Reestruturar os corpos de campanha e amparar os combatentes"

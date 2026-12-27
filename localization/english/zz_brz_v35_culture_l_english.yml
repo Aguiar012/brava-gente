@@ -54,11 +54,11 @@
  brz_v35_cult.5.a: "Hail Carlos Gomes as a herald of Brazilian high culture."
  brz_v35_cult.5.b: "Deepen lyrical exchanges between Brazilian and Italian opera houses."
 
- brz_v35_cult.6.t: "Flight of the 14-Bis in Paris"
- brz_v35_cult.6.d: "Before cheering crowds and Aero-Club judges at Bagatelle near Paris, Minas Gerais inventor Alberto Santos Dumont pilots the heavier-than-air 14-Bis into sustained powered flight, ushering in the age of aviation and lifting the scientific renown of [ROOT.GetCountry.GetName] before [SCOPE.sCountry('fra_scope').GetName] and the great powers."
- brz_v35_cult.6.f: "«For the first time in human memory, a heavier-than-air machine rose from the earth under its own power.»"
+ brz_v35_cult.6.t: "Santos-Dumont Builds the 14-Bis"
+ brz_v35_cult.6.d: "After rounding the Eiffel Tower in an airship in 1901, Minas Gerais inventor Alberto Santos-Dumont is preparing a heavier-than-air machine in Paris. Its first trials will be made with the aeroplane slung beneath his airship number 14, hence the name: 14-Bis. Support from [ROOT.GetCountry.GetName] could weigh in the race for the first flight."
+ brz_v35_cult.6.f: "«It remains to be proven, before all eyes, that a heavier-than-air machine can rise under its own power.»"
  brz_v35_cult.6.a: "Sponsor domestic aviation research and leave the invention open to humanity."
- brz_v35_cult.6.b: "Turn the Paris flight into diplomatic prestige and scientific cooperation."
+ brz_v35_cult.6.b: "Turn the Paris trials into diplomatic prestige and scientific cooperation."
 
  brz_v35_cult.7.t: "The Sugarloaf Mountain Cable Car"
  brz_v35_cult.7.d: "Designed by engineer Augusto Ferreira Ramos, a daring steel-cable aerial tramway links Praia Vermelha to Morro da Urca and the granite summit of Sugarloaf Mountain above Guanabara Bay. The feat reshapes the skyline of [SCOPE.sState('rio_scope').GetName] as a proud emblem of modern engineering in [ROOT.GetCountry.GetName]."

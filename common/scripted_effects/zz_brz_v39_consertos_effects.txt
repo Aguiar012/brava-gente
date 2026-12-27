@@ -1,0 +1,93 @@
+﻿# Efeitos usados em mais de um lugar
+
+# Escopo: Brasil. Abre a jogada diplomatica contra o Paraguai, com apoio da
+# Argentina e do Uruguai se puderem. Usado pelo evento do Marques de Olinda e
+# pelo botao do diario. So marca o ultimato depois que a jogada existe.
+brz_v35_dar_ultimato_paraguai = {
+	c:PRG = {
+		if = {
+			limit = {
+				any_scope_state = { state_region = s:STATE_MATO_GROSSO }
+			}
+			random_scope_state = {
+				limit = { state_region = s:STATE_MATO_GROSSO }
+				save_scope_as = prg_target_state
+			}
+		}
+		else_if = {
+			limit = {
+				any_scope_state = { state_region = s:STATE_BAJO_PARAGUAY }
+			}
+			random_scope_state = {
+				limit = { state_region = s:STATE_BAJO_PARAGUAY }
+				save_scope_as = prg_target_state
+			}
+		}
+		else = {
+			random_scope_state = {
+				save_scope_as = prg_target_state
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:prg_target_state }
+		if = {
+			limit = { NOT = { has_claim = scope:prg_target_state.state_region } }
+			scope:prg_target_state.state_region = {
+				add_claim = ROOT
+			}
+		}
+		create_diplomatic_play = {
+			target_country = c:PRG
+			target_state = scope:prg_target_state
+			escalation = 60
+			type = dp_return_state
+		}
+		hidden_effect = {
+			change_infamy = -6
+		}
+		random_diplomatic_play = {
+			limit = {
+				initiator = ROOT
+				target = c:PRG
+				is_war = no
+			}
+			if = {
+				limit = {
+					exists = c:ARG
+					c:ARG = {
+						is_diplomatic_play_committed_participant = no
+						aggressive_diplomatic_plays_permitted = yes
+						NOT = { has_war_with = ROOT }
+						NOT = { has_war_with = c:PRG }
+						NOT = { has_truce_with = c:PRG }
+						NOT = { is_subject_of = c:PRG }
+						has_interest_marker_in_region = sr:region_la_plata
+					}
+				}
+				add_initiator_backers = { c:ARG }
+			}
+			if = {
+				limit = {
+					exists = c:URU
+					c:URU = {
+						is_diplomatic_play_committed_participant = no
+						aggressive_diplomatic_plays_permitted = yes
+						NOT = { has_war_with = ROOT }
+						NOT = { has_war_with = c:PRG }
+						NOT = { has_truce_with = c:PRG }
+						NOT = { is_subject_of = c:PRG }
+						has_interest_marker_in_region = sr:region_la_plata
+					}
+				}
+				add_initiator_backers = { c:URU }
+			}
+		}
+	}
+	hidden_effect = {
+		if = {
+			limit = { is_diplomatic_play_enemy_of = c:PRG }
+			set_variable = { name = brz_v35_ultimato_lancado value = yes }
+		}
+	}
+}

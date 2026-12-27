@@ -10,7 +10,7 @@
  brz_v31_doutrina_sul_usa_surpassed_tt:0 "The #bold United States#! has been surpassed in prestige by Brazil, subjected, or ceased to exist"
 
  brz_v31_doutrina_sul_bar:0 "Rise of the Southern Doctrine"
- brz_v31_doutrina_sul_bar_desc:0 "Tracks Brazil's naval, diplomatic, and moral standing in the hemispheric contest against the Monroe Doctrine."
+ brz_v31_doutrina_sul_bar_desc:0 "Southern Doctrine: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#!"
  brz_v31_bar_great_power_tt:0 "Brazil is a #bold Great Power#!"
  brz_v31_bar_prestige_usa_tt:0 "Brazilian prestige surpasses that of the #bold United States#!"
  brz_v31_bar_navy_hemispheric_tt:0 "The Brazilian Navy fields at least forty flotillas"

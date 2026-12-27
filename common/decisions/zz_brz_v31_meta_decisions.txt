@@ -5,6 +5,13 @@ brz_decision_v31_acordo_salitre_andino = {
 	is_shown = {
 		c:BRZ ?= ROOT
 		NOT = { has_variable = brz_v31_salitre_andino_taken }
+		OR = {
+			c:PEU ?= { brz_v31_tem_jazida_andina = yes }
+			c:NPU ?= { brz_v31_tem_jazida_andina = yes }
+			c:SPU ?= { brz_v31_tem_jazida_andina = yes }
+			c:BOL ?= { brz_v31_tem_jazida_andina = yes }
+			c:CHL ?= { brz_v31_tem_jazida_andina = yes }
+		}
 	}
 
 	possible = {
