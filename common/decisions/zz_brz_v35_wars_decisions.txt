@@ -5,15 +5,12 @@ brz_v35_intervencao_prata = {
 		c:BRZ ?= ROOT
 		NOT = { has_variable = brz_v35_war_1_fired }
 		NOT = { has_variable = brz_v35_intervencao_prata_taken }
+		NOT = { has_variable = brz_v35_crise_platina_done }
+		exists = c:URU
 	}
 
 	possible = {
 		is_at_war = no
-		OR = {
-			exists = c:URU
-			exists = c:PRG
-			exists = c:ARG
-		}
 		OR = {
 			game_date >= 1848.1.1
 			has_technology_researched = nationalism

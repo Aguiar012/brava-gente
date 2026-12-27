@@ -160,6 +160,8 @@ def conferir():
                 continue
             nome = re.sub(r'^[A-Z_]+:', '', topo.k)
             if r.startswith('events/') and re.search(r'\.\d+$', nome):
+                if nome.endswith('.0'):
+                    p(r, topo.linha, f'evento com número 0: {nome} (o jogo não aceita e o evento nunca aparece; use outro número)')
                 if topo.texto('hidden') != 'yes':
                     for q in ('title', 'desc', 'flavor'):
                         for n in topo.filhos(q):

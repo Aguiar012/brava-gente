@@ -658,7 +658,7 @@ brz_btn_proclamar_grande_brasil = {
 	}
 
 	ai_chance = {
-		value = 15
+		value = 0 # so o jogador muda o nome do pais
 	}
 }
 

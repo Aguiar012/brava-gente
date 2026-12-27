@@ -27,8 +27,12 @@ je_brz_v35_crise_platina = {
 			game_date >= 1851.1.1
 			has_variable = brz_v35_intervencao_prata_taken
 			has_variable = brz_v35_war_1_fired
+			has_variable = brz_v35_war_2_fired
 		}
 	}
+
+	scripted_button = brz_btn_v35_insistir_ultimato
+	scripted_button = brz_btn_v35_retirar_ultimato
 
 	on_monthly_pulse = {
 		events = {
@@ -47,7 +51,13 @@ je_brz_v35_crise_platina = {
 		trigger = {
 			custom_tooltip = {
 				text = je_brz_v35_crise_platina_complete_tt
-				has_variable = brz_v35_war_4_fired
+				OR = {
+					has_variable = brz_v35_war_4_fired
+					AND = {
+						brz_v35_crise_sem_paraguai = yes
+						brz_v35_domina_paraguai = yes
+					}
+				}
 			}
 		}
 		effect = {
@@ -56,6 +66,50 @@ je_brz_v35_crise_platina = {
 				name = brz_v35_mod_hegemonia_cone_sul
 				days = very_long_modifier_time
 			}
+		}
+	}
+
+	outcome = {
+		header = je_brz_v35_crise_platina_paz_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_brz_v35_crise_platina_paz_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_brz_v35_crise_platina_paz_tt
+				has_variable = brz_v35_war_2_fired
+				NOT = { has_variable = brz_v35_war_3_fired }
+				exists = c:PRG
+				NOT = { c:PRG ?= { is_subject_of = ROOT } }
+				NOT = { has_war_with = c:PRG }
+				OR = {
+					has_variable = brz_v35_crise_encerrada
+					AND = {
+						has_variable = brz_v35_ultimato_lancado
+						NOT = { is_diplomatic_play_enemy_of = c:PRG }
+					}
+				}
+			}
+		}
+		effect = {
+			set_variable = { name = brz_v35_crise_platina_done value = yes }
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_brz_v35_crise_platina_fail_tt
+				brz_v35_crise_sem_paraguai = yes
+				NOT = { brz_v35_domina_paraguai = yes }
+			}
+		}
+		effect = {
+			set_variable = { name = brz_v35_crise_platina_done value = yes }
 		}
 	}
 

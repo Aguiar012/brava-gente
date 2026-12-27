@@ -430,10 +430,7 @@ brz_v35_cult.6 = {
 	trigger = {
 		c:BRZ ?= this
 		NOT = { has_variable = brz_v35_cult_6_fired }
-		OR = {
-			game_date >= 1904.1.1
-			has_technology_researched = military_aviation
-		}
+		game_date >= 1906.1.1
 	}
 
 	immediate = {

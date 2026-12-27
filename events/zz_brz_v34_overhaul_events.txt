@@ -365,6 +365,8 @@ brz_v34.6 = {
 				limit = {
 					owner = {
 						NOT = { this = ROOT }
+						is_player = no
+						NOT = { has_war_with = ROOT }
 					}
 				}
 				save_scope_as = acre_state
@@ -398,13 +400,25 @@ brz_v34.6 = {
 			add_claim = ROOT
 			every_scope_state = {
 				limit = {
-					owner = {
-						NOT = { this = ROOT }
-						is_player = no
-						NOT = { has_war_with = ROOT }
-					}
+					owner = scope:acre_owner
 				}
 				set_state_owner = ROOT
+			}
+		}
+		# Outro pais ainda tem parte do Acre: a decisao volta para comprar a parte dele
+		hidden_effect = {
+			if = {
+				limit = {
+					s:STATE_ACRE = {
+						any_scope_state = {
+							owner = {
+								NOT = { this = ROOT }
+								NOT = { this = scope:acre_owner }
+							}
+						}
+					}
+				}
+				remove_variable = brz_v34_tratado_petropolis_done
 			}
 		}
 		cu:brazilian ?= {

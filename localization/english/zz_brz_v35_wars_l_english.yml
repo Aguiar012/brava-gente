@@ -2,7 +2,15 @@
  # Journal Entry & Tooltips (Platine Crisis)
  je_brz_v35_crise_platina: "Platine Crisis & War of the Triple Alliance"
  je_brz_v35_crise_platina_reason: "Contested navigation along the Paraná and Paraguay rivers, factional warfare in Uruguay, and the military buildup in Asunción put [ROOT.GetCountry.GetName]'s standing across the Río de la Plata to the test. From Platine interventions to the postwar reckoning, this struggle will reshape the Southern Cone and the political role of the Brazilian Army."
- je_brz_v35_crise_platina_complete_tt: "Completed the Platine Crisis narrative and the postwar reckoning in the Southern Cone."
+ je_brz_v35_crise_platina_complete_tt: "The Platine Crisis reached its postwar reckoning, or Brazil came to control Paraguay"
+ je_brz_v35_crise_platina_fail_tt: "Another country took Paraguay"
+ je_brz_v35_crise_platina_paz_header: "Negotiated Peace"
+ je_brz_v35_crise_platina_paz_tt: "Brazil chose mediation, withdrew the ultimatum, or the dispute with Paraguay ended without war"
+ je_brz_v35_crise_platina_paz_conclusion_desc: "The Platine crisis ended at the negotiating table. There was no Riachuelo and no postwar reckoning."
+ brz_btn_v35_insistir_ultimato: "Press the Ultimatum to Paraguay"
+ brz_btn_v35_insistir_ultimato_desc: "The Marquês de Olinda affair is still unanswered. Demand redress from Asunción as soon as no truce or other dispute stands in the way."
+ brz_btn_v35_retirar_ultimato: "Withdraw the Ultimatum"
+ brz_btn_v35_retirar_ultimato_desc: "End the crisis with Paraguay without war. The Army will not be pleased."
 
  # Decision
  brz_v35_intervencao_prata: "Diplomatic & Military Intervention in the Plata"
@@ -44,8 +52,8 @@
  brz_v35_war.2.b: "Seal the Triple Alliance and Fortify the Border"
  brz_v35_war.2.c: "Diplomatic Mediation in the Plata"
 
- brz_v35_war.3.t: "Battle of the Riachuelo & Caxias's Command"
- brz_v35_war.3.d: "Under Admiral Barroso's resolute command in the narrow bends of the Riachuelo and the Duke of Caxias's logistical overhaul on land, [SCOPE.gsInterestGroup('armed_forces_ig').GetName] turns an exhausting campaign into a showcase of naval discipline, military engineering, and national cohesion."
+ brz_v35_war.3.t: "Barroso's Victory at the Riachuelo & Caxias's Command (1865–1866)"
+ brz_v35_war.3.d: "In the narrow bends of the Riachuelo, Admiral Barroso's squadron wins the battle that decides control of the rivers. The following year, on land, the Marquis of Caxias takes command of the troops and reorganizes the campaign. [SCOPE.gsInterestGroup('armed_forces_ig').GetName] emerges with discipline, prestige, and political ambition."
  brz_v35_war.3.f: "\"Keep up the fire, for victory is ours!\" — Admiral Francisco Manuel Barroso, 1865"
  brz_v35_war.3.a: "Celebrate the Armada's riverine supremacy and Caxias's offensive"
  brz_v35_war.3.b: "Reorganize the field corps and honor returning soldiers"

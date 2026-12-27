@@ -1,0 +1,64 @@
+﻿# Condicoes usadas em mais de um lugar para um objetivo nao ficar travado
+
+# Escopo: Brasil. A crise com o Paraguai acabou sem passar por Riachuelo, porque
+# ele foi anexado ou virou subdito do Brasil. Antes do caso do Marques de Olinda,
+# espera a Questao Oriental (Uruguai) se resolver antes de encerrar o diario.
+brz_v35_crise_sem_paraguai = {
+	OR = {
+		NOT = { exists = c:PRG }
+		c:PRG ?= { is_subject_of = ROOT }
+	}
+	NOT = { has_variable = brz_v35_war_3_fired }
+	OR = {
+		has_variable = brz_v35_war_2_fired
+		NOT = { exists = c:URU }
+		has_variable = brz_v35_war_1_fired
+		game_date >= 1865.1.1
+	}
+}
+
+# Escopo: Brasil. Controla o Paraguai, direto ou como senhor dele.
+brz_v35_domina_paraguai = {
+	OR = {
+		any_scope_state = { state_region = s:STATE_BAJO_PARAGUAY }
+		c:PRG ?= { is_subject_of = ROOT }
+	}
+}
+
+# Escopo: Brasil. A crise do Marques de Olinda esta aberta, sem guerra ainda.
+brz_v35_ultimato_pendente = {
+	has_variable = brz_v35_war_2_fired
+	NOT = { has_variable = brz_v35_war_3_fired }
+	NOT = { has_variable = brz_v35_crise_encerrada }
+	NOT = { has_variable = brz_v35_ultimato_lancado }
+	exists = c:PRG
+	NOT = { has_war_with = c:PRG }
+}
+
+# Escopo: Brasil. Nada impede a jogada diplomatica agora (tregua, outra jogada...).
+brz_v35_pode_dar_ultimato = {
+	exists = c:PRG
+	NOT = { has_war_with = c:PRG }
+	NOT = { has_truce_with = c:PRG }
+	is_diplomatic_play_committed_participant = no
+	aggressive_diplomatic_plays_permitted = yes
+	c:PRG ?= {
+		is_diplomatic_play_committed_participant = no
+		NOT = { is_subject_of = ROOT }
+		NOT = { is_country_type = decentralized }
+	}
+}
+
+# Escopo: pais. Tem terra em alguma das jazidas andinas de salitre.
+brz_v31_tem_jazida_andina = {
+	any_scope_state = {
+		OR = {
+			state_region = s:STATE_LIMA
+			state_region = s:STATE_AREQUIPA
+			state_region = s:STATE_TARAPACA
+			state_region = s:STATE_ANTOFAGASTA
+			state_region = s:STATE_LA_PAZ
+			state_region = s:STATE_POTOSI
+		}
+	}
+}

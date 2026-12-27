@@ -1,0 +1,85 @@
+﻿# ==============================================================================
+# Barra de Progresso Bidirecional — Entre Dois Hemisferios (Fase 1)
+# ==============================================================================
+brz_hemisferios_bar = {
+	name = "brz_hemisferios_bar"
+	desc = "brz_hemisferios_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		# Empurra para Doutrina Austral (+)
+		progress_condition = {
+			limit = {
+				owner = {
+					exists = c:USA
+					navy_size > c:USA.navy_size
+				}
+			}
+			add = {
+				desc = "brz_hemisferios_bar_navy_brz_tt"
+				value = 0.60
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					exists = c:USA
+					c:USA = { relations:root < 20 }
+					NOT = {
+						any_scope_treaty = {
+							binds = c:USA
+							any_scope_article = {
+								OR = {
+									has_type = trade_privilege
+									has_type = foreign_investment_rights
+								}
+							}
+						}
+					}
+				}
+			}
+			add = {
+				desc = "brz_hemisferios_bar_portas_fechadas_tt"
+				value = 0.40
+			}
+		}
+		# Empurra para Doutrina Monroe (-)
+		progress_condition = {
+			limit = {
+				owner = {
+					exists = c:USA
+					any_scope_treaty = {
+						binds = c:USA
+						any_scope_article = {
+							OR = {
+								has_type = trade_privilege
+								has_type = foreign_investment_rights
+							}
+						}
+					}
+				}
+			}
+			subtract = {
+				desc = "brz_hemisferios_bar_capital_ianque_tt"
+				value = 0.55
+			}
+		}
+		progress_condition = {
+			limit = {
+				owner = {
+					exists = c:USA
+					navy_size < c:USA.navy_size
+				}
+			}
+			subtract = {
+				desc = "brz_hemisferios_bar_frota_eua_tt"
+				value = 0.55
+			}
+		}
+	}
+
+	start_value = 50
+	min_value = 0
+	max_value = 100
+}
