@@ -2,7 +2,7 @@
  je_brz_entre_dois_hemisferios: "Entre Dois Hemisférios"
  je_brz_entre_dois_hemisferios_reason: "Enquanto as velhas cortes da Europa voltam seus olhos para a África e a Ásia, uma disputa silenciosa molda o destino do Novo Mundo. No Norte, Washington proclama uma doutrina que promete proteger o continente sob sua própria sombra comercial, diplomática e naval. No Sul, o Brasil confronta um dilema incontornável: aceitar a órbita ianque ou erguer uma ordem soberana no Atlântico Sul."
  brz_hemisferios_bar: "Doutrina Monroe × Doutrina Austral"
- brz_hemisferios_bar_desc: "A barra avança à esquerda rumo à Doutrina Monroe (0%) e à direita rumo à Doutrina Austral (100%)."
+ brz_hemisferios_bar_desc: "Doutrina Austral: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#!"
  brz_hemisferios_bar_navy_brz_tt: "Marinha Brasileira supera os EUA"
  brz_hemisferios_bar_portas_fechadas_tt: "Sem concessões comerciais aos EUA"
  brz_hemisferios_bar_capital_ianque_tt: "Tratados comerciais ou de investimento com os EUA"
@@ -27,7 +27,7 @@
  brz_hemisferios.11.a: "A diplomacia e a Armada responderão ao desafio."
 
  brz_hemisferios.1.t: "Capital Ianque nos Portos Nacionais"
- brz_hemisferios.1.d: "Os cais do Rio de Janeiro, de Santos e de Salvador amanhecem tomados por pavilhões estrelados e representantes de casas bancárias de Nova York e Boston. Apoiados pelos tratados recém-firmados, empresários norte-americanos arrematam concessões portuárias e ferrovias a preços módicos."
+ brz_hemisferios.1.d: "Os cais do Rio de Janeiro, de Santos e de Salvador amanhecem tomados por pavilhões estrelados e representantes de casas bancárias de Nova York e Boston. Apoiados pelos tratados recém-firmados, empresários norte-americanos pedem concessões para ampliar os portos e construir ferrovias, sempre a preços módicos."
  brz_hemisferios.1.f: "\"Nos corredores do Ministério, teme-se que cada contrato assinado troque autonomia por dependência.\""
  brz_hemisferios.1.a: "Os dólares do Norte constroem o que nossos cofres ainda não podem pagar."
  brz_hemisferios.1.b: "Aceitamos o comércio, mas vigiaremos cada palmo de nossos cais."
@@ -39,7 +39,7 @@
  brz_hemisferios.2.b: "A desconfiança vizinha é um aviso — precisamos romper este cerco diplomático."
 
  brz_hemisferios.3.t: "A Revolução de Hampton Roads"
- brz_hemisferios.3.d: "Os vapores do correio trazem notícias assombrosas dos estaleiros do Norte: navios inteiramente revestidos de ferro, imunes à artilharia convencional, já singram as águas norte-americanas e tornam obsoletas as frotas de madeira."
+ brz_hemisferios.3.d: "Os vapores do correio trazem notícias assombrosas dos estaleiros do Norte: navios couraçados de ferro, contra os quais os canhões comuns pouco conseguem, já singram as águas norte-americanas e tornam obsoletas as frotas de madeira."
  brz_hemisferios.3.f: "\"No Almirantado, os mapas de defesa costeira são recolhidos às pressas.\""
  brz_hemisferios.3.a: "Nossos arsenais precisam copiar essas placas de ferro antes que fiquemos indefesos."
  brz_hemisferios.3.b: "Madeira ou ferro, a coragem de nossos marinheiros ainda decidirá o mar."
@@ -75,7 +75,7 @@
  brz_hemisferios.8.b: "Com a Esquadra de Guanabara no auge, nossa palavra nas Américas agora tem peso de aço."
 
  brz_hemisferios.9.t: "América para os americanos... do Norte"
- brz_hemisferios.9.d: "Entre concessões comerciais, isolamento regional e a superioridade naval de Washington, o projeto de um polo soberano no Sul desfez-se antes de criar raízes. Nos congressos pan-americanos, as resoluções já chegam redigidas em inglês."
+ brz_hemisferios.9.d: "Entre concessões comerciais, isolamento regional e a superioridade naval de Washington, o projeto de um polo soberano no Sul desfez-se antes de criar raízes. Daqui em diante, o gabinete terá de negociar com Washington as condições de cada acordo."
  brz_hemisferios.9.f: "\"A América pertence aos americanos — mas ficou claro de qual hemisfério eles falam.\""
  brz_hemisferios.9.a: "Curvamo-nos à realidade: negociaremos espaço sob a órbita de Washington."
  brz_hemisferios.9.b: "A Doutrina Monroe venceu esta rodada, mas esta humilhação forjará nossa revanche."
